@@ -1,11 +1,11 @@
-# [Project Name]
+# Taste Passport
 
-> **One-line pitch:** [Who is this for, and what job does it do for them?]
+> **One-line pitch:** For people who travel and know their taste: it turns the places you love at home into a personalized guide to where to stay, eat and drink in a new city.
 
-- **Builder:** [Your Name] (`@github-handle`)
-- **Pod:** [Pod Name / Number]
-- **Product Page & Living PRD:** [Add your GitHub Pages URL]
-- **App:** runs locally through Week 4; add a cloud URL in Build 5.
+- **Builder:** Esra Karamanci (ek2750)
+- **Pod:** with Laura, John, Meher and Asha
+- **Product Page & Living PRD:** https://building-with-ai-f26.github.io/ek2750-taste-passport/
+- **App:** live at https://taste-passport-7jya.onrender.com (Render). Security audit: [`SECURITY.md`](./SECURITY.md)
 
 ## Start here: Build 1
 
