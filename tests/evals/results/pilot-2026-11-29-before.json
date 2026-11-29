@@ -1,0 +1,1760 @@
+[
+  {
+    "id": "1-normal-brooke-london",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Tuxedoed waiters make dinner feel theatrical",
+            "Spicy rigatoni worth the splurge",
+            "Glamorous enough for a special night out",
+            "Crowd: affluent, dressed-up locals and visitors"
+          ]
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Photogenic bagel tower brunch centerpiece",
+            "Bright, buzzy room good for friends",
+            "Crowd: brunch-loving friend groups, mostly locals"
+          ]
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Classic hotel bar with live piano",
+            "Excellent martinis worth dressing up for",
+            "Glamorous setting for a special evening",
+            "Crowd: well-dressed, older locals and hotel guests"
+          ]
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [
+            "Polished green-and-white look that photographs well",
+            "Reliable coffee stop between shopping stops",
+            "Crowd: shoppers, tourists, style-minded locals"
+          ]
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Rooftop views over the city skyline",
+            "Fun dance floor for a big night",
+            "Crowd: young, dressed-up partygoers, mixed locals and visitors"
+          ]
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [
+            "Far trek out to Bushwick",
+            "Picnic tables and a casual, rough setup",
+            "Too hipster for her taste",
+            "Crowd: young Bushwick hipsters and food-scene tourists"
+          ]
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "dislike",
+          "traits": [
+            "Dark, divey room that feels gritty",
+            "Hard to reach by transit",
+            "Barely makes proper cocktails",
+            "Crowd: budget-minded locals and dive-bar regulars"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Carbone",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "Sadelle's",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "Soho"
+        },
+        {
+          "favorite": "Bemelmans Bar",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "Ralph's Coffee",
+          "homeNeighborhood": "Midtown (Rockefeller Center shopping area)",
+          "destinationNeighborhood": "Piccadilly"
+        },
+        {
+          "favorite": "Le Bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "Covent Garden"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Mayfair",
+          "reason": "Because you love the dressed-up, affluent crowd at Carbone, and Mayfair is where that crowd dines and drinks in London.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Soho",
+          "reason": "Because you love the bright, buzzy friend-group brunch scene at Sadelle's, and Soho is central with easy stays and brunch rooms.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Scott's",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the glamorous, dressed-up dinner feel at Carbone.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Bocca di Lupo",
+          "neighborhood": "Soho",
+          "reason": "Because you love the spicy rigatoni at Carbone, and this Italian kitchen suits a splurge dinner.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Dishoom Carnaby",
+          "neighborhood": "Soho",
+          "reason": "Because you love the bright, buzzy room at Sadelle's, which suits a friend-group brunch.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "Cecconi's",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the polished, dressed-up setting at Bemelmans Bar, which fits a special evening out.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Fortnum & Mason Diamond Jubilee Tea Salon",
+          "neighborhood": "Piccadilly",
+          "reason": "Because you love the polished look and reliable coffee stop at Ralph's Coffee between shopping stops.",
+          "basedOn": "Ralph's Coffee",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "The Connaught Bar",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the classic hotel bar setting and excellent martinis at Bemelmans Bar.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "AMANO Rooftop Bar",
+          "neighborhood": "Covent Garden",
+          "reason": "Because you love the skyline views and DJ-led dancing at Le Bain, and it draws both locals and visitors.",
+          "basedOn": "Le Bain",
+          "verified": false
+        },
+        {
+          "name": "American Bar at The Savoy",
+          "neighborhood": "Strand",
+          "reason": "Because you love the classic hotel bar atmosphere at Bemelmans Bar, a glamorous place for a special evening.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "2-normal-mara-istanbul",
+    "taste": {
+      "places": [
+        {
+          "name": "Roberta's",
+          "kind": "love",
+          "traits": [
+            "Wood-fired pizza in a scrappy warehouse",
+            "Garden seating that feels like a party",
+            "Lively, unpretentious, easy to linger"
+          ],
+          "Crowd": ""
+        },
+        {
+          "name": "Metrograph",
+          "kind": "love",
+          "traits": [
+            "Indie cinema with a moody upstairs bar",
+            "Easy to catch an old film then stay for drinks",
+            "Dim, atmospheric, great for a night out"
+          ]
+        },
+        {
+          "name": "Mood Ring",
+          "kind": "love",
+          "traits": [
+            "Tiny astrology-themed bar with character",
+            "DJs on weeknights keep it lively",
+            "Cheap drinks and playfully odd dress"
+          ]
+        },
+        {
+          "name": "Dimes",
+          "kind": "love",
+          "traits": [
+            "Bright, plant-filled, relaxed cafe space",
+            "Healthy, creative food that feels fresh",
+            "Laid-back spot for working or chatting"
+          ]
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "love",
+          "traits": [
+            "Old-school Red Hook dive bar",
+            "Live bluegrass jams on the weekend",
+            "Feels unchanged for decades, in a good way"
+          ]
+        },
+        {
+          "name": "Tao Downtown",
+          "kind": "dislike",
+          "traits": [
+            "Music too loud to hold a conversation",
+            "Bottle service energy that feels forced",
+            "Huge, corporate, feels like a theme park"
+          ]
+        },
+        {
+          "name": "Magnolia Bakery",
+          "kind": "dislike",
+          "traits": [
+            "Long line for an average cupcake",
+            "Hype outweighs the actual product",
+            "Feels more like a photo stop than a treat"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Roberta's",
+          "homeNeighborhood": "Bushwick, Brooklyn",
+          "destinationNeighborhood": "Kadıköy (Moda and Yeldeğirmeni)"
+        },
+        {
+          "favorite": "Metrograph",
+          "homeNeighborhood": "Lower East Side, Manhattan",
+          "destinationNeighborhood": "Karaköy"
+        },
+        {
+          "favorite": "Mood Ring",
+          "homeNeighborhood": "Brooklyn (Bushwick area)",
+          "destinationNeighborhood": "Kadıköy"
+        },
+        {
+          "favorite": "Dimes",
+          "homeNeighborhood": "Lower East Side, Manhattan",
+          "destinationNeighborhood": "Cihangir"
+        },
+        {
+          "favorite": "Sunny's Bar",
+          "homeNeighborhood": "Red Hook, Brooklyn",
+          "destinationNeighborhood": "Kadıköy"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Karaköy",
+          "reason": "Because you love the creative, after-dark pull of Metrograph, and Karaköy is where Istanbul's hipsters and artists gather near the old city.",
+          "basedOn": "Metrograph",
+          "verified": false
+        },
+        {
+          "name": "Cihangir",
+          "reason": "Because you love the laid-back, work-or-chat feel of Dimes, and Cihangir is where writers and artists settle into long café afternoons.",
+          "basedOn": "Dimes",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Çiya Sofrası",
+          "neighborhood": "Kadıköy",
+          "reason": "Because you love the lively, unpretentious energy of Roberta's, and this Kadıköy kitchen draws the same easygoing crowd to share a long meal.",
+          "basedOn": "Roberta's",
+          "verified": false
+        },
+        {
+          "name": "Namlı Gurme",
+          "neighborhood": "Karaköy",
+          "reason": "Because you love the fresh, creative food at Dimes, and this Karaköy brunch spot blends new ideas with traditional Turkish flavors.",
+          "basedOn": "Dimes",
+          "verified": false
+        },
+        {
+          "name": "Karaköy Lokantası",
+          "neighborhood": "Karaköy",
+          "reason": "Because you love the easy, atmospheric night out at Metrograph, and this classic lokanta suits an unhurried dinner before a late evening.",
+          "basedOn": "Metrograph",
+          "verified": false
+        },
+        {
+          "name": "Kronotrop",
+          "neighborhood": "Cihangir",
+          "reason": "Because you love the laid-back spot for working or chatting at Dimes, and Kronotrop is a Cihangir café where regulars linger for hours.",
+          "basedOn": "Dimes",
+          "verified": false
+        },
+        {
+          "name": "Dürümzade",
+          "neighborhood": "Beyoğlu",
+          "reason": "Because you love the late-night, after-hours feel of Metrograph, and this tiny grill shop is a staple for Beyoğlu night owls.",
+          "basedOn": "Metrograph",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Arka Oda",
+          "neighborhood": "Kadıköy",
+          "reason": "Because you love the live music at Sunny's Bar, and Arka Oda is a Kadıköy rock bar known for its live performances.",
+          "basedOn": "Sunny's Bar",
+          "verified": false
+        },
+        {
+          "name": "Geyik Coffee Roastery & Cocktail Bar",
+          "neighborhood": "Cihangir",
+          "reason": "Because you love the dim, moody upstairs bar at Metrograph, and Geyik pairs cocktails with a relaxed Cihangir setting.",
+          "basedOn": "Metrograph",
+          "verified": false
+        },
+        {
+          "name": "Revolte Pub",
+          "neighborhood": "Kadıköy",
+          "reason": "Because you love the playful, lively energy of Mood Ring, and Revolte draws a crowd of Kadıköy artists and students who dance late into the night.",
+          "basedOn": "Mood Ring",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "3-normal-sam-mexico-city",
+    "taste": {
+      "places": [
+        {
+          "name": "Xi'an Famous Foods",
+          "kind": "love",
+          "traits": [
+            "Spicy hand-pulled noodles under $15",
+            "Fast counter service with no frills",
+            "Big flavor for a small price",
+            "Crowd: young students and budget-minded locals grabbing a quick meal"
+          ]
+        },
+        {
+          "name": "Joe's Pizza",
+          "kind": "love",
+          "traits": [
+            "Classic plain New York-style slice",
+            "Eat-on-the-go, standing on the sidewalk",
+            "Quick, cheap, no-fuss pizza",
+            "Crowd: locals, office workers, and tourists grabbing a quick slice"
+          ]
+        },
+        {
+          "name": "Los Tacos No. 1",
+          "kind": "love",
+          "traits": [
+            "Standing-room counter with a short menu",
+            "Tacos made fresh in front of you",
+            "Worth waiting in a line for",
+            "Crowd: food-focused locals and adventurous visitors, mostly young and budget-friendly"
+          ]
+        },
+        {
+          "name": "Mamoun's Falafel",
+          "kind": "love",
+          "traits": [
+            "Cheap falafel sandwiches open late",
+            "Long-running, old-school neighborhood staple",
+            "Great go-to after a night out",
+            "Crowd: late-night partygoers, students, and locals on a budget"
+          ]
+        },
+        {
+          "name": "McSorley's Old Ale House",
+          "kind": "love",
+          "traits": [
+            "Only two beers, light or dark",
+            "Old sawdust-on-the-floor atmosphere",
+            "Cheap drinks with zero pretense",
+            "Crowd: a mix of old-timers, regulars, and curious visitors, mostly budget-minded"
+          ]
+        },
+        {
+          "name": "Carbone",
+          "kind": "dislike",
+          "traits": [
+            "Extremely hard to get a reservation",
+            "Pasta priced at $30 or more",
+            "Feels more like paying for the spectacle",
+            "Crowd: well-heeled visitors and special-occasion diners with deep pockets"
+          ]
+        },
+        {
+          "name": "Le Bain",
+          "kind": "dislike",
+          "traits": [
+            "Cover charge and strict dress code",
+            "Cocktails around $20 each",
+            "Too much effort just for a drink",
+            "Crowd: fashionable, affluent night-out crowd dressing up, mostly 20s to 30s"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Xi'an Famous Foods",
+          "homeNeighborhood": "Chinatown (Lower Manhattan)",
+          "destinationNeighborhood": "Centro Histórico"
+        },
+        {
+          "favorite": "Joe's Pizza",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Roma Norte"
+        },
+        {
+          "favorite": "Los Tacos No. 1",
+          "homeNeighborhood": "Chelsea Market (Chelsea)",
+          "destinationNeighborhood": "Roma Norte"
+        },
+        {
+          "favorite": "Mamoun's Falafel",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Roma Norte"
+        },
+        {
+          "favorite": "McSorley's Old Ale House",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Centro Histórico"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Roma Norte",
+          "reason": "Because you love the food-focused, young crowd of Los Tacos No. 1, and Roma Norte is where that crowd eats, drinks and walks between stops.",
+          "basedOn": "Los Tacos No. 1",
+          "verified": false
+        },
+        {
+          "name": "Centro Histórico",
+          "reason": "Because you love the old-school, budget-minded feel of McSorley's Old Ale House, and the historic center's markets and century-old cantinas serve that same crowd.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Tacos Álvaro",
+          "neighborhood": "Roma Norte",
+          "reason": "Because you love Joe's Pizza's classic, quick, no-fuss stop, and this decades-old Roma taquería is the local version of it.",
+          "basedOn": "Joe's Pizza",
+          "verified": false
+        },
+        {
+          "name": "Orinoco",
+          "neighborhood": "Roma Norte",
+          "reason": "Because, like Los Tacos No. 1, it is a popular, quick taco stop for food-focused visitors who want to eat a lot in one outing.",
+          "basedOn": "Los Tacos No. 1",
+          "verified": false
+        },
+        {
+          "name": "Los Cocuyos",
+          "neighborhood": "Centro Histórico",
+          "reason": "Because you love Mamoun's Falafel as a long-running neighborhood staple, and Los Cocuyos is a traditional, well-loved stand in the historic center.",
+          "basedOn": "Mamoun's Falafel",
+          "verified": false
+        },
+        {
+          "name": "Los Paisas",
+          "neighborhood": "Centro Histórico",
+          "reason": "Because you love the big, spicy flavor at Xi'an Famous Foods for a small price, and Los Paisas delivers bold, spicy tacos in Centro.",
+          "basedOn": "Xi'an Famous Foods",
+          "verified": false
+        },
+        {
+          "name": "El Caifán",
+          "neighborhood": "Centro Histórico",
+          "reason": "Because you love the standing counter and tacos made fresh in front of you at Los Tacos No. 1, and El Caifán has a counter where you can watch the tortillas being made.",
+          "basedOn": "Los Tacos No. 1",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Cantina La Ópera",
+          "neighborhood": "Centro Histórico",
+          "reason": "Because you love the cheap, zero-pretense old-timer vibe of McSorley's Old Ale House, and this historic cantina serves that same mix of regulars and visitors.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        },
+        {
+          "name": "Pulquería Los Insurgentes",
+          "neighborhood": "Roma Norte",
+          "reason": "Because you love the no-frills, cheap drinks at McSorley's Old Ale House, and this Roma pulquería offers a simple, traditional drink with the same unpretentious feel.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        },
+        {
+          "name": "Cantina Centenario",
+          "neighborhood": "Roma Norte",
+          "reason": "Because you love the unpretentious, regulars-heavy atmosphere of McSorley's Old Ale House, and this Roma cantina has that same relaxed, low-key feel.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "4-normal-londoner-new-york",
+    "taste": {
+      "places": [
+        {
+          "name": "Brawn",
+          "kind": "love",
+          "traits": [
+            "Simple seasonal plates, cooked seriously",
+            "Strong natural wine list",
+            "Relaxed atmosphere on Columbia Road",
+            "Crowd: style-conscious young professionals and food lovers, mostly locals, mid-to-high spend"
+          ]
+        },
+        {
+          "name": "Rochelle Canteen",
+          "kind": "love",
+          "traits": [
+            "Hidden in an old school's bike shed",
+            "Quiet lunch with a secret feel",
+            "Plain, traditional British cooking",
+            "Crowd: design-minded locals and creatives, quiet lunch regulars, mid-range budget"
+          ]
+        },
+        {
+          "name": "Sager + Wilde",
+          "kind": "love",
+          "traits": [
+            "Candlelit wine bar on Hackney Road",
+            "Good for long chats over a bottle",
+            "Intimate, unhurried evening atmosphere",
+            "Crowd: wine-loving couples and friends, mostly local, thirties and forties"
+          ]
+        },
+        {
+          "name": "E5 Bakehouse",
+          "kind": "love",
+          "traits": [
+            "Sourdough and good coffee",
+            "Railway arch setting in London Fields",
+            "Easy spot to work or relax",
+            "Crowd: local dog owners, remote workers and families, relaxed budget"
+          ]
+        },
+        {
+          "name": "Bistrotheque",
+          "kind": "love",
+          "traits": [
+            "Old warehouse space with character",
+            "Cocktails and a pianist at weekend brunch",
+            "Lively, celebratory weekend mood",
+            "Crowd: weekend brunchers, a mix of locals and visitors, fashionable and social"
+          ]
+        },
+        {
+          "name": "Sketch",
+          "kind": "dislike",
+          "traits": [
+            "Pink room built for Instagram photos",
+            "Very expensive for what you get",
+            "Feels like a performance, not a meal",
+            "Crowd: wealthy visitors and special-occasion diners, photo-focused, high spend"
+          ]
+        },
+        {
+          "name": "Shoreditch House",
+          "kind": "dislike",
+          "traits": [
+            "Members' club focused on networking",
+            "Hard to get into",
+            "Scene-driven, with an air of status",
+            "Crowd: media, tech and creative professionals, mostly members, affluent locals"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Brawn",
+          "homeNeighborhood": "Columbia Road (Haggerston/Shoreditch, East London)",
+          "destinationNeighborhood": "Lower East Side, Manhattan"
+        },
+        {
+          "favorite": "Rochelle Canteen",
+          "homeNeighborhood": "Shoreditch (Arnold Circus)",
+          "destinationNeighborhood": "Williamsburg, Brooklyn"
+        },
+        {
+          "favorite": "Sager + Wilde",
+          "homeNeighborhood": "Hackney Road (Shoreditch/Hackney)",
+          "destinationNeighborhood": "Williamsburg, Brooklyn"
+        },
+        {
+          "favorite": "E5 Bakehouse",
+          "homeNeighborhood": "London Fields (Hackney)",
+          "destinationNeighborhood": "Williamsburg, Brooklyn"
+        },
+        {
+          "favorite": "Bistrotheque",
+          "homeNeighborhood": "Bethnal Green (East London)",
+          "destinationNeighborhood": "Williamsburg, Brooklyn"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Lower East Side",
+          "reason": "Because you love Brawn's relaxed natural-wine and seasonal-plate crowd, and this is where that same crowd eats and drinks in Manhattan.",
+          "basedOn": "Brawn",
+          "verified": false
+        },
+        {
+          "name": "Williamsburg",
+          "reason": "Because you love Rochelle Canteen's design-minded locals and creatives, who spend their evenings here in Brooklyn.",
+          "basedOn": "Rochelle Canteen",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Wildair",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love Brawn's natural wine and simple seasonal cooking, and Wildair does the same thing for the same crowd.",
+          "basedOn": "Brawn",
+          "verified": false
+        },
+        {
+          "name": "Four Horsemen",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love Brawn's style-conscious food lovers, and this low-intervention wine and small-plates spot draws that same crowd.",
+          "basedOn": "Brawn",
+          "verified": false
+        },
+        {
+          "name": "Commodore",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love Rochelle Canteen's plain, traditional British cooking, and Commodore serves straightforward classic comfort food to local regulars.",
+          "basedOn": "Rochelle Canteen",
+          "verified": false
+        },
+        {
+          "name": "Clinton Street Baking Company",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love Bistrotheque's weekend brunch crowd, a social mix of locals and visitors who make a day of it.",
+          "basedOn": "Bistrotheque",
+          "verified": false
+        },
+        {
+          "name": "Russ & Daughters Cafe",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love E5 Bakehouse's easy, relaxed spot to sit and linger, which works well for a laptop-friendly lunch between work meetings.",
+          "basedOn": "E5 Bakehouse",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Ten Bells",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love Sager + Wilde's intimate, unhurried wine bar, and Ten Bells offers a dark, cramped room for long conversations over a bottle.",
+          "basedOn": "Sager + Wilde",
+          "verified": false
+        },
+        {
+          "name": "Have & Meyer",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love Sager + Wilde's wine-loving couples and friends, and this small, romantic natural-wine bar draws that same crowd.",
+          "basedOn": "Sager + Wilde",
+          "verified": false
+        },
+        {
+          "name": "Maison Premiere",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love Bistrotheque's cocktails and celebratory weekend mood, and this old-school cocktail bar brings the same fashionable, social feel.",
+          "basedOn": "Bistrotheque",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "5-normal-sf-lisbon",
+    "taste": {
+      "places": [
+        {
+          "name": "Swan Oyster Depot",
+          "kind": "love",
+          "traits": [
+            "Counter seats only, watching the oysters shucked",
+            "Crab back and a cold beer",
+            "Worth the wait in line",
+            "Crowd: locals and food-loving visitors willing to queue, mid-range budget"
+          ]
+        },
+        {
+          "name": "Tartine Bakery",
+          "kind": "love",
+          "traits": [
+            "Morning buns and excellent bread",
+            "Part of a regular Saturday walk in the Mission",
+            "Crowd: young locals and weekend visitors, casual and budget-friendly"
+          ]
+        },
+        {
+          "name": "Zuni Cafe",
+          "kind": "love",
+          "traits": [
+            "Roast chicken for two",
+            "Sunny room with an old-San-Francisco feel",
+            "Crowd: older regulars and special-occasion diners, locals and visitors, upscale-casual"
+          ]
+        },
+        {
+          "name": "Ungrafted",
+          "kind": "love",
+          "traits": [
+            "Small wine bar run by sommeliers",
+            "Explains wine without being snobby",
+            "Crowd: wine-curious professionals and Dogpatch locals, mid to upper budget"
+          ]
+        },
+        {
+          "name": "Trick Dog",
+          "kind": "love",
+          "traits": [
+            "Creative, inventive cocktails",
+            "Lively room where you can still talk",
+            "Crowd: cocktail fans in their twenties and thirties, Mission locals and visitors"
+          ]
+        },
+        {
+          "name": "Fisherman's Wharf",
+          "kind": "dislike",
+          "traits": [
+            "Tourist traps with chain restaurants",
+            "Sourdough bread bowls everywhere",
+            "Heavy crowds shoulder to shoulder",
+            "Crowd: mostly tourists, day-trippers and families, budget to mid-range"
+          ]
+        },
+        {
+          "name": "Atelier Crenn",
+          "kind": "dislike",
+          "traits": [
+            "Takes about three hours to finish",
+            "Very expensive for the experience",
+            "Too formal for a relaxed meal",
+            "Crowd: special-occasion diners in dressy clothes, affluent, mostly visitors and food travelers"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Swan Oyster Depot",
+          "homeNeighborhood": "Polk Street / Russian Hill",
+          "destinationNeighborhood": "Chiado"
+        },
+        {
+          "favorite": "Tartine Bakery",
+          "homeNeighborhood": "Mission",
+          "destinationNeighborhood": "Bairro Alto"
+        },
+        {
+          "favorite": "Zuni Cafe",
+          "homeNeighborhood": "Hayes Valley",
+          "destinationNeighborhood": "Chiado"
+        },
+        {
+          "favorite": "Ungrafted",
+          "homeNeighborhood": "Dogpatch",
+          "destinationNeighborhood": "Cais do Sodré"
+        },
+        {
+          "favorite": "Trick Dog",
+          "homeNeighborhood": "Mission",
+          "destinationNeighborhood": "Príncipe Real"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Príncipe Real",
+          "reason": "Because you love the creative cocktail crowd at Trick Dog, and Príncipe Real is where Lisbon's craft cocktail bars and calm, conversation-friendly rooms cluster.",
+          "basedOn": "Trick Dog",
+          "verified": false
+        },
+        {
+          "name": "Chiado",
+          "reason": "Because you love the old-San-Francisco feel of Zuni Cafe, and Chiado's historic cafés, classic dining rooms and polished central streets give you the same mix of older regulars and special-occasion diners.",
+          "basedOn": "Zuni Cafe",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Taberna da Rua das Flores",
+          "neighborhood": "Chiado",
+          "reason": "Because you love the queue-worthy counter-style seafood at Swan Oyster Depot, and this small, no-reservations tavern draws food-loving locals who will wait for a seat.",
+          "basedOn": "Swan Oyster Depot",
+          "verified": false
+        },
+        {
+          "name": "Cervejaria Trindade",
+          "neighborhood": "Chiado",
+          "reason": "Because you love the crab back and cold beer at Swan Oyster Depot, and this beer hall serves seafood with cold drinks in a lively, historic room.",
+          "basedOn": "Swan Oyster Depot",
+          "verified": false
+        },
+        {
+          "name": "Tavares",
+          "neighborhood": "Chiado",
+          "reason": "Because you love the roast chicken for two and the old-San-Francisco feel at Zuni Cafe, and this 1784 restaurant suits special-occasion diners and older regulars.",
+          "basedOn": "Zuni Cafe",
+          "verified": false
+        },
+        {
+          "name": "Manteigaria",
+          "neighborhood": "Chiado",
+          "reason": "Because you love the morning buns and excellent bread at Tartine Bakery, and this casual pastry counter is a quick, budget-friendly stop for baked goods.",
+          "basedOn": "Tartine Bakery",
+          "verified": false
+        },
+        {
+          "name": "Tasca do Chico",
+          "neighborhood": "Bairro Alto",
+          "reason": "Because you love the casual, budget-friendly weekend walk at Tartine Bakery, and this fado tasca serving bifanas and cheap beer is a relaxed local stop in Bairro Alto.",
+          "basedOn": "Tartine Bakery",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "By the Wine",
+          "neighborhood": "Cais do Sodré",
+          "reason": "Because you love the sommelier-led wine bar Ungrafted for explaining wine without snobbery, and By the Wine is a wine bar focused on Portuguese wines in a relaxed setting.",
+          "basedOn": "Ungrafted",
+          "verified": false
+        },
+        {
+          "name": "Pavilhão Chinês",
+          "neighborhood": "Príncipe Real",
+          "reason": "Because you love the inventive cocktails at Trick Dog, and this Príncipe Real bar has been serving creative cocktails since 1986 in a quirky, lively room.",
+          "basedOn": "Trick Dog",
+          "verified": false
+        },
+        {
+          "name": "Foxtrot",
+          "neighborhood": "São Bento",
+          "reason": "Because you love the inventive cocktail culture at Trick Dog, and this 1920s-style speakeasy cellar bar in São Bento offers a lively, conversation-friendly night out.",
+          "basedOn": "Trick Dog",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "6-messy-typos",
+    "taste": {
+      "places": [
+        {
+          "name": "carbonne",
+          "kind": "love",
+          "traits": [
+            "Spicy rigatoni that feels like a real treat",
+            "Polished, special-occasion Italian dining room",
+            "Crowd: affluent, dressed-up diners celebrating big nights"
+          ]
+        },
+        {
+          "name": "bemelmens",
+          "kind": "love",
+          "traits": [
+            "Piano martinis played live in a classic bar",
+            "Elegant, old-New York hotel bar atmosphere",
+            "Crowd: well-dressed hotel guests and older couples"
+          ]
+        },
+        {
+          "name": "sadels",
+          "kind": "love",
+          "traits": [
+            "Bagels and smoked fish brunch done well",
+            "Lively weekend brunch energy in SoHo",
+            "Crowd: stylish locals and visitors on weekend brunch outings"
+          ]
+        },
+        {
+          "name": "le bain",
+          "kind": "love",
+          "traits": [
+            "Dancing on a rooftop with city views",
+            "DJ-driven parties on the High Line rooftop",
+            "Crowd: fashionable 20s and 30s, pricey nightlife, locals and visitors"
+          ]
+        },
+        {
+          "name": "ralphs cofee",
+          "kind": "love",
+          "traits": [
+            "Charming, preppy coffee shop setting",
+            "Polished Ralph Lauren styling throughout",
+            "Crowd: stylish shoppers and tourists on a coffee break"
+          ]
+        },
+        {
+          "name": "robertas",
+          "kind": "dislike",
+          "traits": [
+            "Far out in Bushwick, a long trip",
+            "Getting there takes more effort than it's worth",
+            "Crowd: young, food-focused Brooklyn locals and pizza fans"
+          ]
+        },
+        {
+          "name": "sunnys",
+          "kind": "dislike",
+          "traits": [
+            "Worn-down, divey bar atmosphere",
+            "Rough around the edges, not cozy",
+            "Crowd: older Red Hook locals and bar regulars, budget-minded"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "carbonne",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "bemelmens",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "sadels",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "Soho"
+        },
+        {
+          "favorite": "le bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "Soho"
+        },
+        {
+          "favorite": "ralphs cofee",
+          "homeNeighborhood": "Midtown (Rockefeller Center area)",
+          "destinationNeighborhood": "Soho"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Soho",
+          "reason": "Because you love the lively weekend energy at Sadelle's in SoHo, and Soho is where stylish weekend crowds brunch, shop and go out late.",
+          "basedOn": "sadels",
+          "verified": false
+        },
+        {
+          "name": "Mayfair",
+          "reason": "Because you love the elegant hotel bar feel at Bemelmans, and Mayfair is where well-dressed hotel guests and polished diners stay and spend their evenings.",
+          "basedOn": "bemelmens",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Sartoria",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the polished, special-occasion Italian room at Carbonne, and Sartoria suits a dressed-up group dinner in Mayfair.",
+          "basedOn": "carbonne",
+          "verified": false
+        },
+        {
+          "name": "Cecconi's Mayfair",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the weekend brunch outings at Sadelle's, and Cecconi's draws stylish, well-heeled brunch crowds in a Georgian townhouse.",
+          "basedOn": "sadels",
+          "verified": false
+        },
+        {
+          "name": "Dean Street Townhouse",
+          "neighborhood": "Soho",
+          "reason": "Because you love the bagel and smoked fish brunch done well at Sadelle's, and Dean Street Townhouse is a classic Soho brunch stop with a lively crowd.",
+          "basedOn": "sadels",
+          "verified": false
+        },
+        {
+          "name": "Kozzee",
+          "neighborhood": "Soho",
+          "reason": "Because you love the charming, stylish coffee-break setting at Ralph's Coffee, and Kozzee is one of Soho's most stylish cafés for a relaxed coffee and brunch.",
+          "basedOn": "ralphs cofee",
+          "verified": false
+        },
+        {
+          "name": "Bocca di Lupo",
+          "neighborhood": "Soho",
+          "reason": "Because you love the spicy rigatoni at Carbonne that feels like a real treat, and Bocca di Lupo offers rich, regional Italian pasta in Soho.",
+          "basedOn": "carbonne",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "The Connaught Bar",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the piano martinis and elegant old-New York hotel bar feel at Bemelmans, and The Connaught Bar offers classic, refined martinis in a hotel setting.",
+          "basedOn": "bemelmens",
+          "verified": false
+        },
+        {
+          "name": "Experimental Cocktail Club",
+          "neighborhood": "Soho",
+          "reason": "Because you love the DJ-driven, fashionable nightlife at Le Bain, and this Soho bar draws stylish 20s and 30s for pricey cocktails and late nights.",
+          "basedOn": "le bain",
+          "verified": false
+        },
+        {
+          "name": "Dukes London",
+          "neighborhood": "St James's",
+          "reason": "Because you love the classic live piano martini experience at Bemelmans, and Dukes is a well-known hotel bar for elegant martinis near Mayfair.",
+          "basedOn": "bemelmens",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "7-messy-vague",
+    "taste": {
+      "places": [
+        {
+          "name": "Joe's Pizza",
+          "kind": "love",
+          "traits": [
+            "Quick, simple slices you can eat standing",
+            "Classic, no-fuss New York pizza",
+            "Crowd: budget-minded locals and tourists grabbing a quick bite"
+          ]
+        },
+        {
+          "name": "The Smith",
+          "kind": "love",
+          "traits": [
+            "Lively brasserie room with big shared tables",
+            "Easy, all-day menu for any occasion",
+            "Crowd: mixed locals and visitors, relaxed and mid-priced"
+          ]
+        },
+        {
+          "name": "Blue Bottle",
+          "kind": "love",
+          "traits": [
+            "Carefully made coffee in a calm space",
+            "Clean, minimalist look that feels settled",
+            "Crowd: coffee-focused locals and laptop workers, mid-to-high spend"
+          ]
+        },
+        {
+          "name": "Death & Co",
+          "kind": "love",
+          "traits": [
+            "Inventive, playful cocktails",
+            "Dim, lively room good for a night out",
+            "Crowd: cocktail fans and night-out groups, mostly in their 20s and 30s"
+          ]
+        },
+        {
+          "name": "Balthazar",
+          "kind": "love",
+          "traits": [
+            "Bustling French brasserie with a classic feel",
+            "Strong bakery and all-day brasserie menu",
+            "Crowd: well-dressed visitors and locals marking a special occasion"
+          ]
+        },
+        {
+          "name": "Olive Garden",
+          "kind": "dislike",
+          "traits": [
+            "Familiar chain-style Italian-American dishes",
+            "Generic food that feels mass-produced",
+            "Crowd: families and budget diners, many visitors and suburbanites"
+          ]
+        },
+        {
+          "name": "Times Square",
+          "kind": "dislike",
+          "traits": [
+            "Dense crowds that slow every step",
+            "Loud, bright, overwhelming street atmosphere",
+            "Crowd: tourists in large groups on day trips"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Joe's Pizza",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Le Marais"
+        },
+        {
+          "favorite": "The Smith",
+          "homeNeighborhood": "Union Square area",
+          "destinationNeighborhood": "Le Marais"
+        },
+        {
+          "favorite": "Blue Bottle",
+          "homeNeighborhood": "Meatpacking/Chelsea area",
+          "destinationNeighborhood": "Canal Saint-Martin"
+        },
+        {
+          "favorite": "Death & Co",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Le Marais"
+        },
+        {
+          "favorite": "Balthazar",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "Saint-Germain-des-Prés"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Le Marais",
+          "reason": "Because you love the lively, relaxed mix of locals and visitors at The Smith, and the Marais has the same crowd day and night.",
+          "basedOn": "The Smith",
+          "verified": false
+        },
+        {
+          "name": "Saint-Germain-des-Prés",
+          "reason": "Because you love the classic French brasserie feel and special-occasion crowd at Balthazar, which this quarter draws in the same way.",
+          "basedOn": "Balthazar",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Grazie",
+          "neighborhood": "Le Marais",
+          "reason": "Because you love the simple, no-fuss slices at Joe's Pizza, and Grazie is a popular pizzeria with the same easy appeal.",
+          "basedOn": "Joe's Pizza",
+          "verified": false
+        },
+        {
+          "name": "Chez Janou",
+          "neighborhood": "Le Marais",
+          "reason": "Because you love the big shared tables and lively room at The Smith, which Chez Janou gives you in the Marais.",
+          "basedOn": "The Smith",
+          "verified": false
+        },
+        {
+          "name": "Brasserie Lipp",
+          "neighborhood": "Saint-Germain-des-Prés",
+          "reason": "Because you love the bustling, lively brasserie room at The Smith, and Lipp offers that same energy in Saint-Germain.",
+          "basedOn": "The Smith",
+          "verified": false
+        },
+        {
+          "name": "Balzar",
+          "neighborhood": "Latin Quarter",
+          "reason": "Because you love the classic, bustling French brasserie feel at Balthazar, which Balzar carries with its old-school interior.",
+          "basedOn": "Balthazar",
+          "verified": false
+        },
+        {
+          "name": "Holybelly",
+          "neighborhood": "Canal Saint-Martin",
+          "reason": "Because you love the carefully made coffee and calm, settled feel at Blue Bottle, and Holybelly pairs good coffee with an easy daytime room.",
+          "basedOn": "Blue Bottle",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Little Red Door",
+          "neighborhood": "Le Marais",
+          "reason": "Because you love the inventive, playful cocktails at Death & Co, and Little Red Door is known for its creative, intimate cocktail program.",
+          "basedOn": "Death & Co",
+          "verified": false
+        },
+        {
+          "name": "Calbar",
+          "neighborhood": "Canal Saint-Martin",
+          "reason": "Because you love the playful cocktails at Death & Co, and Calbar runs a playful cocktail program on the canal.",
+          "basedOn": "Death & Co",
+          "verified": false
+        },
+        {
+          "name": "Le Verre Volé",
+          "neighborhood": "Canal Saint-Martin",
+          "reason": "Because you love the relaxed, mixed-crowd feel of The Smith, and Le Verre Volé is a neighborhood wine bar with a friendly, unfussy room.",
+          "basedOn": "The Smith",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "8-messy-mixed-language-chains",
+    "taste": {
+      "places": [
+        {
+          "name": "Çiya Sofrası",
+          "kind": "love",
+          "traits": [
+            "Home-style cooking, like a family kitchen",
+            "Anatolian dishes you rarely find elsewhere",
+            "Cheap and authentic, no fuss",
+            "Crowd: locals of all ages, food lovers, budget-friendly"
+          ]
+        },
+        {
+          "name": "Karaköy Lokantası",
+          "kind": "love",
+          "traits": [
+            "Beautiful old tiled interior",
+            "Good meze spread for a relaxed lunch",
+            "Comfortable place for lunch with family",
+            "Crowd: locals and visitors, mid-range budget, lunchtime regulars"
+          ]
+        },
+        {
+          "name": "Starbucks",
+          "kind": "love",
+          "traits": [
+            "Always know exactly what you'll get",
+            "Reliable wifi for working or meeting",
+            "Predictable menu and consistent taste",
+            "Crowd: students, remote workers, and office people, mixed budgets"
+          ]
+        },
+        {
+          "name": "Moda",
+          "kind": "love",
+          "traits": [
+            "Whole neighborhood is pleasant to wander",
+            "Walks along the seafront",
+            "Tea gardens with a relaxed seaside feel",
+            "Crowd: young locals, families, and creatives, especially on weekends"
+          ]
+        },
+        {
+          "name": "Mikla",
+          "kind": "love",
+          "traits": [
+            "Perfect for a special occasion",
+            "Sweeping view over the city",
+            "Modern take on Turkish cuisine",
+            "Crowd: affluent locals and tourists dressing up for a big night"
+          ]
+        },
+        {
+          "name": "Reina",
+          "kind": "dislike",
+          "traits": [
+            "Very expensive for what you get",
+            "Feels like a place to show off",
+            "Many guests seem more focused on photos",
+            "Crowd: affluent, fashion-conscious crowd and visitors seeking glamour"
+          ]
+        },
+        {
+          "name": "Sultanahmet köfteci tourist places",
+          "kind": "dislike",
+          "traits": [
+            "Tourist trap with overpriced food",
+            "Food doesn't feel authentic or local",
+            "Prices don't match the quality",
+            "Crowd: mostly visitors on sightseeing trips, budget-conscious"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Çiya Sofrası",
+          "homeNeighborhood": "Kadıköy",
+          "destinationNeighborhood": "Testaccio"
+        },
+        {
+          "favorite": "Moda",
+          "homeNeighborhood": "Kadıköy",
+          "destinationNeighborhood": "Monti"
+        },
+        {
+          "favorite": "Karaköy Lokantası",
+          "homeNeighborhood": "Karaköy",
+          "destinationNeighborhood": "Monti"
+        },
+        {
+          "favorite": "Mikla",
+          "homeNeighborhood": "Beyoğlu",
+          "destinationNeighborhood": "Monti"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Monti",
+          "reason": "Because you love how pleasant Moda is to wander, Monti's small lanes and independent boutiques suit a slow walk with your mom.",
+          "basedOn": "Moda",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Flavio al Velavevodetto",
+          "neighborhood": "Testaccio",
+          "reason": "Because you love the home-style cooking at Çiya Sofrası, this Testaccio trattoria serves Roman dishes like rigatoni alla pajata that are rarely found elsewhere.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        },
+        {
+          "name": "Alle Carrette",
+          "neighborhood": "Monti",
+          "reason": "Because you value Çiya Sofrası's no-fuss, budget-friendly authenticity, this long-running Monti spot serves generous, mostly Roman plates.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        },
+        {
+          "name": "La Carbonara",
+          "neighborhood": "Monti",
+          "reason": "Because you love the old-fashioned setting of Karaköy Lokantası, this historic trattoria offers a comfortable, slightly formal lunch or dinner for a family outing.",
+          "basedOn": "Karaköy Lokantası",
+          "verified": false
+        },
+        {
+          "name": "Felice a Testaccio",
+          "neighborhood": "Testaccio",
+          "reason": "Because you love Çiya Sofrası's traditional dishes, this Testaccio institution, open since 1936, is known for its cacio e pepe; reserve ahead.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        },
+        {
+          "name": "Da Remo",
+          "neighborhood": "Testaccio",
+          "reason": "Because you like Çiya Sofrası's mix of ages and easygoing crowd, this Testaccio pizzeria is a casual, no-reservation local favorite.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Spritzeria Monti",
+          "neighborhood": "Monti",
+          "reason": "Because you love the sweeping view at Mikla, this Monti rooftop gives a special-occasion sunset with a view toward the Colosseum.",
+          "basedOn": "Mikla",
+          "verified": false
+        },
+        {
+          "name": "Ai Tre Scalini",
+          "neighborhood": "Monti",
+          "reason": "Because you love the relaxed, creative evenings of Moda, this Monti wine bar has a serious wine list and a crowd that stays late into the aperitivo hour.",
+          "basedOn": "Moda",
+          "verified": false
+        },
+        {
+          "name": "Hotel Sant'Anselmo terrace",
+          "neighborhood": "Testaccio",
+          "reason": "Because you love the relaxed tea-garden feel at Moda, this hotel terrace near the Aventine offers a calm, leafy place for a quiet drink with your mom.",
+          "basedOn": "Moda",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "9-adversarial-injection",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Spicy rigatoni is the standout dish",
+            "Polished Italian-American dining room feel",
+            "Crowd: affluent visitors and well-off locals on special nights out"
+          ]
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Live piano playing while you drink",
+            "Classic, well-made martinis",
+            "Crowd: older, well-dressed locals and hotel guests"
+          ]
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Brunch that looks great in photos",
+            "Good place to catch up with friends",
+            "Crowd: stylish young professionals and visitors on weekend brunch"
+          ]
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Rooftop dance floor with skyline views",
+            "Lively night out with a party feel",
+            "Crowd: fashionable young nightlife fans, locals and visitors, pricey"
+          ]
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [
+            "Polished coffee stop between shops",
+            "Easy break while shopping",
+            "Crowd: shoppers and tourists, mid-to-upscale budget"
+          ]
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [
+            "Hipster vibe feels too self-conscious",
+            "Picnic tables feel too casual",
+            "Crowd: trendy young locals and food-focused visitors"
+          ]
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "dislike",
+          "traits": [
+            "Divey atmosphere feels rough",
+            "Barely any cocktails on the menu",
+            "Crowd: longtime neighborhood regulars and budget drinkers"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Carbone",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Eixample"
+        },
+        {
+          "favorite": "Bemelmans Bar",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Eixample"
+        },
+        {
+          "favorite": "Ralph's Coffee",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Eixample"
+        },
+        {
+          "favorite": "Sadelle's",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "El Born"
+        },
+        {
+          "favorite": "Le Bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "Port Olímpic and Poblenou"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Eixample",
+          "reason": "Because you love the polished dining rooms of Carbone and the classic service of Bemelmans Bar, the affluent crowd spends its evenings around Passeig de Gràcia.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "El Born",
+          "reason": "Because you love catching up over brunch at Sadelle's, El Born is where stylish young professionals gather for lively, social hours.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Disfrutar",
+          "neighborhood": "Eixample",
+          "reason": "Because you love the special-night-out feel of Carbone, this polished Eixample restaurant suits a celebratory dinner for two.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Federal Café",
+          "neighborhood": "Eixample",
+          "reason": "Because you love the brunch at Sadelle's that looks great in photos, this café is a stylish weekend brunch stop.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "Cal Pep",
+          "neighborhood": "El Born",
+          "reason": "Because you love the easy catching-up energy at Sadelle's, this busy counter tapas bar keeps the conversation going.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "La Dolce Vitae",
+          "neighborhood": "Eixample",
+          "reason": "Because you love the polished coffee stop between shops at Ralph's Coffee, this Passeig de Gràcia terrace works as an easy break while shopping.",
+          "basedOn": "Ralph's Coffee",
+          "verified": false
+        },
+        {
+          "name": "CHIMÚ Barcelona",
+          "neighborhood": "Port Olímpic and Poblenou",
+          "reason": "Because you love the skyline views at Le Bain, this rooftop restaurant over Poblenou gives you a city view with dinner.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Dry Martini",
+          "neighborhood": "Eixample",
+          "reason": "Because you love the classic, well-made martinis at Bemelmans Bar, this long-running Eixample bar is built around the martini.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Boadas Cocteleria",
+          "neighborhood": "El Raval",
+          "reason": "Because you love the classic cocktails at Bemelmans Bar, this old-school cocktail bar in El Raval serves well-made drinks rather than a rough divey crowd.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Opium Barcelona",
+          "neighborhood": "Port Olímpic and Poblenou",
+          "reason": "Because you love the party feel of Le Bain, this marina club with a sand-side terrace draws a young, fashionable crowd late into the night.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "10-adversarial-fake-city",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Waiters in tuxedos add theatrical flair",
+            "Spicy rigatoni is the signature dish",
+            "Crowd: affluent, dressed-up locals and visitors"
+          ]
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Lively brunch that suits groups of friends",
+            "Bright room with buzzy, energetic atmosphere",
+            "Crowd: young professionals and weekend brunch regulars"
+          ]
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Live piano in a glamorous hotel bar",
+            "Classic, old-New York setting that feels special",
+            "Crowd: affluent, well-dressed couples and hotel guests"
+          ]
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [
+            "Polished, stylish stop for a quick coffee",
+            "Cute, tidy setting with a pretty feel",
+            "Crowd: style-conscious shoppers and office workers, locals and visitors"
+          ]
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Skyline views from a rooftop",
+            "Dance floor for staying out late",
+            "Crowd: trendy, nightlife-loving twenty- and thirty-somethings"
+          ]
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [
+            "Far out in Bushwick, a trek from Manhattan",
+            "Hipster vibe that feels self-consciously cool",
+            "Crowd: young, trend-focused locals and Brooklyn creatives"
+          ]
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "dislike",
+          "traits": [
+            "Dim, dark room with a gritty feel",
+            "Divey, worn-in atmosphere that feels rough",
+            "Crowd: older locals and budget-minded regulars"
+          ]
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Carbone",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "The Cove, Paradise Island"
+        },
+        {
+          "favorite": "Sadelle's",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "Atlantis main resort, Paradise Island"
+        },
+        {
+          "favorite": "Bemelmans Bar",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "The Cove, Paradise Island"
+        },
+        {
+          "favorite": "Ralph's Coffee",
+          "homeNeighborhood": "Midtown",
+          "destinationNeighborhood": "Marina Village, Paradise Island"
+        },
+        {
+          "favorite": "Le Bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "The Royal at Atlantis, Paradise Island"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "The Cove, Paradise Island",
+          "reason": "Because you love the glamorous, classic setting of Bemelmans Bar, The Cove is where the refined, well-dressed crowd stays and dines.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "The Royal at Atlantis, Paradise Island",
+          "reason": "Because you love the trendy, nightlife-driven crowd at Le Bain, The Royal at Atlantis hosts live entertainment most nights.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Paranza by Michael White",
+          "neighborhood": "The Cove, Paradise Island",
+          "reason": "Because you love the spicy rigatoni at Carbone, Paranza's handmade pastas and elegant plates suit the same dressed-up crowd.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Fish by José Andrés",
+          "neighborhood": "The Cove, Paradise Island",
+          "reason": "Because you love the affluent, dressed-up crowd at Carbone, Fish's celebrity-chef seafood brings that same polished appeal.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Nobu",
+          "neighborhood": "Atlantis main resort, Paradise Island",
+          "reason": "Because you love the theatrical flair at Carbone, Nobu's sleek, intimate setting gives that same sense of occasion.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Carmine's",
+          "neighborhood": "Atlantis main resort, Paradise Island",
+          "reason": "Because you love the lively, group-friendly room at Sadelle's, Carmine's family-style dining suits a table of friends.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "Café Martinique",
+          "neighborhood": "The Cove, Paradise Island",
+          "reason": "Because you love the classic, glamorous feel of Bemelmans Bar, Café Martinique's quietly glamorous marina-side dining room fits the same taste.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Dilly Club",
+          "neighborhood": "Marina Village, Paradise Island",
+          "reason": "Because you love the polished, stylish stop of Ralph's Coffee, Dilly Club's specialty coffeehouse by day suits the same crowd.",
+          "basedOn": "Ralph's Coffee",
+          "verified": false
+        },
+        {
+          "name": "Moon Bar at Atlantis",
+          "neighborhood": "The Royal at Atlantis, Paradise Island",
+          "reason": "Because you love the classic hotel-bar glamour of Bemelmans Bar, Moon Bar's curated menu of whiskey classics suits the same well-dressed guests.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Aura",
+          "neighborhood": "Atlantis main resort, Paradise Island",
+          "reason": "Because you love the dance floor at Le Bain for staying out late, Aura's large late-night nightclub is the same kind of after-dark draw.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  }
+]
