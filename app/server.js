@@ -109,10 +109,11 @@ Rules:
 - Stay grounded in the note. You may add what is widely known about the place only if it clearly fits the note.
 - Be specific (e.g. "counter seating facing the kitchen", "special without being expensive", "too loud to talk"). Never generic (e.g. "good food", "nice vibe").
 - Add one more trait that starts with "Crowd: " and says plainly and specifically who typically goes there: their age, style, budget, and whether they are mostly locals or visitors (e.g. "Crowd: affluent, fashionable locals dressing up for a big night", "Crowd: young artists and musicians on a budget"). Be honest but never insulting.
+- Short notes are fine when they say anything about the place itself, even a single word about how it looks, feels, tastes, costs or how far it is: use them. Only when a note is nothing but plain praise or complaint with nothing about the place, don't guess: give that place "traits":[] and "needsMore":true.
 - Write everything in English.
 - Reply with JSON only, no other text, in this shape:
-{"places":[{"name":"...","kind":"love" or "dislike","traits":["...","..."]}]}
-Keep the places in the same order and with the same names you were given.`;
+{"places":[{"name":"...","kind":"love" or "dislike","traits":["...","..."],"needsMore":false}]}
+Keep the places in the same order you were given. Keep each name as given, except fix the spelling when it is clearly a misspelling of a well-known place in their home city.`;
 
 const GUIDE_SYSTEM = `You are a travel guide who recommends places based on a person's personal taste profile.
 You will get their home city, the places they love and dislike at home (what they love or dislike about each, and the crowd that goes there), a destination, and what the trip is for.
@@ -128,7 +129,7 @@ How to pick:
 - Each pick should be where the same crowd that goes to one of their favorites would go in the destination, for the same reason they love that favorite. Think: "what is the destination's version of this place, for these people?"
 - Usually tie a pick to one favorite. Use two only when a place clearly fits both.
 - Neighborhoods to stay in: where that crowd spends its time in the destination, and where a visitor can actually stay.
-- Write the reason as one line naming the favorite and the specific reason, like "Because you love the counter seating at Place X." Only name places from their list. Never generic (e.g. "great food", "popular spot").
+- Write the reason as one line naming the favorite and the specific reason, like "Because you love the counter seating at Place X." The reason must be one of the traits listed for that favorite (you may shorten it). Never describe a favorite with anything that isn't in its traits. Only name places from their list. Never generic (e.g. "great food", "popular spot").
 - Never recommend anything that matches what they said in their dislikes.
 - No single neighborhood should have more than 60% of the eat and drink picks.
 - "eat" is for places people mainly go to for a meal; "drink" is for bars and places people mainly go to for drinks.
@@ -136,7 +137,9 @@ How to pick:
 - Only recommend real places you are confident exist in the destination. Do not invent places.
 - Fit the picks to what the trip is for.
 - If you can search the web, use it (at most ${SEARCH_MAX} ${SEARCH_MAX === 1 ? "search" : "searches"}) to check where the crowd from their favorites actually lives and goes out in the destination today, and to check that your picks exist, are open, and are in the neighborhood you say. Search in English and in the destination's language when useful. Still reply with JSON only.
+- If the destination isn't a real city or region that people can travel to, don't make a guide: reply only {"problem":"<one short, plain sentence saying you couldn't find a real place called that>"}.
 - Do not include prices, price levels, opening hours, addresses, phone numbers, ratings, or reservation details. Name and neighborhood only.
+- Last, before you reply, check every pick against each of their dislikes, one by one: if a pick has any of the things they said they dislike about a place, replace it with one that doesn't.
 - Reply with JSON only, no other text, in this shape:
 {"areaMatches":[{"favorite":"...","homeNeighborhood":"...","destinationNeighborhood":"..."}],
  "neighborhoods":[{"name":"...","reason":"...","basedOn":"<favorite place name>"}],
@@ -162,7 +165,11 @@ async function handleTaste(body) {
   const user =
     `Home city: ${homeCity || "not given"}\n\n` +
     places.map((p) => `- [${p.kind}] ${p.name}: ${p.note}`).join("\n");
-  return askAI(TASTE_SYSTEM, user);
+  const result = await askAI(TASTE_SYSTEM, user);
+  // A place the AI couldn't read gets no traits at all (no half-made "Crowd:" line), so the
+  // taste card asks for more instead of showing a guess.
+  for (const p of Array.isArray(result.places) ? result.places : []) if (p.needsMore) p.traits = [];
+  return result;
 }
 
 // ---------- Booking links ----------
@@ -315,7 +322,7 @@ async function handleGuide(body) {
 
   const describe = (kind) =>
     places
-      .filter((p) => p.kind === kind)
+      .filter((p) => p.kind === kind && p.traits.length)
       .map((p) => `- ${p.name}: ${p.traits.join("; ")}`)
       .join("\n");
   const user =
@@ -324,7 +331,14 @@ async function handleGuide(body) {
     `PLACES THEY DISLIKE (and why) — avoid anything like these:\n${describe("dislike")}\n\n` +
     `Destination: ${destination}\nWhat the trip is for: ${purpose}`;
 
+  if (!places.some((p) => p.kind === "love" && p.traits.length)) {
+    throw new Error("We couldn't tell what you love from your notes. Add a few words about each favorite, then read your taste again.");
+  }
+
   let guide = await askAIWithRetry(GUIDE_SYSTEM, user, { webSearch: WEB_SEARCH });
+  // The AI says it can't make this guide (e.g. the destination isn't a real place): tell the
+  // person plainly, and don't retry, so a retry can't push it into making something up.
+  if (guide.problem) throw new Error(String(guide.problem).slice(0, 200));
 
   // Check the guide against two product rules, and if either fails, ask the AI once more
   // and say exactly what to fix: (1) enough picks, (2) no area has more than 60% of them.
@@ -340,6 +354,8 @@ async function handleGuide(body) {
     const retryProblems = guideProblems(retry);
     if (retryProblems.length < problems.length || (retryProblems.length === problems.length && pickCount(retry) > pickCount(guide))) guide = retry;
   }
+
+  if (!pickCount(guide)) throw new Error(`We couldn't make a guide for "${destination}". Check the city name and try again.`);
 
   // Enforce the size limits and mark every pick as unverified (we don't check places exist yet).
   const clean = (list, max) => (Array.isArray(list) ? list.slice(0, max) : []).map((p) => ({ ...p, verified: false }));

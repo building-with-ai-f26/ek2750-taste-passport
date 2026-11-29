@@ -66,7 +66,9 @@ function table(title, picks) {
 }
 
 async function main() {
-  const inputs = JSON.parse(fs.readFileSync(path.join(__dirname, "inputs.json"), "utf8"));
+  // ONLY=6,7 runs just those inputs (by number), e.g. to check a small fix without paying for all 10.
+  const only = (process.env.ONLY || "").split(",").filter(Boolean);
+  const inputs = JSON.parse(fs.readFileSync(path.join(__dirname, "inputs.json"), "utf8")).filter((i) => !only.length || only.includes(i.id.split("-")[0]));
   const date = new Date().toISOString().slice(0, 10);
   const raw = [];
   let md = `# Eval run: ${label} (${date})\n\nApp: ${APP}. Score each input with tests/evals/rubric.md (3 rules × 0–2 = /6, plus a yes/no trap for messy and adversarial inputs).\n\n`;
@@ -81,7 +83,7 @@ async function main() {
     try {
       result.taste = await post("/api/taste", { homeCity: input.homeCity, places: input.places });
       md += `**What the app thinks they like:**\n\n`;
-      for (const p of result.taste.places || []) md += `- ${p.kind === "love" ? "Loves" : "Dislikes"} ${p.name}: ${(p.traits || []).join("; ")}\n`;
+      for (const p of result.taste.places || []) md += `- ${p.kind === "love" ? "Loves" : "Dislikes"} ${p.name}: ${(p.traits || []).join("; ")}${p.needsMore ? " **(app asks for more: note too short)**" : ""}\n`;
       md += "\n";
       result.guide = await post("/api/guide", { homeCity: input.homeCity, places: result.taste.places, destination: input.destination, purpose: input.purpose });
       const g = result.guide;

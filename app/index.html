@@ -611,8 +611,10 @@
         card.dataset.name = p.name;
         card.append(el("span", `tag ${p.kind}`, p.kind === "love" ? "you love" : "you don't love"));
         card.append(el("h3", null, p.name));
+        if (p.needsMore) card.append(el("p", "error", "Your note was too short for us to tell. Tell us a bit more about what you " + (p.kind === "love" ? "love" : "don't like") + " here."));
         const list = el("div");
         (p.traits || []).forEach((t) => addTraitInput(list, t));
+        if (p.needsMore && !(p.traits || []).length) addTraitInput(list);
         const add = el("button", "btn small", "+ add a reason");
         add.type = "button";
         add.addEventListener("click", () => addTraitInput(list).focus());

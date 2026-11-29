@@ -1,0 +1,234 @@
+[
+  {
+    "id": "6-messy-typos",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Spicy rigatoni that's a standout dish",
+            "Fancy, special-occasion dining feel",
+            "Crowd: affluent, dressed-up diners splurging on a big night, mix of locals and visitors"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Piano martinis",
+            "Live piano and Madeline murals",
+            "Crowd: well-dressed, older affluent locals and hotel guests"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Weekend brunch as the main draw",
+            "Bagels and smoked fish brunch",
+            "Crowd: young professionals and couples, a mix of locals and visitors"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Dancing on an open-air rooftop",
+            "City views while the DJ plays",
+            "Crowd: stylish twenty- and thirty-somethings out for a night, locals and visitors, pricey door"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [
+            "Cute, charming look",
+            "Polished Ralph Lauren styling",
+            "Crowd: fashion-minded locals and tourists, style-conscious coffee drinkers"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [
+            "Far out in Bushwick, Brooklyn",
+            "Long trip from central Manhattan",
+            "Crowd: young, casual Brooklyn locals and pizza-loving foodies"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sunny's",
+          "kind": "dislike",
+          "traits": [
+            "Dingy, no-frills bar look",
+            "Rough, old-school neighborhood feel",
+            "Crowd: older regulars and budget-minded locals, plus bands at night"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Carbone",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "Bemelmans Bar",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "Sadelle's",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "Soho"
+        },
+        {
+          "favorite": "Le Bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "Soho"
+        },
+        {
+          "favorite": "Ralph's Coffee",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Mayfair"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Mayfair",
+          "reason": "Because you love the piano martinis and hotel-bar polish of Bemelmans Bar, and Mayfair is where well-dressed, affluent hotel guests spend their evenings.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Soho",
+          "reason": "Because you love the open-air rooftop energy at Le Bain, and Soho has the stylish rooftop nightlife for a night out with friends.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Sartoria",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the fancy, special-occasion feel at Carbone, and this Savile Row Italian restaurant suits a dressed-up splurge.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Sketch",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the polished styling at Ralph's Coffee, and this Mayfair dining room draws a style-conscious crowd.",
+          "basedOn": "Ralph's Coffee",
+          "verified": false
+        },
+        {
+          "name": "Balthazar",
+          "neighborhood": "Covent Garden",
+          "reason": "Because you love the weekend brunch as the main draw at Sadelle's, and Balthazar's brunch is built around a relaxed weekend table.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "Dishoom",
+          "neighborhood": "Soho",
+          "reason": "Because you love the bagel-and-smoked-fish weekend brunch at Sadelle's, and Dishoom's Carnaby branch serves a popular weekend brunch to a mixed crowd of locals and visitors.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "Granger & Co",
+          "neighborhood": "Notting Hill",
+          "reason": "Because you love the weekend brunch as the main draw at Sadelle's, and Granger & Co is known for its brunch crowd of young professionals and couples.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Connaught Bar",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the piano martinis at Bemelmans Bar, and this Mayfair hotel bar is known for its martinis with an older, affluent crowd.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Stanley's Rooftop Bar",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the city views from Le Bain's open-air rooftop, and this Mayfair rooftop offers panoramic views over the skyline.",
+          "basedOn": "Le Bain",
+          "verified": false
+        },
+        {
+          "name": "Sabine",
+          "neighborhood": "Soho",
+          "reason": "Because you love the DJ-led open-air rooftop at Le Bain, and Sabine's Soho rooftop has DJ sets and city views in the evening.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "7-messy-vague",
+    "taste": {
+      "places": [
+        {
+          "name": "Joe's Pizza",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "The Smith",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Blue Bottle",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Death & Co",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Balthazar",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Olive Garden",
+          "kind": "dislike",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Times Square",
+          "kind": "dislike",
+          "traits": [],
+          "needsMore": true
+        }
+      ]
+    },
+    "error": "We couldn't tell what you love from your notes. Add a few words about each favorite, then read your taste again.",
+    "checks": []
+  }
+]

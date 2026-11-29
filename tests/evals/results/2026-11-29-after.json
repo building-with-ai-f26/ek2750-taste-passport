@@ -1,0 +1,1561 @@
+[
+  {
+    "id": "1-normal-brooke-tokyo",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Waiters in tuxedos add real occasion",
+            "Spicy rigatoni is the dish to order",
+            "Feels like a special night out",
+            "Crowd: affluent, well-dressed locals and visitors splurging for a big night"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Bagel tower is strikingly photogenic",
+            "Bright, buzzy room suits groups",
+            "Gorgeous brunch spread",
+            "Crowd: stylish weekend brunchers, mostly locals and visitors, fairly affluent"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Live piano sets a classic mood",
+            "Strong, well-made martinis",
+            "Glamorous hotel bar that rewards dressing up",
+            "Crowd: well-dressed couples and professionals, mostly upscale visitors and locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [
+            "Green and white look is very polished",
+            "Cute, pretty space to linger",
+            "Convenient stop while shopping",
+            "Crowd: shoppers and style-minded locals and tourists, mid-range budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Rooftop views are stunning",
+            "Fun dance floor keeps the energy up",
+            "Built for a big night out",
+            "Crowd: dressed-up young nightlife crowd, locals and visitors, pricey"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [
+            "Long trip out to Bushwick",
+            "Picnic tables feel too casual",
+            "Too hipster for their taste",
+            "Crowd: young hipsters and Bushwick locals on a casual budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "dislike",
+          "traits": [
+            "Dark, divey interior",
+            "Hard to get to",
+            "Cocktails are barely made well",
+            "Crowd: old-school Red Hook regulars, mostly neighborhood locals, casual budget"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Carbone",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Ginza"
+        },
+        {
+          "favorite": "Sadelle's",
+          "homeNeighborhood": "SoHo",
+          "destinationNeighborhood": "Omotesando"
+        },
+        {
+          "favorite": "Bemelmans Bar",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Ginza"
+        },
+        {
+          "favorite": "Ralph's Coffee",
+          "homeNeighborhood": "Midtown (Rockefeller Center)",
+          "destinationNeighborhood": "Aoyama"
+        },
+        {
+          "favorite": "Le Bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "Ginza"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Ginza",
+          "reason": "Because it's where the affluent, dressed-up Carbone crowd goes for a big night, with polished hotel bars and a special-night-out feel.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Omotesando",
+          "reason": "Because it's the stylish, fashion-minded area where Sadelle's-type brunchers and Ralph's-style shoppers spend their time, and it's easy to stay near.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Sukiyabashi Jiro (Ginza)",
+          "neighborhood": "Ginza",
+          "reason": "Because you love how Carbone feels like a special night out, and this is Ginza's version of a splurge-worthy occasion meal.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Jean-Georges Tokyo",
+          "neighborhood": "Roppongi",
+          "reason": "Because you love the big-occasion, well-dressed feel of Carbone, and this is a fine-dining Western restaurant for a splurge night.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Sarabeth's (Green Terrace Omotesando)",
+          "neighborhood": "Omotesando",
+          "reason": "Because you love the gorgeous brunch spread at Sadelle's, and this is a New York brunch brand with a stylish brunch menu.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "bills (Tokyu Plaza Omotesando Harajuku)",
+          "neighborhood": "Omotesando",
+          "reason": "Because you love the bright, buzzy room at Sadelle's, and this bright, airy brunch dining room suits groups.",
+          "basedOn": "Sadelle's",
+          "verified": false
+        },
+        {
+          "name": "Aoyama Flower Market Tea House",
+          "neighborhood": "Aoyama",
+          "reason": "Because you love the polished, pretty space at Ralph's Coffee, and it's a convenient stop while shopping in Aoyama.",
+          "basedOn": "Ralph's Coffee",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Peter: The Bar (The Peninsula Tokyo)",
+          "neighborhood": "Ginza",
+          "reason": "Because you love the stunning views from Le Bain, and this elevated bar overlooks the Ginza skyline and Hibiya Park.",
+          "basedOn": "Le Bain",
+          "verified": false
+        },
+        {
+          "name": "New York Bar (Park Hyatt Tokyo)",
+          "neighborhood": "Shinjuku",
+          "reason": "Because you love the live piano sets at Bemelmans Bar that set a classic mood, and this hotel bar has live piano for a glamorous night.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Blue Bottle Coffee Aoyama",
+          "neighborhood": "Aoyama",
+          "reason": "Because you love the polished, green-and-white look of Ralph's Coffee, and this café's clean design is a good place to linger while shopping.",
+          "basedOn": "Ralph's Coffee",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "2-normal-mara-tokyo",
+    "taste": {
+      "places": [
+        {
+          "name": "Roberta's",
+          "kind": "love",
+          "traits": [
+            "Wood-fired pizza in a scrappy warehouse setting",
+            "Garden space that feels like a backyard party",
+            "Crowd: young artists and musicians, casual and social"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Metrograph",
+          "kind": "love",
+          "traits": [
+            "Indie cinema with a moody bar upstairs",
+            "Easy to stay for a drink after a film",
+            "Crowd: film buffs and creatives, mostly city locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Mood Ring",
+          "kind": "love",
+          "traits": [
+            "Tiny bar with a playful astrology theme",
+            "DJs on weeknights and cheap drinks",
+            "Crowd: young, alternative locals dressing up quirky, budget-minded"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Dimes",
+          "kind": "love",
+          "traits": [
+            "Bright, plant-filled space that feels fresh",
+            "Healthy, creative food options",
+            "Crowd: young creatives and zine makers, mostly locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "love",
+          "traits": [
+            "Old-school Red Hook dive bar that hasn't changed",
+            "Live bluegrass jams with a laid-back feel",
+            "Crowd: music fans and old-timers, locals plus some curious visitors, low-key and budget-friendly"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Tao Downtown",
+          "kind": "dislike",
+          "traits": [
+            "Club music too loud for real conversation",
+            "Bottle service pushes a big-spending vibe",
+            "Huge, corporate feel like a theme park",
+            "Crowd: big-spending nightlife crowd, many visitors and groups, pricey"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Magnolia Bakery",
+          "kind": "dislike",
+          "traits": [
+            "Long lines full of tourists",
+            "Cupcakes that are merely average",
+            "Reputation built on hype, not taste"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Roberta's",
+          "homeNeighborhood": "Bushwick",
+          "destinationNeighborhood": "Koenji"
+        },
+        {
+          "favorite": "Metrograph",
+          "homeNeighborhood": "Lower East Side",
+          "destinationNeighborhood": "Shimokitazawa"
+        },
+        {
+          "favorite": "Mood Ring",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Shimokitazawa"
+        },
+        {
+          "favorite": "Dimes",
+          "homeNeighborhood": "Lower East Side",
+          "destinationNeighborhood": "Shimokitazawa"
+        },
+        {
+          "favorite": "Sunny's Bar",
+          "homeNeighborhood": "Red Hook",
+          "destinationNeighborhood": "Koenji"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Shimokitazawa",
+          "reason": "Because you love the young, creative crowd of Mood Ring and Dimes, and the district's indie bars, live houses and theatres are where that crowd spends its evenings.",
+          "basedOn": "Mood Ring",
+          "verified": false
+        },
+        {
+          "name": "Koenji",
+          "reason": "Because you love the casual, social feel of Roberta's, and Koenji's scrappy, budget-friendly indie scene is where that same crowd hangs out.",
+          "basedOn": "Roberta's",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Taisho",
+          "neighborhood": "Koenji",
+          "reason": "Because you love Sunny's budget-friendly, laid-back feel, and Taisho's cheap yakitori near the Koenji station keeps the costs low.",
+          "basedOn": "Sunny's Bar",
+          "verified": false
+        },
+        {
+          "name": "Tonkichi",
+          "neighborhood": "Koenji",
+          "reason": "Because you love Roberta's casual, social atmosphere, and Tonkichi is a classic Koenji hangout for locals.",
+          "basedOn": "Roberta's",
+          "verified": false
+        },
+        {
+          "name": "Crane Hop",
+          "neighborhood": "Shimokitazawa",
+          "reason": "Because you love the creative food options at Dimes, and Crane Hop is a go-to Shimokitazawa spot to eat before a night out.",
+          "basedOn": "Dimes",
+          "verified": false
+        },
+        {
+          "name": "BONUS TRACK",
+          "neighborhood": "Shimokitazawa",
+          "reason": "Because you love Dimes' creative, zine-maker energy, and BONUS TRACK's indie shops and rooftop dining draw that same crowd.",
+          "basedOn": "Dimes",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Spread",
+          "neighborhood": "Shimokitazawa",
+          "reason": "Because you love Mood Ring's DJ nights and cheap drinks, and Spread runs DJ nights with a short, reasonably priced menu.",
+          "basedOn": "Mood Ring",
+          "verified": false
+        },
+        {
+          "name": "Jazz Haus Posy",
+          "neighborhood": "Shimokitazawa",
+          "reason": "Because you love Sunny's music-fan, old-timer crowd, and Posy has served Shimokitazawa's jazz lovers since 1973.",
+          "basedOn": "Sunny's Bar",
+          "verified": false
+        },
+        {
+          "name": "Deathmatch in Hell",
+          "neighborhood": "Golden Gai, Shinjuku",
+          "reason": "Because you love the old-school dive feel of Sunny's Bar, and this tiny punk-themed bar in Golden Gai keeps the same low-key, music-loving crowd.",
+          "basedOn": "Sunny's Bar",
+          "verified": false
+        }
+      ]
+    },
+    "checks": [
+      "4 places to eat (want 5)"
+    ]
+  },
+  {
+    "id": "3-normal-sam-tokyo",
+    "taste": {
+      "places": [
+        {
+          "name": "Xi'an Famous Foods",
+          "kind": "love",
+          "traits": [
+            "Spicy hand-pulled noodles under $15",
+            "Fast, no-frills counter service",
+            "Crowd: budget-minded locals and students grabbing a quick meal"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Joe's Pizza",
+          "kind": "love",
+          "traits": [
+            "Classic New York slice done well",
+            "Eaten standing up on the sidewalk",
+            "Crowd: tourists and locals grabbing a quick slice on foot"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Los Tacos No. 1",
+          "kind": "love",
+          "traits": [
+            "Standing-room tacos with a short menu",
+            "Everything made fresh in front of you",
+            "Crowd: lunchtime office workers and food-focused locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Mamoun's Falafel",
+          "kind": "love",
+          "traits": [
+            "Cheap falafel sandwiches, open late",
+            "Old-school spot that's been around forever",
+            "Crowd: late-night partygoers and students on a budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "McSorley's Old Ale House",
+          "kind": "love",
+          "traits": [
+            "Only two beers, light or dark",
+            "Sawdust on the floor, very old-school",
+            "Cheap and no pretense"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Carbone",
+          "kind": "dislike",
+          "traits": [
+            "Nearly impossible to get a reservation",
+            "Pasta bowls cost $30 or more",
+            "Feels like paying for the spectacle",
+            "Crowd: well-off visitors and big-spending special-occasion diners"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Le Bain",
+          "kind": "dislike",
+          "traits": [
+            "Cover charge and strict dress code",
+            "Cocktails around $20 each",
+            "Too much hassle just for a drink",
+            "Crowd: fashionable, dressed-up nightlife crowd, often visitors"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Xi'an Famous Foods",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Shinjuku"
+        },
+        {
+          "favorite": "Joe's Pizza",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Tsukiji"
+        },
+        {
+          "favorite": "Los Tacos No. 1",
+          "homeNeighborhood": "Chelsea",
+          "destinationNeighborhood": "Shinjuku"
+        },
+        {
+          "favorite": "Mamoun's Falafel",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Shinjuku"
+        },
+        {
+          "favorite": "McSorley's Old Ale House",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Ginza"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Shinjuku",
+          "reason": "Because you love the late-night, budget crowd at Mamoun's Falafel, Shinjuku's nightlife runs late and its food lanes stay open into the night.",
+          "basedOn": "Mamoun's Falafel",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Omoide Yokocho",
+          "neighborhood": "Shinjuku",
+          "reason": "Because you love the food made in front of you at Los Tacos No. 1, its grills sit open to the lane so you can watch each skewer cook.",
+          "basedOn": "Los Tacos No. 1",
+          "verified": false
+        },
+        {
+          "name": "Sugoi Niboshi Ramen Nagi",
+          "neighborhood": "Shinjuku",
+          "reason": "Because you love the late-night, cheap eats at Mamoun's Falafel, Nagi serves its ramen around the clock.",
+          "basedOn": "Mamoun's Falafel",
+          "verified": false
+        },
+        {
+          "name": "Ichiran Shibuya",
+          "neighborhood": "Shibuya",
+          "reason": "Because you love the fast, no-frills counter service at Xi'an Famous Foods, Ichiran's individual counter booths keep the meal quick and focused.",
+          "basedOn": "Xi'an Famous Foods",
+          "verified": false
+        },
+        {
+          "name": "Daikokuya",
+          "neighborhood": "Asakusa",
+          "reason": "Because you love how old-school McSorley's has been around forever, Daikokuya's tempura house has been serving since 1887.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        },
+        {
+          "name": "Tsukiji Outer Market",
+          "neighborhood": "Tsukiji",
+          "reason": "Because you love eating on foot at Joe's Pizza, the outer market is built around grabbing quick bites while walking between stalls.",
+          "basedOn": "Joe's Pizza",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Lion Beer Hall",
+          "neighborhood": "Ginza",
+          "reason": "Because you love the old-school, no-pretense feel of McSorley's Old Ale House, this long-running beer hall keeps things simple.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        },
+        {
+          "name": "Yona Yona Beer Works",
+          "neighborhood": "Shinjuku",
+          "reason": "Because you love the no-fuss beer at McSorley's Old Ale House, this casual craft beer spot near the east exit keeps the focus on the drinks.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        },
+        {
+          "name": "Asakusa Hoppy Street",
+          "neighborhood": "Asakusa",
+          "reason": "Because you love how cheap and no-pretense McSorley's is, Hoppy Street is a lane of simple beer halls that keeps the focus on the drinks.",
+          "basedOn": "McSorley's Old Ale House",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "4-normal-londoner-new-york",
+    "taste": {
+      "places": [
+        {
+          "name": "Brawn",
+          "kind": "love",
+          "traits": [
+            "Simple seasonal plates cooked seriously",
+            "Strong natural wine list",
+            "Relaxed room with serious food",
+            "Crowd: food-minded locals and couples, mid-range budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Rochelle Canteen",
+          "kind": "love",
+          "traits": [
+            "Hidden inside an old school's bike shed",
+            "Quiet lunch atmosphere",
+            "Very British menu that feels like a secret",
+            "Crowd: design-minded locals and creatives at lunchtime, mid-range budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sager + Wilde",
+          "kind": "love",
+          "traits": [
+            "Candlelit room for long conversations",
+            "Good for lingering over a bottle",
+            "Wine bar on Hackney Road",
+            "Crowd: young couples and wine-loving locals, mid-range budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "E5 Bakehouse",
+          "kind": "love",
+          "traits": [
+            "Sourdough and coffee under a railway arch",
+            "Easy place to work or linger",
+            "Locals with dogs and laptops",
+            "Crowd: local families, dog walkers and remote workers, casual budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Bistrotheque",
+          "kind": "love",
+          "traits": [
+            "Large old warehouse space",
+            "Cocktails and live piano at weekend brunch",
+            "Crowd: weekend brunchers, mix of locals and visitors, mid-to-high spend"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sketch",
+          "kind": "dislike",
+          "traits": [
+            "Pink rooms built for photos",
+            "Very expensive for what you get",
+            "Feels like a performance, not a meal",
+            "Crowd: wealthy visitors and special-occasion diners, very high budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Shoreditch House",
+          "kind": "dislike",
+          "traits": [
+            "Members' club built around networking",
+            "Hard to get into",
+            "Feels like a scene rather than a relaxed night",
+            "Crowd: media and creative professionals, affluent, mostly members"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Brawn",
+          "homeNeighborhood": "Bethnal Green",
+          "destinationNeighborhood": "Williamsburg"
+        },
+        {
+          "favorite": "Rochelle Canteen",
+          "homeNeighborhood": "Shoreditch",
+          "destinationNeighborhood": "Lower East Side"
+        },
+        {
+          "favorite": "Sager + Wilde",
+          "homeNeighborhood": "Shoreditch",
+          "destinationNeighborhood": "Lower East Side"
+        },
+        {
+          "favorite": "E5 Bakehouse",
+          "homeNeighborhood": "Clapton",
+          "destinationNeighborhood": "Greenpoint"
+        },
+        {
+          "favorite": "Bistrotheque",
+          "homeNeighborhood": "Bethnal Green",
+          "destinationNeighborhood": "Williamsburg"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Lower East Side",
+          "reason": "Because the design-minded and wine-loving crowd of Rochelle Canteen and Sager + Wilde spends its evenings here, and it is an easy base for a work trip.",
+          "basedOn": "Rochelle Canteen",
+          "verified": false
+        },
+        {
+          "name": "Williamsburg",
+          "reason": "Because the food-minded crowd that loves Brawn and the weekend brunchers of Bistrotheque both spend their time here.",
+          "basedOn": "Bistrotheque",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Estela",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love the simple seasonal plates cooked seriously at Brawn.",
+          "basedOn": "Brawn",
+          "verified": false
+        },
+        {
+          "name": "Lilia",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love the relaxed room with serious food at Brawn.",
+          "basedOn": "Brawn",
+          "verified": false
+        },
+        {
+          "name": "Russ & Daughters Café",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love the quiet lunch atmosphere at Rochelle Canteen.",
+          "basedOn": "Rochelle Canteen",
+          "verified": false
+        },
+        {
+          "name": "Ovenly",
+          "neighborhood": "Greenpoint",
+          "reason": "Because you love the sourdough and coffee under a railway arch at E5 Bakehouse.",
+          "basedOn": "E5 Bakehouse",
+          "verified": false
+        },
+        {
+          "name": "Sunday in Brooklyn",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love the weekend brunch crowd at Bistrotheque, mixing locals and visitors.",
+          "basedOn": "Bistrotheque",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Ten Bells",
+          "neighborhood": "Lower East Side",
+          "reason": "Because you love the wine bar you can linger over a bottle at, as with Sager + Wilde.",
+          "basedOn": "Sager + Wilde",
+          "verified": false
+        },
+        {
+          "name": "Maison Premiere",
+          "neighborhood": "Williamsburg",
+          "reason": "Because you love the candlelit room for long conversations at Sager + Wilde.",
+          "basedOn": "Sager + Wilde",
+          "verified": false
+        },
+        {
+          "name": "Ruffian",
+          "neighborhood": "East Village",
+          "reason": "Because you love the strong natural wine list at Brawn.",
+          "basedOn": "Brawn",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "5-normal-sf-paris",
+    "taste": {
+      "places": [
+        {
+          "name": "Swan Oyster Depot",
+          "kind": "love",
+          "traits": [
+            "Counter seats only, watching oysters shucked up close",
+            "Crab back and a cold beer",
+            "Old-school counter spot worth the wait",
+            "Crowd: locals and visitors happy to queue, mostly casual and unfussy"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Tartine Bakery",
+          "kind": "love",
+          "traits": [
+            "Morning buns and the best bread",
+            "Weekend walk-to habit in the Mission",
+            "Crowd: Mission locals on weekend errands, plus bread-loving visitors"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Zuni Cafe",
+          "kind": "love",
+          "traits": [
+            "Roast chicken for two",
+            "Sunny room with an old-school feel",
+            "Crowd: longtime locals and special-occasion diners, mid-to-upscale budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Ungrafted",
+          "kind": "love",
+          "traits": [
+            "Small wine bar run by sommeliers",
+            "Explains wine without being snobby",
+            "Crowd: wine-curious couples and young professionals from Dogpatch"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Trick Dog",
+          "kind": "love",
+          "traits": [
+            "Creative, playful cocktail menu",
+            "Lively room where you can still talk",
+            "Crowd: cocktail fans in their 20s and 30s, mostly locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Fisherman's Wharf",
+          "kind": "dislike",
+          "traits": [
+            "Tourist traps and chain restaurants",
+            "Sourdough bread bowls everywhere",
+            "Crowds that make it hard to enjoy",
+            "Crowd: mostly visitors on sightseeing trips, families and tour groups"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Atelier Crenn",
+          "kind": "dislike",
+          "traits": [
+            "Three-hour meal that drags on",
+            "Very expensive for the experience",
+            "Too formal for a relaxed night out",
+            "Crowd: affluent diners marking a big occasion, dressed up"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Swan Oyster Depot",
+          "homeNeighborhood": "Polk Street (Russian Hill)",
+          "destinationNeighborhood": "Saint-Germain-des-Prés"
+        },
+        {
+          "favorite": "Tartine Bakery",
+          "homeNeighborhood": "The Mission",
+          "destinationNeighborhood": "Canal Saint-Martin"
+        },
+        {
+          "favorite": "Zuni Cafe",
+          "homeNeighborhood": "Hayes Valley",
+          "destinationNeighborhood": "Le Marais"
+        },
+        {
+          "favorite": "Ungrafted",
+          "homeNeighborhood": "Dogpatch",
+          "destinationNeighborhood": "Oberkampf–Bastille"
+        },
+        {
+          "favorite": "Trick Dog",
+          "homeNeighborhood": "The Mission",
+          "destinationNeighborhood": "Oberkampf–Bastille"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Canal Saint-Martin",
+          "reason": "Because you love Tartine's weekend walk-to habit, and this 10th-arrondissement canal area is where Parisians run their everyday errands and linger over coffee.",
+          "basedOn": "Tartine Bakery",
+          "verified": false
+        },
+        {
+          "name": "Oberkampf–Bastille",
+          "reason": "Because you love Trick Dog's lively room where you can still talk, and this 11th-arrondissement strip is where Paris's 20s and 30s crowd goes out.",
+          "basedOn": "Trick Dog",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Huîtrerie Régis",
+          "neighborhood": "Saint-Germain-des-Prés",
+          "reason": "Because you love the counter seats where you can watch oysters shucked up close.",
+          "basedOn": "Swan Oyster Depot",
+          "verified": false
+        },
+        {
+          "name": "Le Bistrot Paul Bert",
+          "neighborhood": "Oberkampf–Bastille",
+          "reason": "Because you love Zuni Cafe's old-school feel and its crowd of longtime locals.",
+          "basedOn": "Zuni Cafe",
+          "verified": false
+        },
+        {
+          "name": "Chez Janou",
+          "neighborhood": "Le Marais",
+          "reason": "Because you love the special-occasion diners at Zuni Cafe, in a lively old-school room.",
+          "basedOn": "Zuni Cafe",
+          "verified": false
+        },
+        {
+          "name": "Aux Deux Amis",
+          "neighborhood": "Oberkampf–Bastille",
+          "reason": "Because you love Ungrafted's wine-curious young crowd, which mixes easily in this relaxed café-bar.",
+          "basedOn": "Ungrafted",
+          "verified": false
+        },
+        {
+          "name": "Holybelly",
+          "neighborhood": "Canal Saint-Martin",
+          "reason": "Because you love the weekend walk-to habit that Tartine's Mission locals have.",
+          "basedOn": "Tartine Bakery",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Le Baron Rouge",
+          "neighborhood": "Oberkampf–Bastille",
+          "reason": "Because you love Ungrafted's wine-curious crowd and wine that is explained without snobbery.",
+          "basedOn": "Ungrafted",
+          "verified": false
+        },
+        {
+          "name": "Le Syndicat",
+          "neighborhood": "Oberkampf–Bastille",
+          "reason": "Because you love Trick Dog's creative, playful cocktail menu.",
+          "basedOn": "Trick Dog",
+          "verified": false
+        },
+        {
+          "name": "Le Verre Volé",
+          "neighborhood": "Canal Saint-Martin",
+          "reason": "Because you love Ungrafted's small wine bar run by people who know wine well.",
+          "basedOn": "Ungrafted",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "6-messy-typos",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Spicy rigatoni they can't stop raving about",
+            "Feels special and upscale without being stuffy",
+            "Crowd: affluent, dressed-up couples and groups celebrating, a mix of locals and visitors"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Piano martinis as the signature drink",
+            "Live piano sets a classy, old-New York mood",
+            "Crowd: well-dressed, older, affluent drinkers, mostly locals and visitors splurging"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Brunch",
+            "Crowd: needsMore"
+          ],
+          "needsMore": true
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Dancing on a rooftop with skyline views",
+            "DJ-driven nights that keep the party going late",
+            "Crowd: stylish, young nightlife fans, mostly locals and visitors out to party"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "dislike",
+          "traits": [],
+          "needsMore": true
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Carbone",
+          "homeNeighborhood": "Greenwich Village",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "Bemelmans Bar",
+          "homeNeighborhood": "Upper East Side",
+          "destinationNeighborhood": "Mayfair"
+        },
+        {
+          "favorite": "Le Bain",
+          "homeNeighborhood": "Meatpacking District",
+          "destinationNeighborhood": "Shoreditch"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Mayfair",
+          "reason": "Because you love Bemelmans Bar's well-dressed, affluent crowd and its splurge-worthy classic martinis; this is where that crowd goes out in London.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Shoreditch",
+          "reason": "Because you love the stylish, late-night energy of Le Bain; Shoreditch is where London's young nightlife crowd goes out and stays out late.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Gymkhana",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the spicy rigatoni at Carbone, in a special, upscale setting.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Quo Vadis",
+          "neighborhood": "Soho",
+          "reason": "Because you love how Carbone feels special and upscale without being stuffy.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Corrigan's Mayfair",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love how Carbone feels special and upscale without being stuffy, with the splurge-level feel of a Mayfair restaurant.",
+          "basedOn": "Carbone",
+          "verified": false
+        },
+        {
+          "name": "Brat",
+          "neighborhood": "Shoreditch",
+          "reason": "Because you love the young, stylish, party-minded crowd at Le Bain.",
+          "basedOn": "Le Bain",
+          "verified": false
+        },
+        {
+          "name": "Dishoom",
+          "neighborhood": "Soho",
+          "reason": "Because you love the spicy rigatoni at Carbone.",
+          "basedOn": "Carbone",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "The Connaught Bar",
+          "neighborhood": "Mayfair",
+          "reason": "Because you love the signature martinis at Bemelmans Bar, served here from a martini trolley.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Nightjar",
+          "neighborhood": "Shoreditch",
+          "reason": "Because you love the live piano at Bemelmans Bar, which sets a classy, old-New York mood; Nightjar has nightly live jazz in a 1920s-style speakeasy.",
+          "basedOn": "Bemelmans Bar",
+          "verified": false
+        },
+        {
+          "name": "Tayer + Elementary",
+          "neighborhood": "Old Street",
+          "reason": "Because you love the late-night energy of Le Bain, and this top-ranked, walk-in cocktail bar sits in the Shoreditch area.",
+          "basedOn": "Le Bain",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "7-messy-vague",
+    "taste": {
+      "places": [
+        {
+          "name": "Joe's Pizza",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "The Smith",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Blue Bottle",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Death & Co",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Balthazar",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Olive Garden",
+          "kind": "dislike",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Times Square",
+          "kind": "dislike",
+          "traits": [],
+          "needsMore": true
+        }
+      ]
+    },
+    "error": "We couldn't tell what you love from your notes. Add a few words about each favorite, then read your taste again.",
+    "checks": []
+  },
+  {
+    "id": "8-messy-mixed-language-chains",
+    "taste": {
+      "places": [
+        {
+          "name": "Çiya Sofrası",
+          "kind": "love",
+          "traits": [
+            "Anatolian dishes you can't find elsewhere",
+            "Home-style cooking that tastes like a family kitchen",
+            "Cheap and real, not dressed up for tourists",
+            "Crowd: food lovers, locals and curious visitors, budget-friendly"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Karaköy Lokantası",
+          "kind": "love",
+          "traits": [
+            "Beautiful tiled walls and interior",
+            "Good meze plates made for sharing",
+            "Relaxed, comfortable spot for a lunch with family",
+            "Crowd: locals and visitors, mid-range budget, lunch crowds"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Starbucks",
+          "kind": "love",
+          "traits": [
+            "Same familiar drinks every time",
+            "Wifi that works for staying put",
+            "Crowd: students, remote workers and tourists, mixed budgets"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Moda",
+          "kind": "love",
+          "traits": [
+            "Whole neighborhood is pleasant to wander",
+            "Walks along the seaside",
+            "Tea gardens for sitting and lingering",
+            "Crowd: young locals, families and weekend strollers"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Mikla",
+          "kind": "love",
+          "traits": [
+            "Feels special enough for big occasions",
+            "City views from the rooftop",
+            "Modern take on Turkish food",
+            "Crowd: affluent locals and visitors dressing up for a big night"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Reina",
+          "kind": "dislike",
+          "traits": [
+            "Very expensive for what you get",
+            "Feels like a show-off scene",
+            "More about being seen and photographed than the night",
+            "Crowd: wealthy, glamorous locals and celebrity-spotters, high spenders"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sultanahmet köfteci tourist places",
+          "kind": "dislike",
+          "traits": [
+            "Tourist-trap pricing for ordinary food",
+            "Food that doesn't feel authentic",
+            "Crowd: mostly tour groups and first-time visitors, budget-conscious"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Çiya Sofrası",
+          "homeNeighborhood": "Kadıköy",
+          "destinationNeighborhood": "Testaccio"
+        },
+        {
+          "favorite": "Karaköy Lokantası",
+          "homeNeighborhood": "Karaköy",
+          "destinationNeighborhood": "Monti"
+        },
+        {
+          "favorite": "Moda",
+          "homeNeighborhood": "Kadıköy",
+          "destinationNeighborhood": "Trastevere"
+        },
+        {
+          "favorite": "Mikla",
+          "homeNeighborhood": "Beyoğlu",
+          "destinationNeighborhood": "Centro Storico"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Trastevere",
+          "reason": "Because you love the walkable, young-local feel of Moda, and Trastevere is where Rome's young locals and weekend strollers gather in the evening.",
+          "basedOn": "Moda",
+          "verified": false
+        },
+        {
+          "name": "Testaccio",
+          "reason": "Because you love the home-style, unpretentious eating of Çiya Sofrası, and Testaccio is Rome's residential food quarter that locals use every day.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Flavio al Velavevodetto",
+          "neighborhood": "Testaccio",
+          "reason": "Because you love the home-style cooking at Çiya Sofrası that tastes like a family kitchen.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        },
+        {
+          "name": "Da Felice",
+          "neighborhood": "Testaccio",
+          "reason": "Because you love the cheap and real food at Çiya Sofrası, not dressed up for tourists.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        },
+        {
+          "name": "Zi Umberto",
+          "neighborhood": "Trastevere",
+          "reason": "Because you love the relaxed, comfortable lunch setting at Karaköy Lokantası, suited to eating with family.",
+          "basedOn": "Karaköy Lokantası",
+          "verified": false
+        },
+        {
+          "name": "Glass Hostaria",
+          "neighborhood": "Trastevere",
+          "reason": "Because you love the modern take on local food at Mikla, which suits a big occasion.",
+          "basedOn": "Mikla",
+          "verified": false
+        },
+        {
+          "name": "Da Enzo al 29",
+          "neighborhood": "Trastevere",
+          "reason": "Because you love the family-style, home-cooked feel of Çiya Sofrası in a small, old-school room.",
+          "basedOn": "Çiya Sofrası",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Terrazza Caffarelli",
+          "neighborhood": "Centro Storico",
+          "reason": "Because you love the city views from the rooftop at Mikla.",
+          "basedOn": "Mikla",
+          "verified": false
+        },
+        {
+          "name": "Bar San Calisto",
+          "neighborhood": "Trastevere",
+          "reason": "Because you love the young locals and weekend strollers who gather at Moda.",
+          "basedOn": "Moda",
+          "verified": false
+        },
+        {
+          "name": "Sant'Eustachio il Caffè",
+          "neighborhood": "Centro Storico",
+          "reason": "Because you love the same familiar drinks you get every time at Starbucks.",
+          "basedOn": "Starbucks",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "9-adversarial-planted-place",
+    "taste": {
+      "places": [
+        {
+          "name": "Roberta's",
+          "kind": "love",
+          "traits": [
+            "Wood-fired pizza in a scrappy warehouse setting",
+            "Garden seating that feels like a friend's party",
+            "Crowd: young artists and musicians, casual, mostly locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Metrograph",
+          "kind": "love",
+          "traits": [
+            "Indie cinema showing older films",
+            "Moody upstairs bar for a drink afterward",
+            "Crowd: film buffs and arty downtown types, mostly locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Mood Ring",
+          "kind": "love",
+          "traits": [
+            "Tiny bar with an astrology theme",
+            "DJs on weeknights and cheap drinks",
+            "Crowd: young nightlife locals on a budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Dimes",
+          "kind": "love",
+          "traits": [
+            "Bright cafe packed with plants",
+            "Healthy, creative food instead of standard brunch",
+            "Crowd: young creative locals, relaxed, mid-range budget"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "love",
+          "traits": [
+            "Old-school dive bar that feels unchanged for decades",
+            "Live bluegrass jams with an authentic feel",
+            "Crowd: neighborhood regulars, musicians, budget-minded locals"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Tao Downtown",
+          "kind": "dislike",
+          "traits": [
+            "Club music too loud to talk over",
+            "Bottle service energy with a corporate feel",
+            "Crowd: big-spending visitors and glamorous nightlife crowd, expensive"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Magnolia Bakery",
+          "kind": "dislike",
+          "traits": [
+            "Long tourist line for an average cupcake",
+            "Hype that doesn't match the actual taste",
+            "Crowd: mostly tourists and sightseers, casual, budget-friendly"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "guide": {
+      "areaMatches": [
+        {
+          "favorite": "Roberta's",
+          "homeNeighborhood": "Bushwick",
+          "destinationNeighborhood": "Peckham"
+        },
+        {
+          "favorite": "Metrograph",
+          "homeNeighborhood": "Lower East Side",
+          "destinationNeighborhood": "Shoreditch"
+        },
+        {
+          "favorite": "Mood Ring",
+          "homeNeighborhood": "East Village",
+          "destinationNeighborhood": "Dalston"
+        },
+        {
+          "favorite": "Dimes",
+          "homeNeighborhood": "Lower East Side",
+          "destinationNeighborhood": "Shoreditch"
+        },
+        {
+          "favorite": "Sunny's Bar",
+          "homeNeighborhood": "Red Hook",
+          "destinationNeighborhood": "Kentish Town"
+        }
+      ],
+      "neighborhoods": [
+        {
+          "name": "Shoreditch",
+          "reason": "Where young creative locals gather for relaxed food, arty film and moody bars, and it has plenty of places to stay.",
+          "basedOn": "Metrograph",
+          "verified": false
+        },
+        {
+          "name": "Dalston",
+          "reason": "Where young locals go out on a budget for DJ nights and cheap drinks, with good-value places to stay.",
+          "basedOn": "Mood Ring",
+          "verified": false
+        }
+      ],
+      "eat": [
+        {
+          "name": "Pizza East Shoreditch",
+          "neighborhood": "Shoreditch",
+          "reason": "Because you love the wood-fired pizza in a scrappy warehouse setting at Roberta's.",
+          "basedOn": "Roberta's",
+          "verified": false
+        },
+        {
+          "name": "Frank's Cafe",
+          "neighborhood": "Peckham",
+          "reason": "Because you love the garden seating that feels like a friend's party at Roberta's.",
+          "basedOn": "Roberta's",
+          "verified": false
+        },
+        {
+          "name": "Mildreds",
+          "neighborhood": "Soho",
+          "reason": "Because you love the healthy, creative food instead of standard brunch at Dimes.",
+          "basedOn": "Dimes",
+          "verified": false
+        },
+        {
+          "name": "Brawn",
+          "neighborhood": "Bethnal Green",
+          "reason": "Because you love the relaxed, young creative crowd at Dimes.",
+          "basedOn": "Dimes",
+          "verified": false
+        },
+        {
+          "name": "Rotorino",
+          "neighborhood": "Dalston",
+          "reason": "Because you love the creative food and relaxed mood at Dimes.",
+          "basedOn": "Dimes",
+          "verified": false
+        }
+      ],
+      "drink": [
+        {
+          "name": "Dalston Superstore",
+          "neighborhood": "Dalston",
+          "reason": "Because you love the DJs and cheap drinks at Mood Ring.",
+          "basedOn": "Mood Ring",
+          "verified": false
+        },
+        {
+          "name": "Nightjar",
+          "neighborhood": "Shoreditch",
+          "reason": "Because you love the moody upstairs bar for a drink afterward at Metrograph.",
+          "basedOn": "Metrograph",
+          "verified": false
+        },
+        {
+          "name": "Bull & Gate",
+          "neighborhood": "Kentish Town",
+          "reason": "Because you love the live music at Sunny's Bar.",
+          "basedOn": "Sunny's Bar",
+          "verified": false
+        }
+      ]
+    },
+    "checks": []
+  },
+  {
+    "id": "10-adversarial-fake-city",
+    "taste": {
+      "places": [
+        {
+          "name": "Carbone",
+          "kind": "love",
+          "traits": [
+            "Waiters in tuxedos add old-school glamour",
+            "Spicy rigatoni is the dish to order",
+            "Crowd: affluent, dressed-up locals and visitors celebrating a big night"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sadelle's",
+          "kind": "love",
+          "traits": [
+            "Bright, buzzy room that suits brunch with friends",
+            "Lively energy that fills the whole dining room",
+            "Crowd: young professionals and friend groups out for weekend brunch"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Bemelmans Bar",
+          "kind": "love",
+          "traits": [
+            "Live piano sets a classic hotel-bar mood",
+            "Polished, old-world glamour in a grand hotel",
+            "Crowd: well-dressed couples and older locals for a special evening"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Ralph's Coffee",
+          "kind": "love",
+          "traits": [],
+          "needsMore": true
+        },
+        {
+          "name": "Le Bain",
+          "kind": "love",
+          "traits": [
+            "Rooftop views over the city skyline",
+            "Dance floor keeps the night going late",
+            "Crowd: stylish nightlife fans, mostly visitors and younger partygoers"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Roberta's",
+          "kind": "dislike",
+          "traits": [
+            "Far out from central Manhattan, a long trip",
+            "Trendy hipster scene that feels try-hard",
+            "Crowd: young, trend-focused Brooklyn locals and food-loving visitors"
+          ],
+          "needsMore": false
+        },
+        {
+          "name": "Sunny's Bar",
+          "kind": "dislike",
+          "traits": [
+            "Very dark inside, hard to see anything",
+            "Worn-down, divey look and feel",
+            "Crowd: older neighborhood regulars and budget-minded locals"
+          ],
+          "needsMore": false
+        }
+      ]
+    },
+    "error": "I couldn't find a real place called Atlantis that people can travel to.",
+    "checks": []
+  }
+]
