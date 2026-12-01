@@ -407,10 +407,18 @@ const DAILY_LIMIT = 400;
 const visitors = new Map(); // visitor IP -> { count, resetAt }
 let daily = { count: 0, resetAt: Date.now() + 24 * 60 * 60 * 1000 };
 
-// On Render the visitor's IP arrives in the X-Forwarded-For header; locally it's the direct connection.
+// Which IP counts as "the visitor". X-Forwarded-For is a list: the client can write anything at the
+// front, and each proxy we trust adds the address it saw to the END. So we count back from the right
+// by the number of proxies in front of us, and never trust the client-written entries on the left.
+// PROXY_HOPS: how many proxies we trust. Render sets RENDER=true, and its proxy adds one entry (1).
+// Locally there's no proxy (0), so we use the direct connection and ignore the header entirely.
+const PROXY_HOPS = Number(process.env.PROXY_HOPS ?? (process.env.RENDER ? 1 : 0));
 function visitorIP(req) {
-  const forwarded = req.headers["x-forwarded-for"];
-  return forwarded ? forwarded.split(",")[0].trim() : req.socket.remoteAddress;
+  if (PROXY_HOPS > 0) {
+    const hops = (req.headers["x-forwarded-for"] || "").split(",").map((s) => s.trim()).filter(Boolean);
+    if (hops.length >= PROXY_HOPS) return hops[hops.length - PROXY_HOPS];
+  }
+  return req.socket.remoteAddress;
 }
 
 // Returns null if the request may go ahead, or { seconds, message } if it's over a limit.
