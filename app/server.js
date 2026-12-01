@@ -410,9 +410,11 @@ let daily = { count: 0, resetAt: Date.now() + 24 * 60 * 60 * 1000 };
 // Which IP counts as "the visitor". X-Forwarded-For is a list: the client can write anything at the
 // front, and each proxy we trust adds the address it saw to the END. So we count back from the right
 // by the number of proxies in front of us, and never trust the client-written entries on the left.
-// PROXY_HOPS: how many proxies we trust. Render sets RENDER=true, and its proxy adds one entry (1).
-// Locally there's no proxy (0), so we use the direct connection and ignore the header entirely.
-const PROXY_HOPS = Number(process.env.PROXY_HOPS ?? (process.env.RENDER ? 1 : 0));
+// PROXY_HOPS: how many entries the proxies add. On Render (which sets RENDER=true) the visitor's
+// request goes through Cloudflare and then Render's own load balancer, and the header arrives as
+// "<anything the client wrote>, <visitor>, <Cloudflare>, <Render balancer>" (checked live Dec 1),
+// so the visitor is 3rd from the right. Locally there's no proxy (0): use the direct connection.
+const PROXY_HOPS = Number(process.env.PROXY_HOPS ?? (process.env.RENDER ? 3 : 0));
 function visitorIP(req) {
   if (PROXY_HOPS > 0) {
     const hops = (req.headers["x-forwarded-for"] || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -458,21 +460,6 @@ http
         "Referrer-Policy": "strict-origin-when-cross-origin", // links out don't reveal full page addresses
       });
       return fs.createReadStream(path.join(__dirname, "index.html")).pipe(res);
-    }
-    // TEMPORARY (Dec 1): shows how Render's proxies fill in the IP headers, so PROXY_HOPS can be set
-    // correctly. Only echoes the caller's own request. Remove once the rate limit is fixed.
-    if (req.method === "GET" && req.url === "/api/debug-ip") {
-      const h = req.headers;
-      return sendJSON(res, 200, {
-        xForwardedFor: (h["x-forwarded-for"] || "").split(",").map((s) => s.trim()).filter(Boolean),
-        cfConnectingIp: h["cf-connecting-ip"] || null,
-        trueClientIp: h["true-client-ip"] || null,
-        xRealIp: h["x-real-ip"] || null,
-        socket: req.socket.remoteAddress,
-        renderEnv: Boolean(process.env.RENDER),
-        proxyHops: PROXY_HOPS,
-        chosen: visitorIP(req),
-      });
     }
     const handler = routes[req.url];
     if (req.method === "POST" && handler) {
