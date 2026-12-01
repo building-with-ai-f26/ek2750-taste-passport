@@ -459,6 +459,21 @@ http
       });
       return fs.createReadStream(path.join(__dirname, "index.html")).pipe(res);
     }
+    // TEMPORARY (Dec 1): shows how Render's proxies fill in the IP headers, so PROXY_HOPS can be set
+    // correctly. Only echoes the caller's own request. Remove once the rate limit is fixed.
+    if (req.method === "GET" && req.url === "/api/debug-ip") {
+      const h = req.headers;
+      return sendJSON(res, 200, {
+        xForwardedFor: (h["x-forwarded-for"] || "").split(",").map((s) => s.trim()).filter(Boolean),
+        cfConnectingIp: h["cf-connecting-ip"] || null,
+        trueClientIp: h["true-client-ip"] || null,
+        xRealIp: h["x-real-ip"] || null,
+        socket: req.socket.remoteAddress,
+        renderEnv: Boolean(process.env.RENDER),
+        proxyHops: PROXY_HOPS,
+        chosen: visitorIP(req),
+      });
+    }
     const handler = routes[req.url];
     if (req.method === "POST" && handler) {
       const limited = checkRateLimit(req);
