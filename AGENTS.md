@@ -81,6 +81,14 @@ Not used by the app: `Intent.md`, `Plan.md`, `journal/`, `SPONSOR_MEMO.md` (cour
   It sends 30 empty POSTs to `/api/split`, which fail input checks before any AI call. Afterwards your
   network is blocked from the AI features for 10 minutes.
   One persona-script run counts 27 (3 taste + 6 guides × 4), over the limit: see "Test with personas".
+- `GOOGLE_PLACES_KEY`: Google Maps Platform key with only "Places API (New)" turned on. Gives each
+  restaurant and bar in a guide a photo (`/api/place-photo`). Without it, those cards have no photo.
+  Where-to-stay cards use free Wikipedia photos of the neighborhood and need no key.
+  Prices (checked Dec 2026): a place search about $0.032, a photo about $0.007; each month the first
+  5,000 searches and 1,000 photos are free. A guide asks for about 8.
+- `PHOTO_DAILY_LIMIT`: Google photo lookups a day, default `33` (about 1,000 a month, the free amount,
+  about 4 guides a day). Raise it for demo day. Photos don't count toward the visitor rate limit.
+  No limit until the end of Sunday Dec 13, 2026 (Esra's call); the daily limit starts Dec 14.
 - Voice input needs Chrome, Safari or Edge (the browser does speech-to-text). The speak button doesn't appear in Firefox.
 
 ## Test with personas

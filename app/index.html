@@ -314,6 +314,19 @@
       border-left: 2px dashed var(--sand); background: var(--paper);
     }
     .guide-group .card h3 { font-size: 28px; }
+    /* Photo across the top of a guide card, stopping at the numbered stub */
+    .pick-photo { position: relative; display: block; width: calc(100% + 44px); margin: -26px -20px 20px -24px; padding: 0; border: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand); cursor: zoom-in; animation: photo-in .7s var(--ease) both; }
+    .pick-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+    .card:hover .pick-photo img { transform: scale(1.04); }
+    .photo-source { position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 500; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+    /* The photo, large, with its full credit */
+    .photo-view { border: none; padding: 0; background: transparent; max-width: min(960px, calc(100vw - 24px)); }
+    .photo-view::backdrop { background: rgba(20, 16, 14, .8); backdrop-filter: blur(6px); }
+    .photo-view img { display: block; max-width: 100%; max-height: 78vh; border-radius: 18px; }
+    .photo-view-credit { margin: 10px 4px 0; font-size: 13px; color: rgba(255, 255, 255, .85); }
+    .photo-view-credit a { color: #fff; }
+    .photo-view .close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); font-size: 18px; cursor: pointer; }
+    @keyframes photo-in { from { opacity: 0; } }
     .pick-hood { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 4px 0 14px; }
     .pick-spacer { height: 10px; }
     .pick-reason { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.3; color: var(--wine); margin: 0; }
@@ -509,6 +522,11 @@
   </div>
 
   <!-- Sign-in window -->
+  <dialog class="photo-view" id="photoView">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <img alt="" referrerpolicy="no-referrer" />
+    <p class="photo-view-credit"></p>
+  </dialog>
   <dialog class="auth-dialog" id="authDialog">
     <h3>sign in</h3>
     <p>Sign in to save your favorite places and guides. (optional)</p>
@@ -697,7 +715,7 @@
   <footer>
     <div class="wrap">
       <div class="wordmark">taste <em>passport</em></div>
-      <div class="fine"><span>Same taste, new city.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></div>
+      <div class="fine"><span>Same taste, new city.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> and Google Maps</span></div>
     </div>
   </footer>
 
@@ -1314,8 +1332,79 @@
       card.append(el("p", "pick-reason", p.reason));
       if (p.basedOn) card.append(el("p", "pick-based", `Based on ${p.basedOn}`));
       card.append(pickLinks(p, type, destination, bookings));
+      // Photo. Where to stay: the neighborhood, from Wikipedia. Restaurants and bars: a photo of that
+      // exact place from Google Maps; if there isn't one, the card just has no photo.
+      if (type === "stay") {
+        areaPhoto(p.name, destination).then((photo) => photo && addPhoto(card, { src: photo.src, source: "Wikipedia", placeUrl: photo.page }));
+      } else {
+        post("/api/place-photo", { name: p.name, neighborhood: p.neighborhood, destination })
+          .then((g) => g.photo && addPhoto(card, { src: g.photo, source: "Google Maps", by: g.author, byUrl: g.authorUrl, placeUrl: g.mapsUrl }))
+          .catch(() => {});
+      }
       return card;
     }
+
+    // ---------- Photos on the guide ----------
+    // Restaurants and bars: a photo from Google Maps, found by our server (/api/place-photo).
+    // Where to stay: a free photo of the neighborhood from Wikipedia (only freely licensed photos,
+    // no key needed, asked straight from the visitor's browser).
+    const wikiApi = (site, params) => fetch(`https://${site}/w/api.php?${new URLSearchParams({ action: "query", format: "json", origin: "*", ...params })}`).then((r) => r.json());
+
+    const areaPhotos = new Map(); // one lookup per neighborhood
+    function areaPhoto(area, destination) {
+      const name = String(area).split(/[(,]/)[0].trim();
+      const key = `${name}|${destination}`.toLowerCase();
+      if (!areaPhotos.has(key)) {
+        areaPhotos.set(key, (async () => {
+          try {
+            const query = new URLSearchParams({
+              generator: "search", gsrsearch: `${name} ${destination}`, gsrlimit: "3",
+              prop: "pageimages|info", inprop: "url", piprop: "thumbnail", pithumbsize: "900",
+            });
+            const data = await wikiApi("en.wikipedia.org", Object.fromEntries(query));
+            const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
+            // Skip maps, flags and crests: we want a photo of the place.
+            const hit = pages.find((pg) => pg.thumbnail && !/\.svg|map|locator|flag|coat_of_arms|logo|seal/i.test(pg.thumbnail.source));
+            return hit ? { src: hit.thumbnail.source, page: hit.fullurl } : null;
+          } catch {
+            return null;
+          }
+        })());
+      }
+      return areaPhotos.get(key);
+    }
+
+    // Puts a photo at the top of a card once it has loaded (skipped if it fails or is tiny).
+    // The card shows only a small source name ("Google Maps"); tapping the photo opens it large
+    // with the full credit. Google allows that: the photographer's name may be one tap away.
+    // photo: { src, source, by, byUrl, placeUrl }
+    function addPhoto(card, photo) {
+      if (!isWebLink(photo.src) || card.querySelector(".pick-photo")) return;
+      const img = new Image();
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => {
+        if (img.naturalWidth < 300) return;
+        const box = el("button", "pick-photo");
+        box.type = "button";
+        box.setAttribute("aria-label", `See the photo of ${card.querySelector("h3").textContent} larger`);
+        box.append(img, el("span", "photo-source", photo.source));
+        box.addEventListener("click", () => openPhoto(photo));
+        card.prepend(box);
+      };
+      img.src = photo.src;
+    }
+
+    function openPhoto(photo) {
+      const view = $("photoView");
+      view.querySelector("img").src = photo.src;
+      const credit = view.querySelector(".photo-view-credit");
+      credit.replaceChildren();
+      if (photo.by) credit.append("photo by ", isWebLink(photo.byUrl) ? linkTo(photo.by, photo.byUrl) : photo.by, " · ");
+      credit.append(isWebLink(photo.placeUrl) ? linkTo(`open on ${photo.source}`, photo.placeUrl) : photo.source);
+      view.showModal();
+    }
+    $("photoView").addEventListener("click", (e) => { if (e.target === $("photoView")) $("photoView").close(); }); // tap outside to close
 
     // Shows a guide. Returns a promise that finishes when all booking searches are done.
     // With { saved: true } (a saved trip) it does no searches and uses the saved links.

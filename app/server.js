@@ -7,6 +7,7 @@
 //   3. POST /api/guide   — asks the AI for a city guide based on your taste.
 //   4. POST /api/split   — splits a spoken sentence into a place name and a note.
 //   5. POST /api/booking — finds a restaurant's real table booking page with one web search.
+//   6. POST /api/place-photo — finds a restaurant or bar on Google Maps and returns one of its photos.
 // Your OpenRouter key is only used here, never sent to the browser.
 
 const http = require("http");
@@ -391,7 +392,64 @@ function sendJSON(res, status, obj) {
   res.end(JSON.stringify(obj));
 }
 
-const routes = { "/api/taste": handleTaste, "/api/guide": handleGuide, "/api/split": handleSplit, "/api/booking": handleBooking };
+// ---------- Place photos (Google Maps) ----------
+// For each restaurant or bar in a guide: one Google search for the place, then one of its photos.
+// Google's prices (checked Dec 2026): a search is about $0.032 and a photo about $0.007, but every
+// month the first 5,000 searches and the first 1,000 photos are free. PHOTO_DAILY_LIMIT keeps us near
+// the free photos: 33 a day is about 1,000 a month (about 4 guides a day). Raise it for demo day.
+// Esra asked for no limit until the end of Sunday Dec 13, 2026 (New York time); it starts after that.
+// Without GOOGLE_PLACES_KEY in .env, guides simply show no photos for restaurants and bars.
+const GOOGLE_KEY = process.env.GOOGLE_PLACES_KEY;
+const PHOTO_DAILY_LIMIT = Number(process.env.PHOTO_DAILY_LIMIT || 33);
+const PHOTO_LIMIT_STARTS = new Date("2026-12-14T00:00:00-05:00");
+let photoDay = { count: 0, resetAt: Date.now() + 24 * 60 * 60 * 1000 };
+const photoCache = new Map(); // "name|area|city" -> answer, kept 24 hours so reopening a trip doesn't pay again
+
+async function handlePlacePhoto(body) {
+  const { name, neighborhood, destination } = body;
+  if (!GOOGLE_KEY || !name || !destination) return { photo: null };
+  const key = [name, neighborhood, destination].join("|").toLowerCase();
+  const cached = photoCache.get(key);
+  if (cached && cached.until > Date.now()) return cached.answer;
+  const now = Date.now();
+  if (now > photoDay.resetAt) photoDay = { count: 0, resetAt: now + 24 * 60 * 60 * 1000 };
+  if (now >= PHOTO_LIMIT_STARTS && photoDay.count >= PHOTO_DAILY_LIMIT) return { photo: null }; // today's photos are used up
+  photoDay.count++;
+
+  // 1. Find the place. Only these fields are asked for, which keeps the search in the cheaper price tier.
+  //    Google now and then leaves the photos out of its answer (Dec 4: 1 in 6 tries), so if it finds
+  //    the place without photos, ask once more.
+  let place;
+  for (let tries = 0; tries < 2 && !place?.photos?.length; tries++) {
+    const search = await fetch("https://places.googleapis.com/v1/places:searchText", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": GOOGLE_KEY, "X-Goog-FieldMask": "places.displayName,places.googleMapsUri,places.photos" },
+      body: JSON.stringify({ textQuery: [name, neighborhood, destination].filter(Boolean).join(", "), pageSize: 1 }),
+    });
+    const found = await search.json();
+    if (!search.ok) throw new Error(found.error?.message || "Couldn't look up the photo.");
+    place = found.places?.[0];
+    if (!place) break; // Google doesn't know the place: asking again won't help
+  }
+  const first = place?.photos?.[0];
+  // Make sure Google found the same place, not just something nearby: the names must share a word.
+  const words = (text) => plain(String(text || "")).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && w !== "the");
+  const sameName = words(name).some((w) => words(place?.displayName?.text).includes(w));
+  let answer = { photo: null };
+  if (first && sameName) {
+    // 2. Get a link to the photo itself (Google's address, so our key never reaches the browser).
+    const media = await fetch(`https://places.googleapis.com/v1/${first.name}/media?maxWidthPx=900&skipHttpRedirect=true`, { headers: { "X-Goog-Api-Key": GOOGLE_KEY } });
+    const { photoUri } = await media.json();
+    const author = first.authorAttributions?.[0] || {};
+    if (photoUri) answer = { photo: photoUri, author: author.displayName || "", authorUrl: author.uri || "", mapsUrl: place.googleMapsUri || "" };
+  }
+  console.log(`  photo for ${name}: ${answer.photo ? "found" : "none"} (${photoDay.count} today${now >= PHOTO_LIMIT_STARTS ? ` of ${PHOTO_DAILY_LIMIT}` : ", no limit until Dec 14"})`);
+  // Remember a photo for a day; "no photo" only for 10 minutes, in case Google was just having a moment.
+  photoCache.set(key, { answer, until: Date.now() + (answer.photo ? 24 * 60 : 10) * 60 * 1000 });
+  return answer;
+}
+
+const routes = { "/api/taste": handleTaste, "/api/guide": handleGuide, "/api/split": handleSplit, "/api/booking": handleBooking, "/api/place-photo": handlePlacePhoto };
 
 // ---------- Rate limits (protect the OpenRouter bill) ----------
 // Every /api/ request counts, whether or not it reaches the AI. A guide counts as 4, because one guide
@@ -400,8 +458,9 @@ const routes = { "/api/taste": handleTaste, "/api/guide": handleGuide, "/api/spl
 //    guide, 5 booking links) is about 20, so a real person rarely hits this.
 // 2. Whole app: at most 400 a day from everyone together (about 20 full runs, roughly $1; at worst
 //    about $4 if it were all guides), a backstop in case someone gets around the per-visitor limit.
+// Photos don't count here: a guide asks for about 8 at once and has its own daily limit.
 // Counts live in memory, so they reset when the server restarts.
-const COST = { "/api/guide": 4 };
+const COST = { "/api/guide": 4, "/api/place-photo": 0 }; // photos have their own daily limit (above)
 const VISITOR_LIMIT = Number(process.env.VISITOR_LIMIT || 25); // raise locally for the persona script
 const VISITOR_WINDOW_MS = 10 * 60 * 1000;
 const DAILY_LIMIT = 400;
@@ -426,7 +485,7 @@ function visitorIP(req) {
 
 // Returns null if the request may go ahead, or { seconds, message } if it's over a limit.
 function checkRateLimit(req) {
-  const cost = COST[req.url] || 1;
+  const cost = COST[req.url] ?? 1;
   const now = Date.now();
   if (now > daily.resetAt) daily = { count: 0, resetAt: now + 24 * 60 * 60 * 1000 };
   if (daily.count + cost > DAILY_LIMIT) {
