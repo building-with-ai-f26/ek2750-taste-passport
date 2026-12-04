@@ -41,6 +41,16 @@
     .status { font-size: 14px; color: var(--muted); }
     .error { font-size: 14px; color: var(--red); font-weight: 500; }
     .step { padding: 120px 0; }
+    /* App-style screens: one step on screen at a time, sliding in from the side you're heading to */
+    .screen:not(.current) { display: none !important; }
+    body:not([data-screen="top"]) .marquee { display: none; }
+    .step.screen { min-height: 100vh; padding-top: 110px; }
+    .screen.enter-fwd { animation: screen-in .5s var(--ease) backwards; } /* "backwards": no leftover transform afterwards, which would break fixed bars inside */
+    .screen.enter-back { animation: screen-back .5s var(--ease) backwards; }
+    @keyframes screen-in { from { opacity: 0; transform: translateX(48px); } }
+    @keyframes screen-back { from { opacity: 0; transform: translateX(-48px); } }
+    .back-btn { background: none; border: 0; padding: 0; margin: 0 0 22px; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+    .back-btn:hover { color: var(--red); }
     .step-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 56px; }
 
     /* Buttons */
@@ -102,12 +112,17 @@
     .hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 8, .05) 40%, rgba(20, 10, 8, .55)); pointer-events: none; }
     .hero-inner { position: relative; z-index: 2; width: 100%; padding: 0 48px 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
     .hero-copy { max-width: 620px; }
-    .hero .kicker { color: #fff; }
+    /* "now boarding": a solid red pill with a blinking dot, so it reads on any photo */
+    .hero .kicker { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: var(--red); border-radius: 999px; padding: 7px 14px 7px 12px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .4); }
+    .hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1.4s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
     .hero h1 { font-size: clamp(64px, 10vw, 148px); letter-spacing: -.045em; }
     .hero h1 em { letter-spacing: -.02em; }
     .hero .lede { max-width: 460px; font-size: 18px; margin: 24px 0 30px; color: rgba(255, 255, 255, .9); }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    .sample-link { display: inline-block; margin-top: 18px; color: #fff; }
+    .sample-row { margin: 18px 0 0; font-size: 14px; color: rgba(255, 255, 255, .9); }
+    .sample-link { color: #fff; margin-left: 10px; }
+    .sample-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero .split-line > * { display: inline-block; animation: rise 1s var(--ease) both; }
     .hero .split-line:nth-child(2) > * { animation-delay: .12s; }
 
@@ -262,8 +277,14 @@
     .trip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
     .trip-grid label.field { color: rgba(255, 255, 255, .85); }
     .trip-grid input { background: rgba(255, 255, 255, .9); }
+    .trip-grid input.needs { border-color: var(--red); box-shadow: 0 0 0 4px rgba(200, 16, 46, .55); animation: nudge .4s var(--ease); }
+    @keyframes nudge { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .trip-msg { font-family: var(--serif); font-style: italic; font-size: 20px; margin: 0 0 18px; }
     .trip-msg:empty { display: none; }
+    .trip-sign-in { color: #fff; }
+    .trip-sign-in:hover { color: #fff; opacity: .8; }
+    .save-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+    .save-row .status:empty { display: none; }
     #trip .actions { justify-content: center; margin-top: 26px; }
     #trip .error { color: #fff; }
 
@@ -344,7 +365,16 @@
     @media (max-width: 760px) {
       .step { padding: 80px 0; }
       .trip-grid, .checkin, .pass-list { grid-template-columns: 1fr; }
-      .pad { position: static; }
+      .pad { position: relative; top: 0; z-index: 30; } /* above the cards, so its pinned bar stays on top */
+      /* Phones: progress and "read my taste" sit in a bar pinned to the bottom of the screen */
+      .pad-dock {
+        position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; padding: 12px; border-radius: 22px;
+        background: rgba(255, 255, 255, .82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 16px 40px -16px rgba(30, 40, 60, .45), inset 0 0 0 1px rgba(255, 255, 255, .7);
+      }
+      .pad-dock .progress { margin: 0 0 10px; padding: 0 4px; background: none; }
+      .pad-dock .actions { margin-top: 0; }
+      #places { padding-bottom: 200px; }
       .hero-inner { padding: 96px 22px 28px; }
       .pass-wrap { width: 100%; transform: none; }
       .window, .window-glass { border-radius: 40px; }
@@ -398,12 +428,12 @@
   </nav>
 
   <!-- Hero: photo, headline, boarding pass -->
-  <header class="hero" id="top">
+  <header class="hero screen" id="top">
     <div class="hero-frame">
       <div class="hero-photo"><img id="heroPhoto" src="https://images.unsplash.com/photo-1533656338503-b22f63e96cd8?auto=format&fit=crop&w=2000&q=80" alt="Pastel houses stacked on a cliff above the sea" /></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="kicker">[ now boarding ]</p>
+          <p class="kicker">now boarding</p>
           <h1><span class="split-line"><span>same taste,</span></span><br /><span class="split-line"><span><em>new city.</em></span></span></h1>
           <p class="lede">Tell us the places you love at home, and the ones you don't. We'll learn why, and find their match wherever you're going.</p>
           <!-- Signed out: sign in / continue without signing in. Signed in (or no accounts): begin / your trips. -->
@@ -413,7 +443,10 @@
             <a class="btn" href="#places" id="heroBegin">begin <span class="arrow">→</span></a>
             <a class="btn ghost hidden" href="#trips" id="heroTrips">your trips</a>
           </div>
-          <button class="link-btn sample-link" type="button" data-sample>or try it with sample New York places →</button>
+          <p class="sample-row">or try a sample:
+            <button class="link-btn sample-link" type="button" data-sample="london">New York → London</button>
+            <button class="link-btn sample-link" type="button" data-sample="tokyo">New York → Tokyo</button>
+          </p>
         </div>
 
         <div class="pass-wrap" aria-hidden="true">
@@ -472,7 +505,7 @@
   </dialog>
 
   <!-- Step 1: places. Write (or paste) on the left, one place per line; boarding passes appear on the right. -->
-  <section class="step" id="places">
+  <section class="step screen" id="places">
     <div class="wrap">
       <div class="step-head reveal">
         <div>
@@ -492,6 +525,7 @@
             <p class="or">or start from your saved places</p>
             <select id="listSelect" aria-label="Your saved places"></select>
           </div>
+          <div class="pad-dock">
           <div class="progress" id="progress" aria-live="polite">
             <div class="progress-top"><span class="progress-text" id="progressText"></span><span class="progress-left" id="progressLeft"></span></div>
             <div class="progress-bar">
@@ -505,8 +539,12 @@
             <span class="status" id="listMsg"></span>
             <span class="error" id="tasteError"></span>
           </div>
-          <p class="or">in a hurry?</p>
-          <button class="btn small" type="button" data-sample>fill in sample places</button>
+          </div>
+          <p class="or">in a hurry? try a sample</p>
+          <div class="sample-btns">
+            <button class="btn small" type="button" data-sample="london">New York → London</button>
+            <button class="btn small" type="button" data-sample="tokyo">New York → Tokyo</button>
+          </div>
         </div>
 
         <!-- Right: one boarding pass per place, filled in right on the card -->
@@ -541,8 +579,9 @@
   </section>
 
   <!-- Step 3: trip, through an airplane window -->
-  <section class="step hidden" id="trip">
+  <section class="step screen hidden" id="trip">
     <div class="wrap">
+      <button class="back-btn" type="button" data-go="places">← your places</button>
       <div class="window reveal">
         <div class="window-glass">
           <img src="https://images.unsplash.com/photo-1644418634481-918f39597be8?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy" />
@@ -563,6 +602,7 @@
             </div>
             <div class="actions">
               <button class="btn light" id="guideBtn">make my guide</button>
+              <button class="link-btn trip-sign-in hidden" type="button" id="tripSignIn">sign in to save your guide</button>
               <span class="error" id="guideError"></span>
             </div>
           </div>
@@ -572,15 +612,19 @@
   </section>
 
   <!-- Step 4: guide -->
-  <section class="step hidden" id="guide">
+  <section class="step screen hidden" id="guide">
     <div class="wrap">
+      <button class="back-btn" type="button" data-go="trip">← change the trip</button>
       <div class="step-head">
         <div>
           <p class="kicker">03 — your itinerary</p>
           <h2 id="guideTitle">your guide</h2>
           <div class="route"><b id="routeFrom">home</b><span class="line"></span><b id="routeTo"></b></div>
           <p class="intro">Every pick is tied to something you love. These places haven't been checked yet, so confirm they exist and are open before you go.</p>
-          <p class="status" id="tripSaveMsg"></p>
+          <div class="save-row">
+            <button class="btn small primary hidden" type="button" id="saveTripBtn">♡ sign in to save this trip</button>
+            <p class="status" id="tripSaveMsg"></p>
+          </div>
         </div>
       </div>
       <div id="guideBody"></div>
@@ -588,7 +632,7 @@
   </section>
 
   <!-- Saved places (signed in only): one list per home city -->
-  <section class="step soft hidden" id="savedPlaces">
+  <section class="step screen soft hidden" id="savedPlaces">
     <div class="wrap">
       <p class="kicker">saved</p>
       <h2>saved <em>places</em></h2>
@@ -598,7 +642,7 @@
   </section>
 
   <!-- Saved trips (signed in only) -->
-  <section class="step hidden" id="trips">
+  <section class="step screen hidden" id="trips">
     <div class="wrap">
       <p class="kicker">saved</p>
       <h2>your <em>trips</em></h2>
@@ -898,6 +942,7 @@
     function hideTaste() {
       $("taste").classList.add("hidden");
       $("trip").classList.add("hidden");
+      $("guide").classList.add("hidden"); // a guide made from the old places is closed too
       $("tasteCards").replaceChildren();
       $("tripMsg").textContent = "";
       tasteFor = null;
@@ -930,6 +975,8 @@
             (name.value.trim() ? first.querySelector(".pc-note") : name).focus({ preventScroll: true });
           }, true]]);
       }
+      // Already read these exact places? Go straight on, no second AI call.
+      if (tasteFor && tasteFor === placesKey()) return goTo("trip");
       btn.disabled = true;
       btn.classList.add("busy");
       btn.textContent = "reading your taste…";
@@ -939,7 +986,7 @@
         $("listMsg").textContent = "";
         $("tripMsg").textContent = "";
         // On to "where to?". If some notes were too short, ask about them first, then move on.
-        const goToTrip = () => $("trip").scrollIntoView({ behavior: "smooth" });
+        const goToTrip = () => goTo("trip");
         if (!askForMore(goToTrip)) goToTrip();
         // Read for a saved city without editing it? Save the taste to it automatically,
         // so next time that city goes straight to the trip.
@@ -1062,12 +1109,24 @@
     }
 
     // ---------- Step 3 & 4: trip and guide ----------
+    ["destination", "purpose"].forEach((id) => $(id).addEventListener("input", () => { if ($(id).value.trim()) $(id).classList.remove("needs"); }));
     $("guideBtn").addEventListener("click", async () => {
       const btn = $("guideBtn");
       const destination = $("destination").value.trim();
       const purpose = $("purpose").value.trim();
       $("guideError").textContent = "";
-      if (!destination || !purpose) { $("guideError").textContent = "Add a destination and what the trip is for."; return; }
+      // Missing something? Same as step one: a popup saying what, the empty boxes outlined in red,
+      // and "got it" puts the cursor in the first empty one.
+      const missing = [];
+      if (!destination) missing.push([$("destination"), "Where are you going? Add a destination."]);
+      if (!purpose) missing.push([$("purpose"), "Add what the trip is for, like “a romantic weekend” or “a solo food trip”."]);
+      if (missing.length) {
+        missing.forEach(([input]) => { input.classList.remove("needs"); void input.offsetWidth; input.classList.add("needs"); });
+        const list = el("ul", "popup-list");
+        missing.forEach(([, text]) => list.append(el("li", null, text)));
+        return openPopup("almost there", missing.length > 1 ? "Two quick things before we can make your guide." : "One more thing before we can make your guide.", [list],
+          [["got it", () => missing[0][0].focus(), true]]);
+      }
       btn.disabled = true;
       btn.classList.add("busy");
       btn.textContent = "making your guide… (about 30 seconds)";
@@ -1076,7 +1135,7 @@
         const guide = await post("/api/guide", { homeCity, places: currentTaste(), destination, purpose });
         const bookingsDone = renderGuide(guide, destination);
         $("guide").classList.remove("hidden");
-        $("guide").scrollIntoView({ behavior: "smooth" });
+        goTo("guide");
         // Signed in: save the trip now, then again once the booking links are in,
         // so reopening it later shows them without paying for the searches again.
         const tripId = await saveTrip(homeCity, destination, purpose, guide);
@@ -1172,6 +1231,8 @@
       $("routeFrom").textContent = $("homeCity").value.trim() || "home";
       $("routeTo").textContent = destination;
       $("tripSaveMsg").textContent = "";
+      unsavedTrip = null;
+      show("saveTripBtn", false);
       const body = $("guideBody");
       body.replaceChildren();
       const bookings = saved ? null : [];
@@ -1194,28 +1255,35 @@
     }
 
     // ---------- Sample places (for demos) ----------
-    // Esra's own New York places, copied from her account, so a demo can skip the typing.
-    // They come with their taste reasons, so the page goes straight to "your trip" (no AI call).
-    const SAMPLE = /*TEMP*/{"homeCity": "New York", "places": [{"kind": "love", "name": "Carbone", "note": "Glamorous, waiters in tuxedos, the spicy rigatoni. Feels like a special night out and you might see someone famous."}, {"kind": "love", "name": "Sadelle's", "note": "Gorgeous brunch, the bagel tower is so photogenic. Bright and buzzy, perfect with friends."}, {"kind": "love", "name": "Bemelmans Bar", "note": "Classic, glamorous hotel bar with live piano. Great martinis, I love getting dressed up for it."}, {"kind": "love", "name": "Ralph's Coffee", "note": "So cute and polished, green and white everything. My go-to coffee stop when I'm shopping."}, {"kind": "love", "name": "Le Bain", "note": "Rooftop at The Standard with amazing views and a fun dance floor. Great for a big night out."}, {"kind": "dislike", "name": "Roberta's", "note": "Long trek to Bushwick, picnic tables and too hipster. Not my scene at all."}, {"kind": "dislike", "name": "Sunny's Bar", "note": "Dark and divey, hard to get to and they barely make cocktails."}]};
+    // Samples for demo day, so people can try it fast: New York places plus a trip, ready to go.
+    // TEMP: made-up places for now; Esra will send the real lists.
+    const SAMPLES = /*TEMP*/{
+      london: {"homeCity": "New York", "destination": "London", "purpose": "a long weekend with friends", "places": [{"kind": "love", "name": "Carbone", "note": "Glamorous, waiters in tuxedos, the spicy rigatoni. Feels like a special night out and you might see someone famous."}, {"kind": "love", "name": "Sadelle's", "note": "Gorgeous brunch, the bagel tower is so photogenic. Bright and buzzy, perfect with friends."}, {"kind": "love", "name": "Bemelmans Bar", "note": "Classic, glamorous hotel bar with live piano. Great martinis, I love getting dressed up for it."}, {"kind": "love", "name": "Ralph's Coffee", "note": "So cute and polished, green and white everything. My go-to coffee stop when I'm shopping."}, {"kind": "love", "name": "Le Bain", "note": "Rooftop at The Standard with amazing views and a fun dance floor. Great for a big night out."}, {"kind": "dislike", "name": "Roberta's", "note": "Long trek to Bushwick, picnic tables and too hipster. Not my scene at all."}, {"kind": "dislike", "name": "Sunny's Bar", "note": "Dark and divey, hard to get to and they barely make cocktails."}]},
+      tokyo: {"homeCity": "New York", "destination": "Tokyo", "purpose": "a solo food trip", "places": [{"kind": "love", "name": "Katz's Delicatessen", "note": "The pastrami is unreal and it's been the same forever. Loud, no-frills, totally a New York classic."}, {"kind": "love", "name": "Russ & Daughters", "note": "Old-school counter, perfect smoked fish and bagels. Small family shop that takes the food really seriously."}, {"kind": "love", "name": "Ippudo", "note": "Rich ramen, lively room, quick seat at the bar when I'm eating alone."}, {"kind": "love", "name": "Death & Co", "note": "Tiny, dim cocktail bar where the bartenders are serious about their drinks. Great on my own at the bar."}, {"kind": "love", "name": "Joe's Pizza", "note": "Cheap, perfect slice you eat standing up. Nothing fancy, just really good."}, {"kind": "dislike", "name": "Tao Downtown", "note": "Huge, loud and clubby. Feels like it's more about the scene than the food, and way overpriced."}, {"kind": "dislike", "name": "Serendipity 3", "note": "Touristy, long lines, and the food is more for photos than for eating."}]},
+    };
 
-    function loadSample() {
+    // Fills in a sample's places and its trip (destination and what it's for).
+    // If a sample comes with taste reasons, it skips the reading and goes straight to the trip (no AI call).
+    function loadSample(name) {
+      const sample = SAMPLES[name];
       if (db) $("listSelect").value = "";
-      fillPlaces(SAMPLE.homeCity, SAMPLE.places);
+      fillPlaces(sample.homeCity, sample.places);
       updateSaveLabel();
-      const hasTaste = SAMPLE.places.every((p) => p.traits?.length);
-      if (hasTaste) {
-        showTaste(SAMPLE.places.map((p) => ({ kind: p.kind, name: p.name, traits: p.traits })));
-        listMsg("Sample New York places are in, with their taste reading. Change anything and you'll read your taste again.");
-        $("tripMsg").textContent = "Using the sample New York taste. Where are you going?";
-        $("trip").scrollIntoView({ behavior: "smooth" });
-        $("destination").focus({ preventScroll: true });
+      $("destination").value = sample.destination;
+      $("purpose").value = sample.purpose;
+      const route = `${sample.homeCity} → ${sample.destination}`;
+      if (sample.places.every((p) => p.traits?.length)) {
+        showTaste(sample.places.map((p) => ({ kind: p.kind, name: p.name, traits: p.traits })));
+        listMsg(`Sample ${route} is in, with its taste reading.`);
+        $("tripMsg").textContent = `Sample trip: ${route}.`;
+        goTo("trip");
       } else {
         hideTaste();
-        listMsg("Sample New York places are in. Press read my taste.");
-        $("places").scrollIntoView({ behavior: "smooth" });
+        listMsg(`Sample ${route} is in. Press read my taste.`);
+        goTo("places");
       }
     }
-    document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", loadSample));
+    document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => loadSample(b.dataset.sample)));
 
     // ---------- Accounts (Supabase) ----------
     // The project URL and publishable key are public by design, like the PostHog key. Row Level
@@ -1225,6 +1293,7 @@
     const SUPABASE_KEY = "sb_publishable_TuCUmANdCyLkqOEZzh-vKA_fBhiGxDP";
     const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
     let user = null;
+    let unsavedTrip = null; // a guide made while signed out, saved once they sign in
     let savedLists = []; // this person's saved places, one list per home city
 
     const authMsg = (text) => { $("authMsg").textContent = text || ""; };
@@ -1244,6 +1313,9 @@
       show("trips", !!user);
       show("savedPlaces", !!user);
       show("saveListBtn", !!user);
+      show("tripSignIn", !user && !!db);
+      show("saveTripBtn", !user && !!unsavedTrip);
+      if (user && unsavedTrip) { const t = unsavedTrip; saveTrip(t.homeCity, t.destination, t.purpose, t.guide); }
       if (!user) {
         savedLists = [];
         show("savedPick", false);
@@ -1341,7 +1413,7 @@
     // Fills step one with a saved list, ready to make a guide from it or to edit and save again.
     function useList(list) {
       $("listSelect").value = list.id;
-      if (!loadList(list)) $("places").scrollIntoView({ behavior: "smooth" });
+      if (!loadList(list)) goTo("places");
     }
 
     // Puts a saved list into step one. If it was saved with its taste reading, that shows too and
@@ -1355,7 +1427,7 @@
         showTaste(list.places.map((p) => ({ kind: p.kind === "dislike" ? "dislike" : "love", name: p.name, traits: p.traits })));
         listMsg(`Using your saved ${list.home_city} taste. Change any place and you'll read your taste again.`);
         $("tripMsg").textContent = `Using your saved ${list.home_city} taste. Where are you going?`;
-        $("trip").scrollIntoView({ behavior: "smooth" });
+        goTo("trip");
         $("destination").focus({ preventScroll: true });
       } else {
         hideTaste();
@@ -1410,11 +1482,16 @@
     }
 
     // Saved trips: every guide made while signed in. Returns the new trip's id (or null).
+    // Signed out: the guide is remembered, a "sign in to save this trip" button shows,
+    // and it's saved as soon as they sign in.
     async function saveTrip(homeCity, destination, purpose, guide) {
       if (!user) {
-        $("tripSaveMsg").textContent = db ? "Sign in (top right) to save your guides." : "";
+        unsavedTrip = db ? { homeCity, destination, purpose, guide } : null;
+        show("saveTripBtn", !!unsavedTrip);
         return null;
       }
+      unsavedTrip = null;
+      show("saveTripBtn", false);
       const { data, error } = await db.from("trips")
         .insert({ user_id: user.id, home_city: homeCity || null, destination, purpose, guide })
         .select("id").single();
@@ -1461,7 +1538,7 @@
       $("routeFrom").textContent = t.home_city || "home";
       $("tripSaveMsg").textContent = `Saved trip${t.purpose ? `: ${t.purpose}` : ""}.`;
       $("guide").classList.remove("hidden");
-      $("guide").scrollIntoView({ behavior: "smooth" });
+      goTo("guide");
     }
 
     // The ☰ menu: opens on click, closes on a second click, a click elsewhere, or choosing an item.
@@ -1480,6 +1557,8 @@
       db.auth.onAuthStateChange((_event, session) => setTimeout(() => showUser(session?.user || null), 0));
       $("signInOpen").addEventListener("click", openSignIn);
       $("heroSignIn").addEventListener("click", openSignIn);
+      $("tripSignIn").addEventListener("click", openSignIn);
+      $("saveTripBtn").addEventListener("click", openSignIn);
       $("authClose").addEventListener("click", () => $("authDialog").close());
       $("authForm").addEventListener("submit", (e) => { e.preventDefault(); authenticate("in"); });
       $("signUpBtn").addEventListener("click", () => authenticate("up"));
@@ -1519,26 +1598,78 @@
       if (window.scrollY < window.innerHeight) heroPhoto.style.transform = `translateY(${window.scrollY * 0.2}px)`;
     }), { passive: true });
 
+    // ---------- Screens ----------
+    // Like an app: one step on screen at a time (home, places, trip, guide, plus saved places and trips
+    // when signed in). Links like href="#trip" switch screens, the browser's back button goes back,
+    // and on phones you can swipe left or right between the steps you've reached.
+    // A screen with the "hidden" class isn't reached yet (e.g. no trip before the taste is read).
+    const FLOW = ["top", "places", "trip", "guide"];
+    const reachable = (id) => Boolean($(id)?.classList.contains("screen") && !$(id).classList.contains("hidden"));
+    let current = null;
+
+    function goTo(id, { fromHistory = false } = {}) {
+      const asked = id;
+      if (!reachable(id)) id = reachable(current) ? current : "top";
+      if (fromHistory && asked !== id) history.replaceState(null, "", id === "top" ? location.pathname + location.search : `#${id}`);
+      if (id === current) return;
+      const back = FLOW.includes(id) && FLOW.includes(current) && FLOW.indexOf(id) < FLOW.indexOf(current);
+      if (current) $(current).classList.remove("current", "enter-fwd", "enter-back");
+      const screen = $(id);
+      screen.classList.add("current", back ? "enter-back" : "enter-fwd");
+      current = id;
+      document.body.dataset.screen = id;
+      if (!fromHistory) history.pushState(null, "", id === "top" ? location.pathname + location.search : `#${id}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      refreshSteps();
+    }
+    const fromUrl = () => goTo(location.hash.slice(1) || "top", { fromHistory: true });
+    window.addEventListener("popstate", fromUrl);
+    window.addEventListener("hashchange", fromUrl);
+    // In-page links (#places, #trip…) switch screens instead of jumping down the page.
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      const go = event.target.closest("[data-go]");
+      if (go) return goTo(go.dataset.go);
+      if (!link || !reachable(link.getAttribute("href").slice(1))) return;
+      event.preventDefault();
+      goTo(link.getAttribute("href").slice(1));
+    });
+
+    // Swipe left = next step, swipe right = previous step (phones and tablets). Not while typing.
+    let touchStart = null;
+    document.addEventListener("touchstart", (event) => {
+      const t = event.touches[0];
+      touchStart = event.touches.length === 1 && !event.target.closest("input, textarea, select, dialog") ? { x: t.clientX, y: t.clientY } : null;
+    }, { passive: true });
+    document.addEventListener("touchend", (event) => {
+      if (!touchStart) return;
+      const t = event.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // too short, or mostly a scroll
+      const steps = FLOW.filter(reachable);
+      const i = steps.indexOf(current);
+      if (i === -1) return;
+      const next = steps[i + (dx < 0 ? 1 : -1)];
+      if (next) goTo(next);
+    }, { passive: true });
+
     // ---------- Step bar ----------
-    // A step is clickable once its section is showing; the one you're looking at is highlighted.
+    // A step is clickable once it's reached; the one on screen is highlighted.
     const stepLinks = [...document.querySelectorAll(".steps-nav .step")];
     function refreshSteps() {
-      stepLinks.forEach((a) => a.classList.toggle("off", $(a.dataset.step).classList.contains("hidden")));
-      const mid = window.innerHeight / 3;
-      let current = null;
+      // The screen on show was just closed off (e.g. places changed, so the old trip is gone)? Go back a step.
+      if (current && !reachable(current)) return goTo(current === "guide" || current === "trip" ? "places" : "top");
       stepLinks.forEach((a) => {
-        const section = $(a.dataset.step);
-        if (section.classList.contains("hidden")) return;
-        const box = section.getBoundingClientRect();
-        if (box.top <= mid && box.bottom > mid) current = a;
+        a.classList.toggle("off", !reachable(a.dataset.step));
+        a.classList.toggle("on", a.dataset.step === current);
       });
-      stepLinks.forEach((a) => a.classList.toggle("on", a === current));
     }
-    window.addEventListener("scroll", refreshSteps, { passive: true });
-    // Re-check when a step's section is shown or hidden (watch only the sections, not the step bar itself).
+    // Re-check when a screen is reached or closed off (watch only the screens, not the step bar itself).
     const sectionWatch = new MutationObserver(refreshSteps);
-    stepLinks.forEach((a) => sectionWatch.observe($(a.dataset.step), { attributes: true, attributeFilter: ["class"] }));
-    refreshSteps();
+    document.querySelectorAll(".screen").forEach((el) => sectionWatch.observe(el, { attributes: true, attributeFilter: ["class"] }));
+    fromUrl();
   </script>
 </body>
 </html>
