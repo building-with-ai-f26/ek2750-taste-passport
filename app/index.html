@@ -271,7 +271,7 @@
       position: relative; max-width: 880px; margin: 0 auto; border-radius: 160px; padding: 18px; background: var(--card);
       box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -40px rgba(35, 26, 23, .45);
     }
-    .window-glass { position: relative; border-radius: 144px; overflow: hidden; min-height: 520px; display: grid; place-items: center; padding: 64px 40px; color: #fff; }
+    .window-glass { position: relative; border-radius: 144px; overflow: hidden; min-height: 520px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 64px 40px; color: #fff; }
     .window-glass img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; animation: drift 28s ease-in-out infinite alternate; }
     .window-glass::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(20, 30, 40, .15), rgba(20, 30, 40, .5)); }
     .hud { position: relative; z-index: 2; width: min(100%, 560px); text-align: center; }
@@ -288,7 +288,8 @@
     .trip-msg:empty { display: none; }
     .trip-sign-in { color: #fff; }
     .trip-sign-in:hover { color: #fff; opacity: .8; }
-    .save-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+    .save-row { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 72px; text-align: center; }
+    .save-row:not(:has(.btn:not(.hidden), .status:not(:empty))) { display: none; }
     .save-row .status:empty { display: none; }
     #trip .actions { justify-content: center; margin-top: 26px; }
     #trip .error { color: #fff; }
@@ -396,7 +397,11 @@
       .pass-wrap { display: none; } /* the decorative boarding pass is for big screens; on phones it looked like something to fill in */
       .hero-inner { padding: 96px 22px 28px; }
       .window, .window-glass { border-radius: 40px; }
-      .window-glass { padding: 48px 20px; }
+      .window { padding: 10px; }
+      .window-glass { padding: 40px 18px; min-height: 0; }
+      .hud-row { flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+      .hud .actions { flex-direction: column; align-items: stretch; }
+      .hud .btn { white-space: normal; justify-content: center; text-align: center; }
       .steps-nav { top: 10px; }
       .steps-nav .brand, .steps-nav a.step b { display: none; }
       .steps-nav a.step span { margin: 0; }
@@ -658,13 +663,14 @@
           <h2 id="guideTitle">your guide</h2>
           <div class="route"><b id="routeFrom">home</b><span class="line"></span><b id="routeTo"></b></div>
           <p class="intro">Every pick is tied to something you love. These places haven't been checked yet, so confirm they exist and are open before you go.</p>
-          <div class="save-row">
-            <button class="btn small primary hidden" type="button" id="saveTripBtn">♡ sign in to save this trip</button>
-            <p class="status" id="tripSaveMsg"></p>
-          </div>
         </div>
       </div>
       <div id="guideBody"></div>
+      <!-- At the end, once they've seen the whole guide -->
+      <div class="save-row">
+        <button class="btn primary hidden" type="button" id="saveTripBtn">♡ sign in to save this trip</button>
+        <p class="status" id="tripSaveMsg"></p>
+      </div>
     </div>
   </section>
 
