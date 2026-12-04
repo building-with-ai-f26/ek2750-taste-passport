@@ -231,6 +231,11 @@
     .pc-mic { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--red); font-size: 12px; line-height: 1; display: grid; place-items: center; padding: 0; transition: background .2s, color .2s; }
     .pc-mic:hover { border-color: var(--red); }
     .pass-card.listening .pc-mic { background: var(--red); border-color: var(--red); color: #fff; animation: pulse 1.4s infinite; }
+    /* While talking, the note box is outlined so you can see your words land there */
+    .pass-card.listening .pc-note { background: #fff; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, .12); }
+    /* After ■, the name box shimmers for the second it takes to pull the name out */
+    .pass-card.sorting .pc-name { background: linear-gradient(90deg, #f1f3f6 30%, #fbe3e6 50%, #f1f3f6 70%) 0 0 / 300% 100%; animation: shimmer 1.1s linear infinite; }
+    @keyframes shimmer { to { background-position: -150% 0; } }
     .add-pass {
       grid-column: 1 / -1; min-height: 52px; border-radius: 18px; border: 2px dashed rgba(35, 26, 23, .14); background: transparent;
       color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s;
@@ -366,22 +371,40 @@
       .step { padding: 80px 0; }
       .trip-grid, .checkin, .pass-list { grid-template-columns: 1fr; }
       .pad { position: relative; top: 0; z-index: 30; } /* above the cards, so its pinned bar stays on top */
+      .pad.reveal { opacity: 1; transform: none; filter: none; } /* a fade-in effect here would stop the bar below from pinning to the screen */
       /* Phones: progress and "read my taste" sit in a bar pinned to the bottom of the screen */
       .pad-dock {
-        position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; padding: 12px; border-radius: 22px;
+        position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; padding: 8px 8px 8px 14px; border-radius: 999px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
         background: rgba(255, 255, 255, .82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         box-shadow: 0 16px 40px -16px rgba(30, 40, 60, .45), inset 0 0 0 1px rgba(255, 255, 255, .7);
       }
-      .pad-dock .progress { margin: 0 0 10px; padding: 0 4px; background: none; }
-      .pad-dock .actions { margin-top: 0; }
-      #places { padding-bottom: 200px; }
+      /* One slim row: "3 of 7 filled" over a thin bar, and the button beside it */
+      .pad-dock .progress { flex: 1; min-width: 0; margin: 0; padding: 0; background: none; }
+      .pad-dock .progress-top { margin-bottom: 6px; }
+      .pad-dock .progress-text { font-size: 13px; }
+      .pad-dock .progress-left, .pad-dock .seg-group span { display: none; }
+      .pad-dock .progress-bar { gap: 6px; }
+      .pad-dock .segs { gap: 3px; }
+      .pad-dock .segs i { height: 5px; }
+      .pad-dock .actions { margin-top: 0; flex: none; display: contents; }
+      .pad-dock #tasteBtn { width: auto; flex: none; padding: 11px 18px; font-size: 14px; }
+      .pad-dock .progress { flex-basis: 0; }
+      .pad-dock .status:not(:empty), .pad-dock .error:not(:empty) { flex-basis: 100%; order: 3; padding: 0 6px 4px; font-size: 13px; }
+      .pad-dock:has(.status:not(:empty), .error:not(:empty)) { border-radius: 22px; }
+      #places { padding-bottom: 120px; }
+      .pass-wrap { display: none; } /* the decorative boarding pass is for big screens; on phones it looked like something to fill in */
       .hero-inner { padding: 96px 22px 28px; }
-      .pass-wrap { width: 100%; transform: none; }
       .window, .window-glass { border-radius: 40px; }
       .window-glass { padding: 48px 20px; }
       .steps-nav { top: 10px; }
       .steps-nav .brand, .steps-nav a.step b { display: none; }
       .steps-nav a.step span { margin: 0; }
+    }
+    /* Phones zoom the page in when you tap a box whose text is under 16px. Keep it at 16px or more on touch screens. */
+    @media (pointer: coarse) {
+      input, textarea, select, .trait textarea { font-size: max(16px, 1em); }
+      .pass-card .pc-name::placeholder, .pass-card .pc-note::placeholder { font-size: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -492,7 +515,21 @@
         <button class="btn small" type="button" id="signUpBtn">create account</button>
       </div>
       <span class="status" id="authMsg"></span>
+      <button class="link-btn" type="button" id="forgotBtn">forgot password?</button>
       <button class="link-btn" type="button" id="authClose">continue without an account</button>
+    </form>
+  </dialog>
+
+  <!-- Opens after someone clicks the "reset your password" link in their email -->
+  <dialog class="auth-dialog" id="resetDialog">
+    <h3>new password</h3>
+    <p>Choose a new password for your account.</p>
+    <form id="resetForm">
+      <input id="newPassword" type="password" placeholder="new password (6+ characters)" autocomplete="new-password" minlength="6" required />
+      <div class="auth-buttons">
+        <button class="btn small primary" type="submit">save new password</button>
+      </div>
+      <span class="status" id="resetMsg"></span>
     </form>
   </dialog>
 
@@ -872,52 +909,102 @@
     // (e.g. Firefox) there's no mic and people just type. Say one place and what you think, e.g.
     // "Carbone, I love the spicy rigatoni"; one small AI call (/api/split) splits it into the name
     // and the note, and both go on that card.
-    let rec = null;
+    // Tapping ■ finishes right away with the words heard so far. We don't wait for the browser to
+    // say it has stopped: some browsers never do, and the button got stuck on ■.
+    // Words show up live in the note box while you talk. To cut the wait after ■, the name is asked
+    // for as soon as the browser settles a sentence (usually at a pause), so it's often ready by the
+    // time you tap stop. If you already typed the name, no AI call is made at all.
+    let active = null; // the card that's listening: { card, finish }
     function listen(card) {
-      if (rec) return rec.stop(); // a second tap stops listening
+      if (active) {
+        const same = active.card === card;
+        active.finish();
+        if (same) return; // a second tap on the same mic just stops it
+      }
       const msg = (text) => { card.querySelector(".pc-msg").textContent = text; };
       const mic = card.querySelector(".pc-mic");
       const name = card.querySelector(".pc-name");
       const note = card.querySelector(".pc-note");
-      rec = new SpeechRecognition();
+      const noteBefore = note.value.trim(); // keep anything already typed
+      const nameTyped = () => name.value.trim() !== "";
+      const rec = new SpeechRecognition();
       rec.lang = navigator.language || "en-US";
       rec.continuous = true;
       rec.interimResults = true; // show words as they're heard
       let spoken = "";
+      let settled = ""; // the part the browser has finished hearing
+      let early = null; // { text, answer }: the name lookup started while still talking
       let failed = false;
-      rec.onresult = (event) => {
-        spoken = [...event.results].map((r) => r[0].transcript).join("").trim();
-        msg(`“${spoken}”`);
-      };
-      rec.onerror = (event) => {
-        failed = true;
-        msg(event.error === "not-allowed" ? "Microphone is blocked. Allow it in your browser to use voice." : "Couldn't hear that. Try again or type it.");
-      };
-      rec.onend = async () => {
-        rec = null;
+      let done = false;
+      const split = (text) => post("/api/split", { text, kind: card.dataset.kind, homeCity: $("homeCity").value.trim() });
+      const showWords = (text) => { note.value = [noteBefore, text].filter(Boolean).join(" "); fit(note); };
+
+      const finish = async () => {
+        if (done) return;
+        done = true;
+        if (active?.card === card) active = null;
+        try { rec.stop(); } catch {}
+        setTimeout(() => { try { rec.abort(); } catch {} }, 1500); // in case the browser keeps listening
         card.classList.remove("listening");
         mic.innerHTML = MIC_ICON;
-        if (failed || !spoken) return;
+        if (failed) return;
+        if (!spoken) return msg("Didn't hear anything. Tap the mic and try again, or type it.");
+        showWords(spoken); // the words stay in the note while the name is found; nothing goes blank
+        msg("");
+        if (nameTyped()) return $("places").dispatchEvent(new Event("input")); // they typed the name: nothing to sort
         mic.disabled = true;
-        msg("Writing it down…");
+        card.classList.add("sorting");
+        const placeholder = name.placeholder;
+        name.placeholder = "finding the name…";
         try {
-          const result = await post("/api/split", { text: spoken, kind: card.dataset.kind, homeCity: $("homeCity").value.trim() });
-          if (result.name) name.value = result.name;
-          note.value = result.name ? result.note : spoken;
-          msg(result.name ? "" : "Couldn't catch the name. Type it in.");
+          const result = await (early && early.text === spoken ? early.answer : split(spoken));
+          if (result.name && !nameTyped()) name.value = result.name; // never replace a name they typed
+          if (result.name) showWords(result.note);
+          msg(nameTyped() ? "" : "Couldn't catch the name. Type it in.");
         } catch {
-          note.value = spoken;
-          msg("Couldn't sort that out. Check the name and the note.");
+          msg("Couldn't sort that out. Your words are in the note; add the name.");
         } finally {
+          name.placeholder = placeholder;
+          card.classList.remove("sorting");
           mic.disabled = false;
           fit(note);
           $("places").dispatchEvent(new Event("input"));
         }
       };
-      msg("Listening… say the place, then what you think. Tap ■ when you're done.");
+
+      rec.onresult = (event) => {
+        if (done) return;
+        const results = [...event.results];
+        spoken = results.map((r) => r[0].transcript).join("").trim();
+        showWords(spoken); // words show up live in the note
+        const nowSettled = results.filter((r) => r.isFinal).map((r) => r[0].transcript).join("").trim();
+        if (nowSettled && nowSettled !== settled && !nameTyped()) {
+          settled = nowSettled;
+          const answer = split(settled);
+          answer.catch(() => {}); // if it fails, finish() asks again
+          early = { text: settled, answer };
+        }
+      };
+      rec.onerror = (event) => {
+        if (done) return;
+        if (event.error === "no-speech") return finish();
+        failed = true;
+        msg(event.error === "not-allowed" || event.error === "service-not-allowed"
+          ? "Microphone is blocked. Allow it in your browser to use voice."
+          : "Couldn't use the microphone here. Try again or type it.");
+        finish();
+      };
+      rec.onend = () => finish(); // the browser stopped on its own (e.g. a long pause)
+
+      try {
+        rec.start();
+      } catch {
+        return msg("Couldn't start the microphone. Try again or type it.");
+      }
+      active = { card, finish };
       card.classList.add("listening");
       mic.textContent = "■";
-      rec.start();
+      msg("Listening… say the place, then what you think. Tap ■ when you're done.");
     }
 
     $("places").addEventListener("input", (event) => {
@@ -1341,11 +1428,38 @@
       const { data, error } = mode === "up"
         ? await db.auth.signUp({ email, password })
         : await db.auth.signInWithPassword({ email, password });
+      if (error && /already (registered|exists)/i.test(error.message)) return authMsg("You already have an account with this email. Sign in, or press forgot password below.");
       if (error) return authMsg(error.message);
       if (mode === "up" && !data.session) return authMsg("Check your email to confirm your account, then sign in.");
       $("authPassword").value = "";
       $("authDialog").close();
       posthog.capture(mode === "up" ? "account_created" : "signed_in");
+    }
+
+    // Forgot password: Supabase emails a link back to this page. Opening it signs them in
+    // for a moment and fires PASSWORD_RECOVERY (see below), which opens the "new password" popup.
+    async function forgotPassword() {
+      const email = $("authEmail").value.trim();
+      if (!email) {
+        authMsg("Type your email above, then press forgot password.");
+        return $("authEmail").focus();
+      }
+      authMsg("Sending…");
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      // Supabase doesn't say whether the email has an account (so strangers can't check), so neither do we.
+      authMsg(error ? error.message : "If there's an account for that email, we just sent it a link to set a new password.");
+    }
+
+    async function saveNewPassword() {
+      const password = $("newPassword").value;
+      if (password.length < 6) return ($("resetMsg").textContent = "Use at least 6 characters.");
+      $("resetMsg").textContent = "Saving…";
+      const { error } = await db.auth.updateUser({ password });
+      if (error) return ($("resetMsg").textContent = error.message);
+      $("newPassword").value = "";
+      $("resetMsg").textContent = "";
+      $("resetDialog").close();
+      posthog.capture("password_reset");
     }
 
     // Saved places: pick a home city at the top of step one instead of filling the form in,
@@ -1554,7 +1668,12 @@
       show("heroBegin", false);
       // Fires on page load (if already signed in), sign-in and sign-out. Supabase asks that other
       // Supabase calls not run inside this callback, so the work is started just after it.
-      db.auth.onAuthStateChange((_event, session) => setTimeout(() => showUser(session?.user || null), 0));
+      db.auth.onAuthStateChange((event, session) => setTimeout(() => {
+        showUser(session?.user || null);
+        if (event === "PASSWORD_RECOVERY") $("resetDialog").showModal(); // came from the reset email
+      }, 0));
+      $("forgotBtn").addEventListener("click", forgotPassword);
+      $("resetForm").addEventListener("submit", (e) => { e.preventDefault(); saveNewPassword(); });
       $("signInOpen").addEventListener("click", openSignIn);
       $("heroSignIn").addEventListener("click", openSignIn);
       $("tripSignIn").addEventListener("click", openSignIn);
@@ -1607,10 +1726,10 @@
     const reachable = (id) => Boolean($(id)?.classList.contains("screen") && !$(id).classList.contains("hidden"));
     let current = null;
 
-    function goTo(id, { fromHistory = false } = {}) {
+    function goTo(id, { fromHistory = false, keepUrl = false } = {}) {
       const asked = id;
       if (!reachable(id)) id = reachable(current) ? current : "top";
-      if (fromHistory && asked !== id) history.replaceState(null, "", id === "top" ? location.pathname + location.search : `#${id}`);
+      if (fromHistory && !keepUrl && asked !== id) history.replaceState(null, "", id === "top" ? location.pathname + location.search : `#${id}`);
       if (id === current) return;
       const back = FLOW.includes(id) && FLOW.includes(current) && FLOW.indexOf(id) < FLOW.indexOf(current);
       if (current) $(current).classList.remove("current", "enter-fwd", "enter-back");
@@ -1622,7 +1741,13 @@
       window.scrollTo({ top: 0, behavior: "instant" });
       refreshSteps();
     }
-    const fromUrl = () => goTo(location.hash.slice(1) || "top", { fromHistory: true });
+    // A link from a Supabase email ends in "#access_token=…"; that's not a screen, and Supabase
+    // needs to read it, so show the home screen and leave the address alone.
+    const fromUrl = () => {
+      const hash = location.hash.slice(1);
+      if (hash.includes("=")) { if (!current) goTo("top", { fromHistory: true, keepUrl: true }); return; }
+      goTo(hash || "top", { fromHistory: true });
+    };
     window.addEventListener("popstate", fromUrl);
     window.addEventListener("hashchange", fromUrl);
     // In-page links (#places, #trip…) switch screens instead of jumping down the page.
