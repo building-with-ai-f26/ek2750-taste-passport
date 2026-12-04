@@ -118,7 +118,12 @@
     @keyframes blink { 50% { opacity: .25; } }
     .hero h1 { font-size: clamp(64px, 10vw, 148px); letter-spacing: -.045em; }
     .hero h1 em { letter-spacing: -.02em; }
-    .hero .lede { max-width: 460px; font-size: 18px; margin: 24px 0 30px; color: rgba(255, 255, 255, .9); }
+    .hero .lede { max-width: 480px; font-size: 18px; margin: 24px 0 30px; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
+    /* Phones: the three steps in one short line (bigger screens show them on the boarding pass) */
+    .hero-steps-line { display: none; margin: 0 0 24px; font-size: 13px; line-height: 1.8; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .5); }
+    .hero-steps-line b { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .1em; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 2px 7px; text-shadow: none; }
+    .hero-steps-line span { white-space: nowrap; } /* a number never gets split from its words */
+    .hero-steps-line i { font-style: normal; opacity: .7; margin: 0 1px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .sample-row { margin: 18px 0 0; font-size: 14px; color: rgba(255, 255, 255, .9); }
     .sample-link { color: #fff; margin-left: 10px; }
@@ -145,7 +150,7 @@
     .pass .to-word { font-family: var(--serif); font-style: italic; font-size: 48px; line-height: 58px; color: var(--red); height: 58px; overflow: hidden; margin: 6px 0 4px; }
     .pass .to-word span { display: block; animation: cycle 12s var(--ease) infinite; }
     .pass-perf { height: 0; border-top: 2px dashed var(--sand); margin: 0 18px; }
-    .pass-grid { padding: 16px 22px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .pass-grid { padding: 16px 22px 8px; display: grid; gap: 10px; }
     .pass-grid b { display: block; font-weight: 500; font-size: 15px; }
     .barcode { margin: 10px 22px 0; height: 38px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); opacity: .85; }
     .pass-board { display: block; text-align: center; padding: 14px 0 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); text-decoration: none; }
@@ -407,7 +412,16 @@
       .pad-dock .status:not(:empty), .pad-dock .error:not(:empty) { flex-basis: 100%; order: 3; padding: 0 6px 4px; font-size: 13px; }
       .pad-dock:has(.status:not(:empty), .error:not(:empty)) { border-radius: 22px; }
       #places { padding-bottom: 120px; }
-      .pass-wrap { display: none; } /* the decorative boarding pass is for big screens; on phones it looked like something to fill in */
+      /* Phones: a smaller boarding pass under the buttons, holding the three steps */
+      .pass-wrap { width: min(100%, 300px); margin: 6px auto 0; transform: none; }
+      .pass-wrap:hover { transform: none; }
+      .pass { --perf: 146px; }
+      .pass-top { height: 146px; padding: 16px 18px 0; }
+      .pass .to-word { font-size: 40px; margin: 2px 0; } /* line height stays 58px: the city flip moves in 58px steps */
+      .pass-grid { padding: 12px 18px 4px; gap: 8px; }
+      .pass-grid b { font-size: 14px; }
+      .barcode { height: 24px; margin: 8px 18px 0; }
+      .pass-board { padding: 10px 0 14px; }
       .hero-inner { padding: 96px 22px 28px; }
       .window, .window-glass { border-radius: 40px; }
       .window { padding: 10px; }
@@ -476,12 +490,13 @@
         <div class="hero-copy">
           <p class="kicker">now boarding</p>
           <h1><span class="split-line"><span>same taste,</span></span><br /><span class="split-line"><span><em>new city.</em></span></span></h1>
-          <p class="lede">Tell us the places you love at home, and the ones you don't. We'll learn why, and find their match wherever you're going.</p>
-          <!-- Signed out: sign in / continue without signing in. Signed in (or no accounts): begin / your trips. -->
+          <p class="lede">A travel guide built from the places you already love. Tell us your favorite spots at home, and we'll find their matches in the city you're visiting.</p>
+          <!-- Phones only (the boarding pass, which holds the steps on bigger screens, is hidden there) -->
+          <p class="hero-steps-line"><span><b>01</b> your places</span> <i>→</i> <span><b>02</b> your trip</span> <i>→</i> <span><b>03</b> your guide</span></p>
+          <!-- "start" is always the main button. Signed out: sign in next to it. Signed in: your trips. -->
           <div class="hero-actions">
-            <button class="btn hidden" type="button" id="heroSignIn">sign in</button>
-            <a class="btn ghost hidden" href="#places" id="heroGuest">continue without signing in</a>
-            <a class="btn" href="#places" id="heroBegin">begin <span class="arrow">→</span></a>
+            <a class="btn" href="#places" id="heroBegin">start <span class="arrow">→</span></a>
+            <button class="btn ghost hidden" type="button" id="heroSignIn">sign in</button>
             <a class="btn ghost hidden" href="#trips" id="heroTrips">your trips</a>
           </div>
           <p class="sample-row">or try a sample:
@@ -499,11 +514,11 @@
               <p class="mono" style="margin:0">your kind of places</p>
             </div>
             <div class="pass-perf"></div>
+            <!-- How it works, as the pass's fields; the numbers match the 01 / 02 / 03 steps in the top bar -->
             <div class="pass-grid">
-              <div><span class="mono">from</span><b>your city</b></div>
-              <div><span class="mono">to</span><b>anywhere</b></div>
-              <div><span class="mono">passenger</span><b>you</b></div>
-              <div><span class="mono">seat</span><b>a table for two</b></div>
+              <div><span class="mono">01 · your places</span><b>5 spots you love at home, 2 you don't, and why</b></div>
+              <div><span class="mono">02 · your trip</span><b>the city you're visiting and what the trip is for</b></div>
+              <div><span class="mono">03 · your guide</span><b>restaurants, bars and areas there that match your taste</b></div>
             </div>
             <div class="barcode"></div>
             <a class="pass-board" href="#places" tabindex="-1">tap to board</a>
@@ -1488,8 +1503,6 @@
       user = next;
       show("signInOpen", !user);
       show("heroSignIn", !user);
-      show("heroGuest", !user);
-      show("heroBegin", !!user);
       show("userMenu", !!user);
       show("heroTrips", !!user);
       show("trips", !!user);
@@ -1759,8 +1772,6 @@
     if (db) {
       show("signInOpen", true);
       show("heroSignIn", true);
-      show("heroGuest", true);
-      show("heroBegin", false);
       // Fires on page load (if already signed in), sign-in and sign-out. Supabase asks that other
       // Supabase calls not run inside this callback, so the work is started just after it.
       db.auth.onAuthStateChange((event, session) => setTimeout(() => {
