@@ -6,218 +6,357 @@
   <title>Taste Passport</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <!-- ===== LOOK: "boarding pass" (Dec 2026) =====
+       All of the page's styling is in this one block. The old look is on the main branch. -->
   <style>
     :root {
-      --cream: #f8f1e7;
-      --card: #fffaf3;
-      --cherry: #9b1b1e;
-      --maroon: #5e1622;
-      --blush: #f2d6d6;
-      --text: #2a1d1a;
-      --muted: #7a6660;
-      --line: #c9a3a3;
+      --paper: #ffffff;     /* page (was cream #f7f2ea) */
+      --card: #ffffff;      /* cards, tickets (was #fffdf9) */
+      --sand: #eef0f3;      /* soft panels (was sand #ece3d6) */
+      --red: #c8102e;       /* the accent: cherry red */
+      --wine: #5e1622;      /* deep accent */
+      --blush: #f6dcd8;
+      --ink: #231a17;
+      --muted: #75655e;
+      --line: rgba(35, 26, 23, .12);
+      --mono: "DM Mono", ui-monospace, monospace;
+      --serif: "Instrument Serif", Georgia, serif;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --shadow: 0 1px 2px rgba(35, 26, 23, .05), 0 18px 40px -18px rgba(35, 26, 23, .25);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Poppins", -apple-system, sans-serif;
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text);
-      background: var(--cream);
-    }
-    h1, h2, h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      text-transform: lowercase;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin: 0;
-    }
-    h1 { font-size: clamp(48px, 9vw, 96px); line-height: 0.95; }
-    h2 { font-size: clamp(40px, 6vw, 64px); line-height: 1; color: var(--cherry); margin-bottom: 12px; }
-    h3 { font-size: 26px; line-height: 1.15; color: var(--maroon); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    .band { padding: 88px 0; }
-    .band.cream { background: var(--cream); }
-    .band.blush { background: var(--blush); }
-    .band.cherry { background: var(--cherry); color: var(--cream); }
-    .band.cherry h2, .band.cherry h3 { color: var(--cream); }
-    .band.maroon { background: var(--maroon); color: var(--cream); }
-    .eyebrow {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
-      text-transform: uppercase; margin: 0 0 18px;
-    }
-    .intro { max-width: 520px; margin: 0 0 40px; color: var(--muted); }
-    .band.cherry .intro { color: #f3d9d4; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; font-family: "DM Sans", -apple-system, sans-serif; font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--red); color: #fff; }
+    h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; line-height: .95; }
+    h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+    h2 { font-size: clamp(48px, 7vw, 96px); }
+    h3 { font-size: 26px; letter-spacing: -.03em; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
     .hidden { display: none !important; }
-
-    /* Hero */
-    .hero { padding: 120px 0 104px; text-align: center; }
-    .hero h1 em { font-style: italic; font-weight: 500; }
-    .hero p.lede { max-width: 520px; margin: 28px auto 36px; color: #ecd5d0; font-size: 16px; }
+    .kicker, .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .kicker { color: var(--red); margin: 0 0 18px; }
+    .intro { max-width: 520px; color: var(--muted); margin: 22px 0 0; font-size: 17px; }
+    .status { font-size: 14px; color: var(--muted); }
+    .error { font-size: 14px; color: var(--red); font-weight: 500; }
+    .step { padding: 120px 0; }
+    .step-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 56px; }
 
     /* Buttons */
     .btn {
-      display: inline-block; font-family: inherit; font-size: 13px; font-weight: 500;
-      letter-spacing: 0.06em; text-transform: lowercase;
-      padding: 12px 30px; border-radius: 999px; cursor: pointer;
-      background: transparent; color: var(--cherry); border: 1px solid var(--cherry);
-      text-decoration: none; transition: background .15s, color .15s;
+      display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500;
+      padding: 15px 28px; border-radius: 999px; cursor: pointer; text-decoration: none; white-space: nowrap;
+      background: var(--red); color: #fff; border: 1px solid var(--red);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s;
     }
-    .btn:hover:not(:disabled) { background: var(--cherry); color: var(--cream); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn.light { color: var(--cream); border-color: var(--cream); }
-    .btn.light:hover:not(:disabled) { background: var(--cream); color: var(--cherry); }
-    .btn.small { padding: 6px 16px; font-size: 12px; }
-    .actions { margin-top: 36px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .status { font-size: 13px; color: var(--muted); }
-    .error { font-size: 13px; color: var(--cherry); font-weight: 500; }
-    .band.cherry .error { color: #ffd9d9; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(200, 16, 46, .6); }
+    .btn:disabled { opacity: .7; cursor: progress; }
+    .btn.small { padding: 8px 16px; font-size: 13px; background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.small:hover:not(:disabled) { border-color: var(--ink); box-shadow: none; transform: none; }
+    .btn.light { background: #fff; color: var(--ink); border-color: #fff; }
+    .btn.ghost { background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .5); backdrop-filter: blur(10px); }
+    .btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn .arrow { transition: transform .25s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn.busy::before { content: ""; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+    .link-btn { background: none; border: none; padding: 0; font: inherit; font-size: 14px; color: var(--red); font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .actions { margin-top: 40px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
-    /* Form fields */
-    label.field { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
-    input, textarea {
-      width: 100%; font-family: inherit; font-size: 14px; font-weight: 400; color: var(--text);
-      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px 14px; outline: none;
+    /* Fields */
+    label.field { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    input, textarea, select {
+      width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--paper);
+      border: 1px solid transparent; border-radius: 14px; padding: 13px 16px; outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
     }
-    input:focus, textarea:focus { border-color: var(--maroon); }
-    textarea { resize: vertical; min-height: 64px; }
-    /* Step one: split block (cream text + cherry panel), like the design reference */
-    .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; margin-bottom: 56px; border-radius: 18px; overflow: hidden; }
-    .split-text { padding: 8px 48px 8px 0; align-self: center; }
-    .split-text .intro { margin-bottom: 0; }
-    .split-panel { background: var(--cherry); color: var(--cream); padding: 40px 36px; border-radius: 18px; }
-    .split-panel .field { color: var(--cream); }
-    .split-panel input, .split-panel select { background: var(--cream); border-color: transparent; width: 100%; }
-    .script { font-family: "Playfair Display", serif; font-style: italic; font-size: 26px; line-height: 1.2; margin: 0 0 22px; color: var(--cream); }
-    .or { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; margin: 22px 0 8px; color: #f3d9d4; }
+    input:focus, textarea:focus, select:focus { background: #fff; border-color: var(--red); box-shadow: 0 0 0 4px rgba(200, 16, 46, .12); }
+    textarea { resize: vertical; min-height: 70px; }
+    ::placeholder { color: #a39088; }
 
-    /* Places entry */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--maroon); }
-    .count {
-      font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--maroon); border: 1px solid var(--maroon); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+    /* Floating pill bar (steps + account) */
+    .steps-nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; width: max-content; max-width: calc(100vw - 24px); }
+    .steps-nav .bar {
+      display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+      background: var(--red); color: #fff; box-shadow: 0 12px 30px -12px rgba(200, 16, 46, .55);
     }
-    .place-row {
-      border: 1px solid var(--maroon); border-radius: 16px; background: #f7e3e1;
-      padding: 16px; margin-bottom: 14px; display: grid; gap: 8px;
-    }
-    .place-row input, .place-row textarea { background: var(--card); border-color: transparent; }
-    .place-row input:focus, .place-row textarea:focus { border-color: var(--maroon); }
-    .voice { display: flex; align-items: center; gap: 10px; }
-    .voice-btn {
-      border: 1px solid var(--line); background: transparent; color: var(--maroon); cursor: pointer;
-      border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; letter-spacing: 0.04em;
-      flex: none; white-space: nowrap; /* keep "● speak" on one line in narrow columns */
-    }
-    .voice-btn:hover { border-color: var(--maroon); }
-    .voice-btn.listening { background: var(--cherry); border-color: var(--cherry); color: var(--cream); }
-    .voice-msg { font-size: 12px; color: var(--muted); }
+    .steps-nav .brand { font-family: var(--serif); font-style: italic; font-size: 20px; color: #fff; text-decoration: none; padding: 0 14px 0 12px; white-space: nowrap; }
+    .steps-nav a.step { color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: background .3s var(--ease), color .3s, opacity .3s; }
+    .steps-nav a.step span { font-family: var(--mono); font-size: 11px; margin-right: 6px; opacity: .7; }
+    .steps-nav a.step:hover { background: rgba(255, 255, 255, .16); }
+    .steps-nav a.step.off { opacity: .45; pointer-events: none; }
+    .steps-nav a.step.on { background: #fff; color: var(--red); }
+    .topbar { position: relative; margin-left: 4px; }
+    .menu-btn { font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; background: rgba(255, 255, 255, .18); color: #fff; border: none; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+    .menu-btn:hover { background: #fff; color: var(--red); }
+    .menu-list { position: absolute; right: 0; top: calc(100% + 12px); min-width: 230px; background: var(--card); color: var(--ink); border-radius: 18px; padding: 8px; box-shadow: var(--shadow); display: grid; }
+    .menu-list .menu-email { font-size: 12px; color: var(--muted); padding: 8px 12px; margin: 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .menu-list a, .menu-list button { font: inherit; font-size: 14px; text-align: left; color: var(--ink); text-decoration: none; background: none; border: none; padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .menu-list a:hover, .menu-list button:hover { background: var(--paper); }
 
-    /* Cards */
+    /* Hero: inset photo, headline, vertical boarding pass */
+    .hero { padding: 12px; }
+    .hero-frame { position: relative; min-height: min(92vh, 900px); border-radius: 32px; overflow: hidden; display: flex; align-items: flex-end; color: #fff; }
+    .hero-photo { position: absolute; inset: 0; overflow: hidden; animation: settle 2.6s var(--ease) both; }
+    .hero-photo img { width: 100%; height: 115%; object-fit: cover; display: block; will-change: transform; }
+    .hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 8, .05) 40%, rgba(20, 10, 8, .55)); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; width: 100%; padding: 0 48px 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
+    .hero-copy { max-width: 620px; }
+    .hero .kicker { color: #fff; }
+    .hero h1 { font-size: clamp(64px, 10vw, 148px); letter-spacing: -.045em; }
+    .hero h1 em { letter-spacing: -.02em; }
+    .hero .lede { max-width: 460px; font-size: 18px; margin: 24px 0 30px; color: rgba(255, 255, 255, .9); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .sample-link { display: inline-block; margin-top: 18px; color: #fff; }
+    .hero .split-line > * { display: inline-block; animation: rise 1s var(--ease) both; }
+    .hero .split-line:nth-child(2) > * { animation-delay: .12s; }
+
+    .pass-wrap {
+      width: 300px; flex: none; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .35));
+      animation: board 1.3s .35s var(--ease) both; transform: rotate(-3deg); transition: transform .5s var(--ease);
+    }
+    .pass-wrap:hover { transform: rotate(0deg) translateY(-6px); }
+    .pass { background: var(--card); color: var(--ink); border-radius: 22px; position: relative; }
+    /* Half-circle notches cut out at the perforation line, so the photo shows through */
+    .pass {
+      --perf: 172px;
+      -webkit-mask: radial-gradient(circle 12px at 0 var(--perf), transparent 97%, #000) left / 51% 100% no-repeat,
+                    radial-gradient(circle 12px at 100% var(--perf), transparent 97%, #000) right / 51% 100% no-repeat;
+              mask: radial-gradient(circle 12px at 0 var(--perf), transparent 97%, #000) left / 51% 100% no-repeat,
+                    radial-gradient(circle 12px at 100% var(--perf), transparent 97%, #000) right / 51% 100% no-repeat;
+    }
+    .pass-top { height: 172px; padding: 22px 22px 0; text-align: center; }
+    .pass .mono { font-size: 10px; color: var(--muted); }
+    .pass .to-word { font-family: var(--serif); font-style: italic; font-size: 48px; line-height: 58px; color: var(--red); height: 58px; overflow: hidden; margin: 6px 0 4px; }
+    .pass .to-word span { display: block; animation: cycle 12s var(--ease) infinite; }
+    .pass-perf { height: 0; border-top: 2px dashed var(--sand); margin: 0 18px; }
+    .pass-grid { padding: 16px 22px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .pass-grid b { display: block; font-weight: 500; font-size: 15px; }
+    .barcode { margin: 10px 22px 0; height: 38px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); opacity: .85; }
+    .pass-board { display: block; text-align: center; padding: 14px 0 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); text-decoration: none; }
+    .pass-board:hover { letter-spacing: .28em; }
+    .pass-board { transition: letter-spacing .3s var(--ease); }
+
+    /* Moving strip of routes */
+    .marquee { overflow: hidden; padding: 22px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .marquee .track { display: inline-flex; gap: 40px; animation: marquee 40s linear infinite; font-size: clamp(22px, 3vw, 34px); font-weight: 700; letter-spacing: -.03em; text-transform: lowercase; }
+    .marquee .track span { display: inline-flex; gap: 40px; align-items: center; }
+    .marquee em { font-family: var(--serif); font-weight: 400; color: var(--red); }
+
+    /* Step one: a glass panel (left: home city, progress, button) + boarding passes you fill in (right) */
+    .checkin { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 44px; align-items: start; }
+    /* The panel: frosted glass over a blurred sky photo (the plane-window photo from step three) */
+    .pad {
+      position: sticky; top: 96px; border-radius: 26px; padding: 26px; isolation: isolate; overflow: hidden;
+      box-shadow: 0 24px 50px -30px rgba(40, 70, 110, .45), inset 0 0 0 1px rgba(255, 255, 255, .6);
+    }
+    .pad::before {
+      content: ""; position: absolute; inset: -40px; z-index: -2; filter: blur(18px) saturate(1.1);
+      background: #c9d6e3 url("https://images.unsplash.com/photo-1644418634481-918f39597be8?auto=format&fit=crop&w=900&q=60") center / cover;
+    }
+    .pad::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .5); }
+    .pad label.field { color: var(--ink); }
+    .pad input, .pad select { background: rgba(255, 255, 255, .88); }
+    .pad input.needs { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, .15); }
+    .pad .btn.small { background: #fff; }
+    .pad .actions { margin-top: 18px; gap: 10px; }
+    .pad #tasteBtn { width: 100%; justify-content: center; }
+    .or { font-family: var(--serif); font-style: italic; font-size: 18px; margin: 20px 0 8px; color: var(--muted); }
+    .pad .or { color: var(--ink); }
+    .col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .col-head h3 { font-size: 30px; }
+    /* Progress: 5 segments for loves and 2 for don'ts */
+    .progress { margin-top: 20px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .8); }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .progress-text { font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+    .progress-left { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--red); }
+    .progress-bar { display: flex; gap: 12px; }
+    .seg-group.love { flex: 5; } .seg-group.dislike { flex: 2; }
+    .segs { display: flex; gap: 4px; }
+    .segs i { flex: 1; height: 8px; border-radius: 99px; background: var(--sand); transition: background .4s var(--ease), transform .4s var(--ease); }
+    .segs i.on { background: var(--red); transform: scaleY(1.25); }
+    .seg-group span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .progress.done .progress-left { color: #2c6a39; }
+    .passes { display: grid; gap: 40px; }
+    .pass-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; filter: drop-shadow(0 10px 22px rgba(30, 40, 60, .12)) drop-shadow(0 0 1px rgba(30, 40, 60, .18)); }
+    /* One boarding pass per place, with notches cut where the stub tears off */
+    .pass-card {
+      --stub: 64px; display: flex; min-height: 160px; background: var(--card); border-radius: 20px; animation: rise .55s var(--ease) both; transition: background .3s;
+      -webkit-mask: radial-gradient(circle 10px at calc(100% - var(--stub)) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+                    radial-gradient(circle 10px at calc(100% - var(--stub)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+              mask: radial-gradient(circle 10px at calc(100% - var(--stub)) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+                    radial-gradient(circle 10px at calc(100% - var(--stub)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+    }
+    .pass-card.needs { background: #fdeceb; }
+    .pc-main { flex: 1; min-width: 0; padding: 18px 18px 16px 20px; display: flex; flex-direction: column; }
+    .pc-label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+    /* The fields look like boxes to type in while they're empty or being typed in.
+       Once filled (and not being edited), the box fades away so it reads like a printed ticket. */
+    .pass-card .pc-name, .pass-card .pc-note {
+      width: 100%; background: #f1f3f6; border: 1px solid transparent; border-radius: 10px; box-shadow: none; padding: 8px 12px; color: var(--ink);
+      transition: background .25s, border-color .25s, box-shadow .25s;
+    }
+    .pass-card .pc-name { font-size: 20px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; margin-top: 8px; }
+    .pass-card .pc-note { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.3; color: var(--wine); margin-top: 8px; min-height: 64px; resize: none; overflow: hidden; }
+    .pass-card .pc-name:hover, .pass-card .pc-note:hover { border-color: rgba(35, 26, 23, .18); }
+    .pass-card .pc-name:focus, .pass-card .pc-note:focus { background: #fff; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, .12); }
+    /* "Start here": the next empty field gets the red outline, unless they're typing somewhere else on the cards */
+    .pass-card .next { background: #fff; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, .12); }
+    .passes:focus-within .pass-card .next:not(:focus) { background: #f1f3f6; border-color: transparent; box-shadow: none; }
+    .pass-card .pc-name:not(:placeholder-shown):not(:focus):not(:hover),
+    .pass-card .pc-note:not(:placeholder-shown):not(:focus):not(:hover) { background: transparent; }
+    .pass-card .pc-name::placeholder { color: #8f8682; font-weight: 500; font-size: 16px; letter-spacing: 0; }
+    .pass-card .pc-note::placeholder { color: #8f8682; font-size: 16px; }
+    .pc-msg { font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+    .pc-msg:empty { display: none; }
+    .pc-stub { width: var(--stub); flex: none; border-left: 2px dashed var(--sand); padding: 14px 6px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+    .pc-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; color: #d3cbc7; transition: color .3s; }
+    .pass-card.filled .pc-num { color: var(--red); }
+    .pc-tools { display: flex; flex-direction: column; gap: 6px; }
+    .pc-mic { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--red); font-size: 12px; line-height: 1; display: grid; place-items: center; padding: 0; transition: background .2s, color .2s; }
+    .pc-mic:hover { border-color: var(--red); }
+    .pass-card.listening .pc-mic { background: var(--red); border-color: var(--red); color: #fff; animation: pulse 1.4s infinite; }
+    .add-pass {
+      grid-column: 1 / -1; min-height: 52px; border-radius: 18px; border: 2px dashed rgba(35, 26, 23, .14); background: transparent;
+      color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s;
+    }
+    .add-pass:hover { border-color: var(--red); color: var(--red); }
+
+    /* Cards (taste, saved places, trips) */
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
     .card {
-      background: var(--card); border: 1px solid var(--maroon); border-radius: 16px;
-      padding: 22px 22px 18px; color: var(--text);
+      position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 30px 24px 22px; box-shadow: var(--shadow);
+      animation: rise .8s var(--ease) both; transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
-    .tag {
-      display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
-      text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px;
-      padding: 2px 10px; margin-bottom: 12px;
-    }
-    .tag.love { color: var(--cherry); }
-    .tag.dislike { color: var(--muted); }
-    .pick-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 0; font-size: 13px; }
-    .pick-links a { color: var(--cherry); font-weight: 500; text-underline-offset: 3px; }
-    .booking-note { color: var(--muted); }
-
-    /* Taste editor */
+    .cards > .card:nth-child(2) { animation-delay: .06s; } .cards > .card:nth-child(3) { animation-delay: .12s; }
+    .cards > .card:nth-child(4) { animation-delay: .18s; } .cards > .card:nth-child(5) { animation-delay: .24s; }
+    .cards > .card:nth-child(n+6) { animation-delay: .3s; }
+    .card:hover { transform: translateY(-4px); }
+    .taste-card::before { content: ""; position: absolute; top: 14px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15); }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; margin-bottom: 12px; }
+    .tag.love { background: var(--blush); color: var(--red); }
+    .tag.dislike { background: var(--sand); color: var(--muted); }
+    .card h3 { margin-bottom: 6px; }
     .trait { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-    .trait textarea { padding: 6px 12px; font-size: 13px; line-height: 1.5; min-height: 0; resize: none; overflow: hidden; }
-    .remove {
-      flex: none; width: 28px; height: 28px; border-radius: 999px; cursor: pointer;
-      border: 1px solid var(--line); background: transparent; color: var(--maroon); font-size: 14px; line-height: 1;
+    .trait textarea { padding: 8px 14px; font-size: 14px; line-height: 1.45; min-height: 0; resize: none; overflow: hidden; border-radius: 999px; }
+    .remove { flex: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 15px; line-height: 1; transition: background .2s, color .2s; }
+    .remove:hover { background: var(--ink); color: #fff; }
+    .card .btn.small { margin-top: 14px; }
+    .needs-msg { font-size: 13px; font-weight: 500; color: var(--red); background: #fdeceb; border-radius: 12px; padding: 9px 12px; margin: 4px 0; transition: background .3s, color .3s; }
+    .needs-msg.ok { background: #e7f1e7; color: #2c6a39; }
+
+    /* Step three: the airplane window */
+    #trip { background: var(--sand); }
+    .window {
+      position: relative; max-width: 880px; margin: 0 auto; border-radius: 160px; padding: 18px; background: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -40px rgba(35, 26, 23, .45);
     }
-    .remove:hover { border-color: var(--maroon); }
-    .card .btn.small { margin-top: 12px; }
-
-    /* Trip */
-    .trip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; }
-    .band.cherry input { background: var(--cream); border-color: transparent; }
-    .trip-msg { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; color: #f3d9d4; margin: -24px 0 28px; }
+    .window-glass { position: relative; border-radius: 144px; overflow: hidden; min-height: 520px; display: grid; place-items: center; padding: 64px 40px; color: #fff; }
+    .window-glass img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; animation: drift 28s ease-in-out infinite alternate; }
+    .window-glass::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(20, 30, 40, .15), rgba(20, 30, 40, .5)); }
+    .hud { position: relative; z-index: 2; width: min(100%, 560px); text-align: center; }
+    .hud .kicker { color: #fff; }
+    .hud h2 { font-size: clamp(44px, 6vw, 76px); margin-bottom: 10px; }
+    .hud .intro { color: rgba(255, 255, 255, .85); margin: 0 auto 28px; }
+    .hud-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .8); border-top: 1px solid rgba(255, 255, 255, .35); padding-top: 10px; margin-bottom: 26px; }
+    .trip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+    .trip-grid label.field { color: rgba(255, 255, 255, .85); }
+    .trip-grid input { background: rgba(255, 255, 255, .9); }
+    .trip-msg { font-family: var(--serif); font-style: italic; font-size: 20px; margin: 0 0 18px; }
     .trip-msg:empty { display: none; }
+    #trip .actions { justify-content: center; margin-top: 26px; }
+    #trip .error { color: #fff; }
 
-    /* Guide */
-    .guide-group { margin-top: 56px; }
-    .guide-group:first-of-type { margin-top: 0; }
-    .guide-group h3 { margin-bottom: 20px; font-size: 32px; }
-    .pick-hood { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 6px 0 12px; }
-    .pick-spacer { height: 12px; }
-    .pick-reason { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; line-height: 1.5; color: var(--maroon); margin: 0; }
-    .pick-based { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+    /* Step four: the guide, picks as tickets */
+    .route { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 20px; }
+    .route b { color: var(--ink); font-weight: 500; }
+    .route .line { width: 80px; height: 1px; background: currentColor; position: relative; }
+    .route .line::after { content: "✈"; position: absolute; right: -4px; top: -11px; font-size: 14px; color: var(--red); letter-spacing: 0; }
+    .guide-group { margin-top: 72px; }
+    .guide-group:first-child { margin-top: 0; }
+    .guide-group > h3 { font-size: 40px; margin-bottom: 24px; display: flex; align-items: baseline; gap: 14px; }
+    .guide-group > h3::before { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--red); font-weight: 400; text-transform: uppercase; }
+    .guide-group[data-type="stay"] > h3::before { content: "A —"; }
+    .guide-group[data-type="eat"] > h3::before { content: "B —"; }
+    .guide-group[data-type="drink"] > h3::before { content: "C —"; }
+    .guide-group .cards { counter-reset: pick; }
+    .guide-group .card { counter-increment: pick; padding: 26px 96px 22px 24px; overflow: hidden; }
+    .guide-group .card::after {
+      content: counter(pick, decimal-leading-zero); position: absolute; top: 0; right: 0; bottom: 0; width: 76px;
+      display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--red);
+      border-left: 2px dashed var(--sand); background: var(--paper);
+    }
+    .guide-group .card h3 { font-size: 28px; }
+    .pick-hood { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 4px 0 14px; }
+    .pick-spacer { height: 10px; }
+    .pick-reason { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.3; color: var(--wine); margin: 0; }
+    .pick-based { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+    .pick-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; font-size: 13px; }
+    .pick-links a { color: var(--ink); background: var(--paper); border-radius: 999px; padding: 6px 13px; text-decoration: none; font-weight: 500; transition: background .2s, color .2s; }
+    .pick-links a:hover { background: var(--red); color: #fff; }
+    .booking-note { color: var(--muted); align-self: center; font-size: 12px; }
     .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
 
-    /* Account: sign-in bar, saved places, saved trips */
-    /* Top-right account menu in the hero */
-    .hero { position: relative; }
-    .topbar { position: absolute; top: 20px; right: 24px; z-index: 5; text-align: left; }
-    .menu-btn {
-      font: inherit; font-size: 13px; letter-spacing: 0.04em; cursor: pointer;
-      background: transparent; color: var(--cream); border: 1px solid var(--cream);
-      border-radius: 999px; padding: 6px 16px;
-    }
-    .menu-btn:hover { background: var(--cream); color: var(--maroon); }
-    .menu-list {
-      position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px;
-      background: var(--card); color: var(--text); border-radius: 14px; padding: 8px;
-      box-shadow: 0 10px 30px rgba(42, 29, 26, 0.25); display: grid;
-    }
-    .menu-list .menu-email { font-size: 12px; color: var(--muted); padding: 8px 12px; margin: 0; border-bottom: 1px solid var(--blush); overflow-wrap: anywhere; }
-    .menu-list a, .menu-list button {
-      font: inherit; font-size: 14px; text-align: left; color: var(--maroon); text-decoration: none;
-      background: none; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;
-    }
-    .menu-list a:hover, .menu-list button:hover { background: var(--blush); }
-    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-    /* Sign-in window */
-    .auth-dialog {
-      border: none; border-radius: 18px; padding: 28px; width: min(420px, calc(100vw - 32px));
-      background: var(--maroon); color: var(--cream);
-      border: 1px solid rgba(248, 241, 231, 0.35); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-    }
-    .auth-dialog::backdrop { background: rgba(42, 29, 26, 0.55); }
-    .auth-dialog h3 { color: var(--cream); font-size: 32px; margin-bottom: 6px; }
-    .auth-dialog p { margin: 0 0 18px; color: #ecd5d0; }
-    .auth-dialog form { display: grid; gap: 10px; }
-    .auth-dialog input { background: var(--cream); border-color: transparent; }
-    .auth-dialog .btn { color: var(--cream); border-color: var(--cream); }
-    .auth-dialog .btn:hover:not(:disabled) { background: var(--cream); color: var(--maroon); }
-    .auth-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-    .auth-dialog .status { color: #ecd5d0; min-height: 1em; }
-    .auth-dialog .link-btn { color: var(--cream); justify-self: start; }
-
-    .account-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    select {
-      font-family: inherit; font-size: 14px; color: var(--text); background: #fff;
-      border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; max-width: 100%;
-    }
-    .trip-card h3 { font-size: 24px; }
+    /* Saved places and trips */
+    .soft { background: var(--sand); }
     .trip-card .pick-hood { margin-bottom: 6px; }
-    .trip-card .account-row { margin-top: 12px; }
-    .link-btn { background: none; border: none; padding: 0; font: inherit; font-size: 13px; color: var(--cherry); font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .account-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
 
-    footer { padding: 32px 0; text-align: center; font-size: 12px; letter-spacing: 0.1em; }
+    /* Popups (sign in, "almost there", "tell us a bit more") */
+    .auth-dialog { border: none; border-radius: 28px; padding: 32px; width: min(440px, calc(100vw - 32px)); background: var(--card); color: var(--ink); box-shadow: 0 40px 80px -20px rgba(35, 26, 23, .5); }
+    .auth-dialog[open] { animation: pop .35s var(--ease); }
+    .auth-dialog::backdrop { background: rgba(35, 26, 23, .35); backdrop-filter: blur(6px); }
+    .auth-dialog h3 { font-size: 40px; color: var(--red); margin-bottom: 8px; }
+    .auth-dialog p { margin: 0 0 18px; color: var(--muted); }
+    .auth-dialog form { display: grid; gap: 10px; }
+    .auth-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .auth-dialog .status { min-height: 1em; }
+    .auth-dialog .link-btn { justify-self: start; }
+    .popup-list { margin: 0 0 20px; padding-left: 20px; }
+    .popup-list li { margin-bottom: 6px; }
+    .popup-field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .popup-field span { font-family: var(--serif); font-style: italic; font-size: 22px; }
 
-    @media (max-width: 720px) {
-      .band { padding: 64px 0; }
-      .two-col, .trip-grid, .split { grid-template-columns: 1fr; }
-      .split-text { padding: 0 0 28px; }
-      .split-panel { padding: 28px 22px; }
+    /* Footer: big wordmark */
+    footer { padding: 80px 0 28px; overflow: hidden; }
+    footer .wordmark { font-size: clamp(56px, 11vw, 150px); font-weight: 800; letter-spacing: -.07em; line-height: .8; text-transform: lowercase; color: var(--red); white-space: nowrap; }
+    footer .wordmark em { font-family: var(--serif); font-weight: 400; letter-spacing: -.03em; }
+    footer .fine { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    footer .fine a { color: inherit; }
+
+    /* Scroll reveals (the script adds "in" when a block comes into view) */
+    .reveal { opacity: 0; transform: translateY(36px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; filter: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+    @keyframes board { from { opacity: 0; transform: translateY(120px) rotate(8deg); } }
+    @keyframes settle { from { transform: scale(1.18); } }
+    @keyframes cycle {
+      0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-58px); }
+      50%, 70% { transform: translateY(-116px); } 75%, 95% { transform: translateY(-174px); } 100% { transform: translateY(-232px); }
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes drift { from { transform: translate(-1.5%, 0) scale(1); } to { transform: translate(1.5%, -1%) scale(1.04); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(200, 16, 46, .15); } }
+
+    @media (max-width: 760px) {
+      .step { padding: 80px 0; }
+      .trip-grid, .checkin, .pass-list { grid-template-columns: 1fr; }
+      .pad { position: static; }
+      .hero-inner { padding: 96px 22px 28px; }
+      .pass-wrap { width: 100%; transform: none; }
+      .window, .window-glass { border-radius: 40px; }
+      .window-glass { padding: 48px 20px; }
+      .steps-nav { top: 10px; }
+      .steps-nav .brand, .steps-nav a.step b { display: none; }
+      .steps-nav a.step span { margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; filter: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
   <!-- PostHog analytics: pageviews, clicks and session replay. This key is public by design. -->
@@ -235,34 +374,78 @@
 </head>
 <body>
 
-  <!-- Hero -->
-  <header class="band maroon hero">
-    <!-- Account menu (hidden if the sign-in library can't load; the app still works without accounts) -->
-    <nav class="topbar">
-      <button class="menu-btn hidden" type="button" id="signInOpen">sign in</button>
-      <div class="hidden" id="userMenu">
-        <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuList">☰ menu</button>
-        <div class="menu-list hidden" id="menuList">
-          <p class="menu-email" id="userEmail"></p>
-          <a href="#savedPlaces" class="menu-link">saved places</a>
-          <a href="#trips" class="menu-link">your trips</a>
-          <button type="button" id="signOutBtn">sign out</button>
+  <!-- Floating pill bar: the three steps (they unlock as you go) + account -->
+  <nav class="steps-nav" aria-label="Steps">
+    <div class="bar">
+      <a class="brand" href="#top">taste passport</a>
+      <a class="step" href="#places" data-step="places"><span>01</span><b>places</b></a>
+      <a class="step off" href="#trip" data-step="trip"><span>02</span><b>trip</b></a>
+      <a class="step off" href="#guide" data-step="guide"><span>03</span><b>guide</b></a>
+      <!-- Account menu (hidden if the sign-in library can't load; the app still works without accounts) -->
+      <div class="topbar">
+        <button class="menu-btn hidden" type="button" id="signInOpen">sign in</button>
+        <div class="hidden" id="userMenu">
+          <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuList">menu</button>
+          <div class="menu-list hidden" id="menuList">
+            <p class="menu-email" id="userEmail"></p>
+            <a href="#savedPlaces" class="menu-link">saved places</a>
+            <a href="#trips" class="menu-link">your trips</a>
+            <button type="button" id="signOutBtn">sign out</button>
+          </div>
         </div>
       </div>
-    </nav>
-    <div class="wrap">
-      <p class="eyebrow">taste passport</p>
-      <h1>same taste,<br /><em>new city.</em></h1>
-      <p class="lede">Tell us the places you love at home, and the ones you don't. We'll learn why, and find their match wherever you're going.</p>
-      <!-- Signed out: sign in / continue without signing in. Signed in (or no accounts): begin / your trips. -->
-      <div class="hero-actions">
-        <button class="btn light hidden" type="button" id="heroSignIn">sign in</button>
-        <a class="btn light hidden" href="#places" id="heroGuest">continue without signing in</a>
-        <a class="btn light" href="#places" id="heroBegin">begin</a>
-        <a class="btn light hidden" href="#trips" id="heroTrips">your trips</a>
+    </div>
+  </nav>
+
+  <!-- Hero: photo, headline, boarding pass -->
+  <header class="hero" id="top">
+    <div class="hero-frame">
+      <div class="hero-photo"><img id="heroPhoto" src="https://images.unsplash.com/photo-1533656338503-b22f63e96cd8?auto=format&fit=crop&w=2000&q=80" alt="Pastel houses stacked on a cliff above the sea" /></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">[ now boarding ]</p>
+          <h1><span class="split-line"><span>same taste,</span></span><br /><span class="split-line"><span><em>new city.</em></span></span></h1>
+          <p class="lede">Tell us the places you love at home, and the ones you don't. We'll learn why, and find their match wherever you're going.</p>
+          <!-- Signed out: sign in / continue without signing in. Signed in (or no accounts): begin / your trips. -->
+          <div class="hero-actions">
+            <button class="btn hidden" type="button" id="heroSignIn">sign in</button>
+            <a class="btn ghost hidden" href="#places" id="heroGuest">continue without signing in</a>
+            <a class="btn" href="#places" id="heroBegin">begin <span class="arrow">→</span></a>
+            <a class="btn ghost hidden" href="#trips" id="heroTrips">your trips</a>
+          </div>
+          <button class="link-btn sample-link" type="button" data-sample>or try it with sample New York places →</button>
+        </div>
+
+        <div class="pass-wrap" aria-hidden="true">
+          <div class="pass">
+            <div class="pass-top">
+              <p class="mono" style="margin:0">boarding pass · taste class</p>
+              <p class="mono" style="margin:14px 0 0">an invitation to</p>
+              <div class="to-word"><span>rome<br />tokyo<br />lisbon<br />mexico city<br />rome</span></div>
+              <p class="mono" style="margin:0">your kind of places</p>
+            </div>
+            <div class="pass-perf"></div>
+            <div class="pass-grid">
+              <div><span class="mono">from</span><b>your city</b></div>
+              <div><span class="mono">to</span><b>anywhere</b></div>
+              <div><span class="mono">passenger</span><b>you</b></div>
+              <div><span class="mono">seat</span><b>a table for two</b></div>
+            </div>
+            <div class="barcode"></div>
+            <a class="pass-board" href="#places" tabindex="-1">tap to board</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
+
+  <!-- Moving strip of routes -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>new york <em>to</em> rome ✦ london <em>to</em> tokyo ✦ chicago <em>to</em> mexico city ✦ paris <em>to</em> lisbon ✦ san francisco <em>to</em> copenhagen ✦</span>
+      <span>new york <em>to</em> rome ✦ london <em>to</em> tokyo ✦ chicago <em>to</em> mexico city ✦ paris <em>to</em> lisbon ✦ san francisco <em>to</em> copenhagen ✦</span>
+    </div>
+  </div>
 
   <!-- Sign-in window -->
   <dialog class="auth-dialog" id="authDialog">
@@ -272,7 +455,7 @@
       <input id="authEmail" type="email" placeholder="email" autocomplete="email" required />
       <input id="authPassword" type="password" placeholder="password (6+ characters)" autocomplete="current-password" minlength="6" required />
       <div class="auth-buttons">
-        <button class="btn small" type="submit">sign in</button>
+        <button class="btn small primary" type="submit">sign in</button>
         <button class="btn small" type="button" id="signUpBtn">create account</button>
       </div>
       <span class="status" id="authMsg"></span>
@@ -280,116 +463,156 @@
     </form>
   </dialog>
 
-  <!-- Step 1: places -->
-  <section class="band cream" id="places">
+  <!-- Popup for "what's missing" and "tell us a bit more" (filled in by openPopup in the script) -->
+  <dialog class="auth-dialog popup" id="popup">
+    <h3 id="popupTitle"></h3>
+    <p id="popupText"></p>
+    <div id="popupBody"></div>
+    <div class="auth-buttons" id="popupButtons"></div>
+  </dialog>
+
+  <!-- Step 1: places. Write (or paste) on the left, one place per line; boarding passes appear on the right. -->
+  <section class="step" id="places">
     <div class="wrap">
-      <!-- Split block, like the design reference: heading on cream, home city on a cherry panel -->
-      <div class="split">
-        <div class="split-text">
-          <p class="eyebrow">step one</p>
-          <h2>your<br />places</h2>
-          <p class="intro">Add at least five places you love and two you don't, with a short note on each. Restaurants, bars, cafes, hotels, anything with a feeling.</p>
+      <div class="step-head reveal">
+        <div>
+          <p class="kicker">01 — check in</p>
+          <h2>pack your <em>places</em></h2>
         </div>
-        <div class="split-panel">
-          <p class="script">where you call home</p>
+        <p class="intro">Five places you love at home and two you don't. One per card: the name, then what you think of it.</p>
+      </div>
+
+      <div class="checkin">
+        <!-- Left: home city, progress and the button, in a frosted glass panel that stays in view -->
+        <div class="pad reveal">
           <label class="field" for="homeCity">home city</label>
           <input id="homeCity" placeholder="e.g. London, Mexico City, Chicago" />
-          <!-- Signed in with saved places: pick a city instead of filling the form in -->
+          <!-- Signed in with saved places: pick a city instead of filling it all in again -->
           <div class="saved-pick hidden" id="savedPick">
             <p class="or">or start from your saved places</p>
             <select id="listSelect" aria-label="Your saved places"></select>
           </div>
+          <div class="progress" id="progress" aria-live="polite">
+            <div class="progress-top"><span class="progress-text" id="progressText"></span><span class="progress-left" id="progressLeft"></span></div>
+            <div class="progress-bar">
+              <div class="seg-group love"><div class="segs" id="loveSegs"></div><span>love</span></div>
+              <div class="seg-group dislike"><div class="segs" id="dislikeSegs"></div><span>don't</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="tasteBtn">read my taste</button>
+            <button class="btn small hidden" type="button" id="saveListBtn">save these places</button>
+            <span class="status" id="listMsg"></span>
+            <span class="error" id="tasteError"></span>
+          </div>
+          <p class="or">in a hurry?</p>
+          <button class="btn small" type="button" data-sample>fill in sample places</button>
         </div>
-      </div>
 
-      <div class="two-col">
-        <div>
-          <div class="col-head"><h3>places you love</h3><span class="count" id="loveCount"></span></div>
-          <div id="loveList"></div>
-          <button class="btn small" type="button" data-add="love">+ add another</button>
+        <!-- Right: one boarding pass per place, filled in right on the card -->
+        <div class="passes">
+          <div class="pass-group">
+            <div class="col-head"><h3>you <em>love</em></h3></div>
+            <div class="pass-list" id="loveList"></div>
+          </div>
+          <div class="pass-group">
+            <div class="col-head"><h3>not <em>for you</em></h3></div>
+            <div class="pass-list" id="dislikeList"></div>
+          </div>
         </div>
-        <div>
-          <div class="col-head"><h3>places you don't</h3><span class="count" id="dislikeCount"></span></div>
-          <div id="dislikeList"></div>
-          <button class="btn small" type="button" data-add="dislike">+ add another</button>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn" id="tasteBtn" disabled>read my taste</button>
-        <button class="btn hidden" type="button" id="saveListBtn">save these places</button>
-        <span class="status" id="listMsg"></span>
-        <span class="error" id="tasteError"></span>
       </div>
     </div>
   </section>
 
-  <!-- Step 2: taste -->
-  <section class="band blush hidden" id="taste">
+  <!-- The taste reading. Never shown (Dec 2026: people didn't use it); it holds the AI's reasons
+       for each place, which the guide is made from. The "tell us a bit more" popup still asks
+       about places whose notes were too short. -->
+  <section class="step soft hidden" id="taste">
     <div class="wrap">
-      <p class="eyebrow">step two</p>
-      <h2>your taste</h2>
-      <p class="intro">Here's what we think you love, and what you don't, about each place. Edit anything that's off, remove what doesn't fit, or add your own.</p>
+      <div class="step-head">
+        <div>
+          <p class="kicker">02 — your taste</p>
+          <h2>here's what <em>we heard</em></h2>
+          <p class="intro">What we think you love, and what you don't, about each place. Edit anything that's off, remove what doesn't fit, or add your own.</p>
+        </div>
+      </div>
       <div class="cards" id="tasteCards"></div>
     </div>
   </section>
 
-  <!-- Step 3: trip -->
-  <section class="band cherry hidden" id="trip">
+  <!-- Step 3: trip, through an airplane window -->
+  <section class="step hidden" id="trip">
     <div class="wrap">
-      <p class="eyebrow">step three</p>
-      <h2>your trip</h2>
-      <p class="intro">Where are you going, and what is the trip for?</p>
-      <p class="trip-msg" id="tripMsg"></p>
-      <div class="trip-grid">
-        <div>
-          <label class="field" for="destination">destination</label>
-          <input id="destination" placeholder="e.g. Lisbon" />
+      <div class="window reveal">
+        <div class="window-glass">
+          <img src="https://images.unsplash.com/photo-1644418634481-918f39597be8?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy" />
+          <div class="hud">
+            <p class="kicker">02 — your trip</p>
+            <h2>where <em>to?</em></h2>
+            <div class="hud-row"><span>seat 23a</span><span>taste class</span><span>gate: anywhere</span></div>
+            <p class="trip-msg" id="tripMsg"></p>
+            <div class="trip-grid">
+              <div>
+                <label class="field" for="destination">destination</label>
+                <input id="destination" placeholder="e.g. Lisbon" />
+              </div>
+              <div>
+                <label class="field" for="purpose">what the trip is for</label>
+                <input id="purpose" placeholder="e.g. a romantic weekend" />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn light" id="guideBtn">make my guide</button>
+              <span class="error" id="guideError"></span>
+            </div>
+          </div>
         </div>
-        <div>
-          <label class="field" for="purpose">what the trip is for</label>
-          <input id="purpose" placeholder="e.g. a romantic weekend" />
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn light" id="guideBtn">make my guide</button>
-        <span class="error" id="guideError"></span>
       </div>
     </div>
   </section>
 
   <!-- Step 4: guide -->
-  <section class="band cream hidden" id="guide">
+  <section class="step hidden" id="guide">
     <div class="wrap">
-      <p class="eyebrow">your guide</p>
-      <h2 id="guideTitle">your guide</h2>
-      <p class="intro">Every pick is tied to something you love. These places haven't been checked yet, so confirm they exist and are open before you go.</p>
-      <p class="status" id="tripSaveMsg"></p>
+      <div class="step-head">
+        <div>
+          <p class="kicker">03 — your itinerary</p>
+          <h2 id="guideTitle">your guide</h2>
+          <div class="route"><b id="routeFrom">home</b><span class="line"></span><b id="routeTo"></b></div>
+          <p class="intro">Every pick is tied to something you love. These places haven't been checked yet, so confirm they exist and are open before you go.</p>
+          <p class="status" id="tripSaveMsg"></p>
+        </div>
+      </div>
       <div id="guideBody"></div>
     </div>
   </section>
 
   <!-- Saved places (signed in only): one list per home city -->
-  <section class="band cream hidden" id="savedPlaces">
+  <section class="step soft hidden" id="savedPlaces">
     <div class="wrap">
-      <p class="eyebrow">saved</p>
-      <h2>saved places</h2>
-      <p class="intro">Your favorites and dislikes for each home city. Open one to start a new guide from it, or to edit it and save your changes.</p>
+      <p class="kicker">saved</p>
+      <h2>saved <em>places</em></h2>
+      <p class="intro" style="margin-bottom:40px">Your favorites and dislikes for each home city. Open one to start a new guide from it, or to edit it and save your changes.</p>
       <div class="cards" id="listCards"></div>
     </div>
   </section>
 
   <!-- Saved trips (signed in only) -->
-  <section class="band blush hidden" id="trips">
+  <section class="step hidden" id="trips">
     <div class="wrap">
-      <p class="eyebrow">saved</p>
-      <h2>your trips</h2>
-      <p class="intro">Every guide you make while signed in is saved here.</p>
+      <p class="kicker">saved</p>
+      <h2>your <em>trips</em></h2>
+      <p class="intro" style="margin-bottom:40px">Every guide you make while signed in is saved here.</p>
       <div class="cards" id="tripCards"></div>
     </div>
   </section>
 
-  <footer class="band maroon">taste passport · local prototype</footer>
+  <footer>
+    <div class="wrap">
+      <div class="wordmark">taste <em>passport</em></div>
+      <div class="fine"><span>Same taste, new city.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></div>
+    </div>
+  </footer>
 
   <script>
     // ---------- Small helpers ----------
@@ -411,133 +634,264 @@
     }
 
     // ---------- Step 1: entering places ----------
+    // Each place gets its own boarding pass. People type the name and what they think right on the card,
+    // or tap the card's mic and say it. Five cards for places they love, two for places they don't;
+    // "+ add another" adds more. (We tried one big writing box; people don't write in one set format.)
     const MIN = { love: 5, dislike: 2 };
+    const passList = (kind) => $(kind === "love" ? "loveList" : "dislikeList");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const MIC_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    // Grows a note box to fit its text (only while it's on screen; hidden boxes measure as 0).
+    const fit = (note) => { if (note.offsetParent) autosize(note); else note.style.height = ""; };
 
-    function addPlaceRow(kind, nameValue = "", noteValue = "") {
-      const row = el("div", "place-row");
-      row.dataset.kind = kind;
-      const name = el("input");
-      name.placeholder = "Place name";
-      name.value = nameValue;
-      const note = el("textarea");
-      note.value = noteValue;
-      note.placeholder = kind === "love" ? "What do you love about it?" : "What don't you like about it?";
-      row.append(name, note);
-      const voice = voiceButton(name, note, kind);
-      if (voice) row.append(voice);
-      $(kind === "love" ? "loveList" : "dislikeList").append(row);
+    // Every card as { kind, name, note, card }.
+    function cardPlaces() {
+      return [...document.querySelectorAll("#places .pass-card")].map((card) => ({
+        kind: card.dataset.kind,
+        name: card.querySelector(".pc-name").value.trim(),
+        note: card.querySelector(".pc-note").value.trim(),
+        card,
+      }));
+    }
+
+    // Only the places that have both a name and a note.
+    function filledPlaces() {
+      return cardPlaces().filter((p) => p.name && p.note).map(({ kind, name, note }) => ({ kind, name, note }));
+    }
+
+    // One boarding pass to fill in: name and note on the left; a stub with its number, a mic and × on the right.
+    function makePassCard(kind) {
+      const card = el("div", "pass-card");
+      card.dataset.kind = kind;
+      const main = el("div", "pc-main");
+      const name = el("input", "pc-name");
+      name.placeholder = "place name";
+      name.autocomplete = "off";
+      const note = el("textarea", "pc-note");
+      note.rows = 2;
+      note.placeholder = kind === "love" ? "what you love about it" : "what you don't like about it";
+      main.append(el("span", "pc-label"), name, note, el("span", "pc-msg"));
+      const tools = el("div", "pc-tools");
+      if (SpeechRecognition) {
+        const mic = el("button", "pc-mic");
+        mic.innerHTML = MIC_ICON;
+        mic.type = "button";
+        mic.title = "say it instead";
+        mic.addEventListener("click", () => listen(card));
+        tools.append(mic);
+      }
+      const remove = el("button", "remove", "×");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        // Extra cards go away; the first five (or two) are just emptied.
+        if (passList(kind).querySelectorAll(".pass-card").length > MIN[kind]) card.remove();
+        else { name.value = ""; note.value = ""; fit(note); card.querySelector(".pc-msg").textContent = ""; }
+        numberCards();
+        $("places").dispatchEvent(new Event("input"));
+      });
+      tools.append(remove);
+      const stub = el("div", "pc-stub");
+      stub.append(el("span", "pc-num"), tools);
+      card.append(main, stub);
+      return card;
+    }
+
+    function addCard(kind, place) {
+      const list = passList(kind);
+      const card = list.insertBefore(makePassCard(kind), list.querySelector(".add-pass"));
+      if (place) {
+        card.querySelector(".pc-name").value = place.name || "";
+        card.querySelector(".pc-note").value = place.note || "";
+      }
+      return card;
+    }
+
+    // Numbers the cards 01, 02… and labels their fields for screen readers.
+    function numberCards() {
+      for (const kind of ["love", "dislike"]) {
+        const what = kind === "love" ? "Place you love" : "Place you don't like";
+        passList(kind).querySelectorAll(".pass-card").forEach((card, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          card.querySelector(".pc-label").textContent = `${kind === "love" ? "love" : "not for me"} · ${num}`;
+          card.querySelector(".pc-num").textContent = num;
+          card.querySelector(".pc-name").setAttribute("aria-label", `${what} ${i + 1}: name`);
+          card.querySelector(".pc-note").setAttribute("aria-label", `${what} ${i + 1}: what you think`);
+          card.querySelector(".pc-mic")?.setAttribute("aria-label", `Say ${what.toLowerCase()} ${i + 1}`);
+          card.querySelector(".remove").setAttribute("aria-label", `Clear ${what.toLowerCase()} ${i + 1}`);
+        });
+      }
+    }
+
+    // Puts a list of places on the cards (sample places, saved places). Starts from fresh cards.
+    function fillCards(places) {
+      for (const kind of ["love", "dislike"]) {
+        passList(kind).querySelectorAll(".pass-card").forEach((c) => c.remove());
+        const mine = places.filter((p) => p.kind === kind);
+        for (let i = 0; i < Math.max(mine.length, MIN[kind]); i++) addCard(kind, mine[i]);
+      }
+      numberCards();
+      document.querySelectorAll("#places .pc-note").forEach(fit);
+      updateCounts();
+    }
+
+    // The empty cards to start with, and the "+ add another" buttons.
+    for (const kind of ["love", "dislike"]) {
+      const add = el("button", "add-pass", kind === "love" ? "+ add another place you love" : "+ add another place you don't");
+      add.type = "button";
+      add.addEventListener("click", () => {
+        const card = addCard(kind);
+        numberCards();
+        updateCounts();
+        card.querySelector(".pc-name").focus();
+      });
+      passList(kind).append(add);
+      for (let i = 0; i < MIN[kind]; i++) addCard(kind);
+    }
+    numberCards();
+
+    // The progress bar: one segment per place needed (5 loves, 2 don'ts). A place counts once it has a name and a note.
+    for (const kind of ["love", "dislike"]) {
+      $(kind === "love" ? "loveSegs" : "dislikeSegs").append(...Array.from({ length: MIN[kind] }, () => el("i")));
+    }
+    function updateCounts() {
+      if ($("homeCity").value.trim()) $("homeCity").classList.remove("needs");
+      // Outline the next empty field (first card's name, then its note, then the next card…).
+      document.querySelectorAll("#places .next").forEach((f) => f.classList.remove("next"));
+      [...document.querySelectorAll("#places .pc-name, #places .pc-note")].find((f) => !f.value.trim())?.classList.add("next");
+      cardPlaces().forEach((p) => {
+        const filled = Boolean(p.name && p.note);
+        p.card.classList.toggle("filled", filled);
+        if (filled) p.card.classList.remove("needs");
+      });
+      const places = filledPlaces();
+      const total = MIN.love + MIN.dislike;
+      let filled = 0;
+      for (const kind of ["love", "dislike"]) {
+        const n = Math.min(places.filter((p) => p.kind === kind).length, MIN[kind]);
+        filled += n;
+        $(kind === "love" ? "loveSegs" : "dislikeSegs").querySelectorAll("i").forEach((s, i) => s.classList.toggle("on", i < n));
+      }
+      const done = filled === total;
+      $("progressText").textContent = done ? `all ${total} filled` : `${filled} of ${total} filled`;
+      $("progressLeft").textContent = done ? "ready ✓" : `${total - filled} to go`;
+      $("progress").classList.toggle("done", done);
+    }
+
+    // A popup with a title, a line of text, optional extra content, and buttons.
+    // buttons: [label, onClick, primary]. Every button closes the popup first.
+    function openPopup(title, text, body, buttons) {
+      $("popupTitle").textContent = title;
+      $("popupText").textContent = text;
+      $("popupBody").replaceChildren(...body);
+      $("popupButtons").replaceChildren(...buttons.map(([label, onClick, primary]) => {
+        const b = el("button", primary ? "btn small primary" : "btn small", label);
+        b.type = "button";
+        b.addEventListener("click", () => { $("popup").close(); if (onClick) onClick(); });
+        return b;
+      }));
+      $("popup").showModal();
+    }
+
+    // What's stopping "read my taste", in plain words. Also highlights the cards to fix.
+    // (The button used to just be grayed out, and people thought it was broken.)
+    function whatsMissing() {
+      document.querySelectorAll("#places .pass-card.needs").forEach((c) => c.classList.remove("needs"));
+      const issues = [];
+      const city = $("homeCity");
+      if (!city.value.trim()) {
+        issues.push("Add your home city (top left), so we know where these places are.");
+        city.classList.add("needs");
+      }
+      const all = cardPlaces();
+      all.filter((p) => p.name && !p.note).forEach((p) => {
+        issues.push(`${p.name} needs a few words on what you ${p.kind === "love" ? "love" : "don't like"} about it.`);
+        p.card.classList.add("needs");
+      });
+      all.filter((p) => !p.name && p.note).forEach((p) => {
+        issues.push(`The card that says “${p.note.length > 40 ? p.note.slice(0, 40) + "…" : p.note}” needs the place's name.`);
+        p.card.classList.add("needs");
+      });
+      const places = filledPlaces();
+      for (const kind of ["love", "dislike"]) {
+        const short = MIN[kind] - places.filter((p) => p.kind === kind).length;
+        if (short <= 0) continue;
+        issues.push(kind === "love"
+          ? `Add ${short} more place${short > 1 ? "s" : ""} you love (at least ${MIN.love}).`
+          : `Add ${short} more place${short > 1 ? "s" : ""} you don't like (at least ${MIN.dislike}).`);
+        all.filter((p) => p.kind === kind && !p.name && !p.note).forEach((p) => p.card.classList.add("needs"));
+      }
+      return issues;
     }
 
     // ---------- Voice input ----------
-    // Uses the browser's built-in speech-to-text (Chrome, Safari, Edge). In browsers
-    // without it (e.g. Firefox) no button is shown and people just type.
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let activeRecognition = null; // only one note listens at a time
-
-    // One button per row: say the place and what you think of it, e.g.
-    // "Carbone, I love the spicy rigatoni". Words show up live in the note box;
-    // when you stop, the server splits them into the place name and the note.
-    function voiceButton(nameInput, textarea, kind) {
-      if (!SpeechRecognition) return null;
-      const wrap = el("div", "voice");
-      const btn = el("button", "voice-btn", "● speak");
-      btn.type = "button";
-      const msg = el("span", "voice-msg", "Say the place's name, then what you think of it.");
-      wrap.append(btn, msg);
-
-      btn.addEventListener("click", () => {
-        if (activeRecognition && activeRecognition.textarea === textarea) return activeRecognition.stop();
-        if (activeRecognition) activeRecognition.stop();
-
-        const rec = new SpeechRecognition();
-        rec.lang = navigator.language || "en-US";
-        rec.continuous = true;
-        rec.interimResults = true; // show words as they're heard
-        rec.textarea = textarea;
-        const noteBefore = textarea.value.trim(); // keep anything already typed
-        let spoken = "";
-        let failed = false;
-
-        rec.onresult = (event) => {
-          spoken = [...event.results].map((r) => r[0].transcript).join("").trim();
-          textarea.value = [noteBefore, spoken].filter(Boolean).join(" ");
-          textarea.dispatchEvent(new Event("input", { bubbles: true }));
-        };
-        rec.onerror = (event) => {
-          failed = true;
-          msg.textContent = event.error === "not-allowed"
-            ? "Microphone is blocked. Allow it in your browser to use voice."
-            : "Couldn't hear that. Try again or type instead.";
-        };
-        rec.onend = async () => {
-          btn.classList.remove("listening");
-          btn.textContent = "● speak";
-          if (activeRecognition === rec) activeRecognition = null;
-          if (failed || !spoken) return;
-
-          // Ask the server to pull the place name out of what was said.
-          btn.disabled = true;
-          msg.textContent = "Sorting out the name and note…";
-          try {
-            const result = await post("/api/split", { text: spoken, kind, homeCity: $("homeCity").value.trim() });
-            if (result.name && !nameInput.value.trim()) nameInput.value = result.name;
-            textarea.value = [noteBefore, result.note].filter(Boolean).join(" ");
-            msg.textContent = result.name ? "Check the name and note, and fix anything that's off." : "Didn't catch a place name. Type it in above.";
-          } catch {
-            msg.textContent = "Couldn't sort that out. Your words are in the note; add the name above.";
-          } finally {
-            btn.disabled = false;
-            nameInput.dispatchEvent(new Event("input", { bubbles: true }));
-            textarea.dispatchEvent(new Event("input", { bubbles: true }));
-          }
-        };
-
-        msg.textContent = "Listening… click stop when you're done.";
-        btn.classList.add("listening");
-        btn.textContent = "■ stop";
-        activeRecognition = rec;
-        rec.start();
-      });
-      return wrap;
+    // Each card has a mic in browsers with built-in speech-to-text (Chrome, Safari, Edge); in others
+    // (e.g. Firefox) there's no mic and people just type. Say one place and what you think, e.g.
+    // "Carbone, I love the spicy rigatoni"; one small AI call (/api/split) splits it into the name
+    // and the note, and both go on that card.
+    let rec = null;
+    function listen(card) {
+      if (rec) return rec.stop(); // a second tap stops listening
+      const msg = (text) => { card.querySelector(".pc-msg").textContent = text; };
+      const mic = card.querySelector(".pc-mic");
+      const name = card.querySelector(".pc-name");
+      const note = card.querySelector(".pc-note");
+      rec = new SpeechRecognition();
+      rec.lang = navigator.language || "en-US";
+      rec.continuous = true;
+      rec.interimResults = true; // show words as they're heard
+      let spoken = "";
+      let failed = false;
+      rec.onresult = (event) => {
+        spoken = [...event.results].map((r) => r[0].transcript).join("").trim();
+        msg(`“${spoken}”`);
+      };
+      rec.onerror = (event) => {
+        failed = true;
+        msg(event.error === "not-allowed" ? "Microphone is blocked. Allow it in your browser to use voice." : "Couldn't hear that. Try again or type it.");
+      };
+      rec.onend = async () => {
+        rec = null;
+        card.classList.remove("listening");
+        mic.innerHTML = MIC_ICON;
+        if (failed || !spoken) return;
+        mic.disabled = true;
+        msg("Writing it down…");
+        try {
+          const result = await post("/api/split", { text: spoken, kind: card.dataset.kind, homeCity: $("homeCity").value.trim() });
+          if (result.name) name.value = result.name;
+          note.value = result.name ? result.note : spoken;
+          msg(result.name ? "" : "Couldn't catch the name. Type it in.");
+        } catch {
+          note.value = spoken;
+          msg("Couldn't sort that out. Check the name and the note.");
+        } finally {
+          mic.disabled = false;
+          fit(note);
+          $("places").dispatchEvent(new Event("input"));
+        }
+      };
+      msg("Listening… say the place, then what you think. Tap ■ when you're done.");
+      card.classList.add("listening");
+      mic.textContent = "■";
+      rec.start();
     }
 
-    // Returns only the rows that have both a name and a note.
-    function filledPlaces() {
-      return [...document.querySelectorAll(".place-row")]
-        .map((row) => ({
-          kind: row.dataset.kind,
-          name: row.querySelector("input").value.trim(),
-          note: row.querySelector("textarea").value.trim(),
-        }))
-        .filter((p) => p.name && p.note);
-    }
-
-    function updateCounts() {
-      const places = filledPlaces();
-      const loves = places.filter((p) => p.kind === "love").length;
-      const dislikes = places.filter((p) => p.kind === "dislike").length;
-      $("loveCount").textContent = `${loves} of ${MIN.love}+ added`;
-      $("dislikeCount").textContent = `${dislikes} of ${MIN.dislike}+ added`;
-      $("tasteBtn").disabled = loves < MIN.love || dislikes < MIN.dislike;
-    }
-
-    for (let i = 0; i < MIN.love; i++) addPlaceRow("love");
-    for (let i = 0; i < MIN.dislike; i++) addPlaceRow("dislike");
-    document.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => { addPlaceRow(b.dataset.add); updateCounts(); }));
-    $("places").addEventListener("input", () => { updateCounts(); hideTasteIfOutdated(); });
+    $("places").addEventListener("input", (event) => {
+      if (event.target.matches?.(".pc-note")) fit(event.target);
+      updateCounts();
+      hideTasteIfOutdated();
+    });
     updateCounts();
 
-    // ---------- Step 2: reading and editing taste ----------
+    // ---------- Reading the taste (behind the scenes) ----------
     // The taste on screen belongs to one exact set of places (home city, names, notes).
     // tasteFor remembers which; if the places change, that taste is out of date.
     let tasteFor = null;
     const placesKey = () => JSON.stringify([$("homeCity").value.trim(), filledPlaces()]);
 
     function showTaste(places) {
-      renderTaste(places);
-      $("taste").classList.remove("hidden");
+      renderTaste(places); // kept on the page, hidden, for the guide
       $("trip").classList.remove("hidden");
-      document.querySelectorAll(".trait textarea").forEach(autosize); // size boxes once visible
       tasteFor = placesKey();
     }
 
@@ -561,24 +915,96 @@
     $("tasteBtn").addEventListener("click", async () => {
       const btn = $("tasteBtn");
       $("tasteError").textContent = "";
+      const issues = whatsMissing();
+      if (issues.length) {
+        const list = el("ul", "popup-list");
+        issues.forEach((text) => list.append(el("li", null, text)));
+        return openPopup("almost there", "A few things before we can read your taste. The places to fix are highlighted.", [list],
+          [["got it", () => {
+            // Jump to what needs fixing first: the home city, else the first card (cursor in its empty field).
+            if ($("homeCity").classList.contains("needs")) return $("homeCity").focus();
+            const first = document.querySelector("#places .pass-card.needs");
+            if (!first) return;
+            first.scrollIntoView({ behavior: "smooth", block: "center" });
+            const name = first.querySelector(".pc-name");
+            (name.value.trim() ? first.querySelector(".pc-note") : name).focus({ preventScroll: true });
+          }, true]]);
+      }
       btn.disabled = true;
+      btn.classList.add("busy");
       btn.textContent = "reading your taste…";
       try {
         const data = await post("/api/taste", { homeCity: $("homeCity").value.trim(), places: filledPlaces() });
         showTaste(data.places || []);
         $("listMsg").textContent = "";
         $("tripMsg").textContent = "";
-        $("taste").scrollIntoView({ behavior: "smooth" });
+        // On to "where to?". If some notes were too short, ask about them first, then move on.
+        const goToTrip = () => $("trip").scrollIntoView({ behavior: "smooth" });
+        if (!askForMore(goToTrip)) goToTrip();
         // Read for a saved city without editing it? Save the taste to it automatically,
         // so next time that city goes straight to the trip.
         if (unchangedSavedList()) saveList({ auto: true });
       } catch (err) {
         $("tasteError").textContent = err.message;
       } finally {
+        btn.disabled = false;
+        btn.classList.remove("busy");
         btn.textContent = "read my taste";
-        updateCounts();
       }
     });
+
+    // ---------- Notes that were too short ----------
+    // The AI marks a place "needsMore" when its note says nothing about the place itself.
+    // Right after the reading, a popup asks for a few more words on those places. Whatever
+    // is typed becomes a reason on that place's card (no extra AI call). On the card, the
+    // red "too short" line turns into a green "got it" as soon as the card has a reason.
+    const needsText = (kind) => `Your note was too short for us to tell what you ${kind === "love" ? "love" : "don't like"} here. Add a reason below.`;
+
+    function refreshNeedsMore() {
+      document.querySelectorAll(".taste-card.needs-more").forEach((card) => {
+        const ok = [...card.querySelectorAll(".trait textarea")].some((t) => t.value.trim());
+        const msg = card.querySelector(".needs-msg");
+        msg.classList.toggle("ok", ok);
+        msg.textContent = ok ? "✓ Got it, thanks. This place is ready." : needsText(card.dataset.kind);
+      });
+    }
+    $("tasteCards").addEventListener("input", refreshNeedsMore);
+    $("tasteCards").addEventListener("click", refreshNeedsMore); // after "×" removes a reason
+
+    // then = what to do after either popup button (e.g. move on to the trip). Returns whether it asked.
+    function askForMore(then) {
+      const cards = [...document.querySelectorAll(".taste-card.needs-more")];
+      if (!cards.length) return false;
+      const boxes = cards.map((card) => {
+        const field = el("label", "popup-field");
+        const box = el("textarea");
+        box.placeholder = card.dataset.kind === "love" ? "What do you love about it?" : "What don't you like about it?";
+        field.append(el("span", null, card.dataset.name), box);
+        return { card, box, field };
+      });
+      const names = cards.map((c) => c.dataset.name).join(" and ");
+      const many = cards.length > 1;
+      openPopup("tell us a bit more",
+        `Your note${many ? "s" : ""} on ${names} ${many ? "were" : "was"} too short for us to tell what you think. Add a few words about the place itself: the food, the feel, the price, the crowd.`,
+        boxes.map((b) => b.field),
+        [
+          ["skip for now", then],
+          ["add these", () => {
+            boxes.forEach(({ card, box }) => {
+              const text = box.value.trim();
+              if (!text) return;
+              const empty = [...card.querySelectorAll(".trait textarea")].find((t) => !t.value.trim());
+              const input = empty || addTraitInput(card.querySelector(".trait-list"));
+              input.value = text;
+              autosize(input);
+            });
+            refreshNeedsMore();
+            then?.();
+          }, true],
+        ]);
+      boxes[0].box.focus();
+      return true;
+    }
 
     // Makes a reason box grow to fit its text, so long reasons wrap instead of being cut off.
     function autosize(box) {
@@ -611,8 +1037,11 @@
         card.dataset.name = p.name;
         card.append(el("span", `tag ${p.kind}`, p.kind === "love" ? "you love" : "you don't love"));
         card.append(el("h3", null, p.name));
-        if (p.needsMore) card.append(el("p", "error", "Your note was too short for us to tell. Tell us a bit more about what you " + (p.kind === "love" ? "love" : "don't like") + " here."));
-        const list = el("div");
+        if (p.needsMore) {
+          card.classList.add("needs-more");
+          card.append(el("p", "needs-msg", needsText(p.kind)));
+        }
+        const list = el("div", "trait-list");
         (p.traits || []).forEach((t) => addTraitInput(list, t));
         if (p.needsMore && !(p.traits || []).length) addTraitInput(list);
         const add = el("button", "btn small", "+ add a reason");
@@ -640,7 +1069,8 @@
       $("guideError").textContent = "";
       if (!destination || !purpose) { $("guideError").textContent = "Add a destination and what the trip is for."; return; }
       btn.disabled = true;
-      btn.textContent = "making your guide…";
+      btn.classList.add("busy");
+      btn.textContent = "making your guide… (about 30 seconds)";
       try {
         const homeCity = $("homeCity").value.trim();
         const guide = await post("/api/guide", { homeCity, places: currentTaste(), destination, purpose });
@@ -655,6 +1085,7 @@
         $("guideError").textContent = err.message;
       } finally {
         btn.disabled = false;
+        btn.classList.remove("busy");
         btn.textContent = "make my guide";
       }
     });
@@ -738,6 +1169,8 @@
     // With { saved: true } (a saved trip) it does no searches and uses the saved links.
     function renderGuide(guide, destination, { saved = false } = {}) {
       $("guideTitle").textContent = destination.toLowerCase();
+      $("routeFrom").textContent = $("homeCity").value.trim() || "home";
+      $("routeTo").textContent = destination;
       $("tripSaveMsg").textContent = "";
       const body = $("guideBody");
       body.replaceChildren();
@@ -750,6 +1183,7 @@
       ];
       groups.forEach(([title, picks, showHood, type]) => {
         const group = el("div", "guide-group");
+        group.dataset.type = type; // lets the style tell stay / eat / drink apart
         group.append(el("h3", null, title));
         const cards = el("div", "cards");
         (picks || []).forEach((p) => cards.append(pickCard(p, showHood, type, destination, bookings)));
@@ -758,6 +1192,30 @@
       });
       return Promise.allSettled(bookings || []);
     }
+
+    // ---------- Sample places (for demos) ----------
+    // Esra's own New York places, copied from her account, so a demo can skip the typing.
+    // They come with their taste reasons, so the page goes straight to "your trip" (no AI call).
+    const SAMPLE = /*TEMP*/{"homeCity": "New York", "places": [{"kind": "love", "name": "Carbone", "note": "Glamorous, waiters in tuxedos, the spicy rigatoni. Feels like a special night out and you might see someone famous."}, {"kind": "love", "name": "Sadelle's", "note": "Gorgeous brunch, the bagel tower is so photogenic. Bright and buzzy, perfect with friends."}, {"kind": "love", "name": "Bemelmans Bar", "note": "Classic, glamorous hotel bar with live piano. Great martinis, I love getting dressed up for it."}, {"kind": "love", "name": "Ralph's Coffee", "note": "So cute and polished, green and white everything. My go-to coffee stop when I'm shopping."}, {"kind": "love", "name": "Le Bain", "note": "Rooftop at The Standard with amazing views and a fun dance floor. Great for a big night out."}, {"kind": "dislike", "name": "Roberta's", "note": "Long trek to Bushwick, picnic tables and too hipster. Not my scene at all."}, {"kind": "dislike", "name": "Sunny's Bar", "note": "Dark and divey, hard to get to and they barely make cocktails."}]};
+
+    function loadSample() {
+      if (db) $("listSelect").value = "";
+      fillPlaces(SAMPLE.homeCity, SAMPLE.places);
+      updateSaveLabel();
+      const hasTaste = SAMPLE.places.every((p) => p.traits?.length);
+      if (hasTaste) {
+        showTaste(SAMPLE.places.map((p) => ({ kind: p.kind, name: p.name, traits: p.traits })));
+        listMsg("Sample New York places are in, with their taste reading. Change anything and you'll read your taste again.");
+        $("tripMsg").textContent = "Using the sample New York taste. Where are you going?";
+        $("trip").scrollIntoView({ behavior: "smooth" });
+        $("destination").focus({ preventScroll: true });
+      } else {
+        hideTaste();
+        listMsg("Sample New York places are in. Press read my taste.");
+        $("places").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", loadSample));
 
     // ---------- Accounts (Supabase) ----------
     // The project URL and publishable key are public by design, like the PostHog key. Row Level
@@ -896,7 +1354,7 @@
       if (hasTaste) {
         showTaste(list.places.map((p) => ({ kind: p.kind === "dislike" ? "dislike" : "love", name: p.name, traits: p.traits })));
         listMsg(`Using your saved ${list.home_city} taste. Change any place and you'll read your taste again.`);
-        $("tripMsg").textContent = `Using your saved ${list.home_city} taste (it's above if you want to check it). Where are you going?`;
+        $("tripMsg").textContent = `Using your saved ${list.home_city} taste. Where are you going?`;
         $("trip").scrollIntoView({ behavior: "smooth" });
         $("destination").focus({ preventScroll: true });
       } else {
@@ -917,14 +1375,7 @@
 
     function fillPlaces(homeCity, places) {
       $("homeCity").value = homeCity;
-      $("loveList").replaceChildren();
-      $("dislikeList").replaceChildren();
-      places.forEach((p) => addPlaceRow(p.kind === "dislike" ? "dislike" : "love", p.name, p.note));
-      for (const kind of ["love", "dislike"]) {
-        const have = places.filter((p) => (p.kind === "dislike" ? "dislike" : "love") === kind).length;
-        for (let i = have; i < MIN[kind]; i++) addPlaceRow(kind);
-      }
-      updateCounts();
+      fillCards(places);
     }
 
     // { auto: true } = saved automatically after reading the taste of an unedited saved city.
@@ -1007,6 +1458,7 @@
 
     function openTrip(t) {
       renderGuide(t.guide, t.destination, { saved: true });
+      $("routeFrom").textContent = t.home_city || "home";
       $("tripSaveMsg").textContent = `Saved trip${t.purpose ? `: ${t.purpose}` : ""}.`;
       $("guide").classList.remove("hidden");
       $("guide").scrollIntoView({ behavior: "smooth" });
@@ -1052,6 +1504,41 @@
         if (list) loadList(list);
       });
     }
+
+    // ---------- Motion ----------
+    // Blocks marked "reveal" fade and rise into place the first time they scroll into view.
+    const revealer = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -10% 0px" }); // any part on screen counts, so tall blocks on phones still appear
+    document.querySelectorAll(".reveal").forEach((node) => revealer.observe(node));
+
+    // The hero photo moves a little slower than the page (parallax).
+    const heroPhoto = $("heroPhoto");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) window.addEventListener("scroll", () => requestAnimationFrame(() => {
+      if (window.scrollY < window.innerHeight) heroPhoto.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+    }), { passive: true });
+
+    // ---------- Step bar ----------
+    // A step is clickable once its section is showing; the one you're looking at is highlighted.
+    const stepLinks = [...document.querySelectorAll(".steps-nav .step")];
+    function refreshSteps() {
+      stepLinks.forEach((a) => a.classList.toggle("off", $(a.dataset.step).classList.contains("hidden")));
+      const mid = window.innerHeight / 3;
+      let current = null;
+      stepLinks.forEach((a) => {
+        const section = $(a.dataset.step);
+        if (section.classList.contains("hidden")) return;
+        const box = section.getBoundingClientRect();
+        if (box.top <= mid && box.bottom > mid) current = a;
+      });
+      stepLinks.forEach((a) => a.classList.toggle("on", a === current));
+    }
+    window.addEventListener("scroll", refreshSteps, { passive: true });
+    // Re-check when a step's section is shown or hidden (watch only the sections, not the step bar itself).
+    const sectionWatch = new MutationObserver(refreshSteps);
+    stepLinks.forEach((a) => sectionWatch.observe($(a.dataset.step), { attributes: true, attributeFilter: ["class"] }));
+    refreshSteps();
   </script>
 </body>
 </html>

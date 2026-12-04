@@ -161,6 +161,7 @@ async function handleTaste(body) {
   const loves = (places || []).filter((p) => p.kind === "love");
   const dislikes = (places || []).filter((p) => p.kind === "dislike");
   if (loves.length < 5 || dislikes.length < 2) throw new Error("Add at least 5 favorites and 2 dislikes.");
+  if (!String(homeCity || "").trim()) throw new Error("Add your home city.");
 
   const user =
     `Home city: ${homeCity || "not given"}\n\n` +
