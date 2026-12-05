@@ -84,6 +84,8 @@ Not used by the app: `Intent.md`, `Plan.md`, `journal/`, `SPONSOR_MEMO.md` (cour
 - `GOOGLE_PLACES_KEY`: Google Maps Platform key with only "Places API (New)" turned on. Gives each
   restaurant and bar in a guide a photo (`/api/place-photo`). Without it, those cards have no photo.
   Where-to-stay cards use free Wikipedia photos of the neighborhood and need no key.
+  Inside photos: Claude Haiku looks at up to 3 of a place's Google photos and the card uses the first
+  wide view of the room (about $0.0001 per check, at most 300 checks a day). If none is, it uses Google's first.
   Prices (checked Dec 2026): a place search about $0.032, a photo about $0.007; each month the first
   5,000 searches and 1,000 photos are free. A guide asks for about 8.
 - `PHOTO_DAILY_LIMIT`: Google photo lookups a day, default `33` (about 1,000 a month, the free amount,

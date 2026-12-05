@@ -399,7 +399,50 @@ function sendJSON(res, status, obj) {
 // the free photos: 33 a day is about 1,000 a month (about 4 guides a day). Raise it for demo day.
 // Esra asked for no limit until the end of Sunday Dec 13, 2026 (New York time); it starts after that.
 // Without GOOGLE_PLACES_KEY in .env, guides simply show no photos for restaurants and bars.
+// Inside photos (Dec 5, Susana's feedback): Google doesn't say which photos show the inside of a place
+// (the "Vibe" tab in Google Maps isn't in what Google sends us), so Claude Haiku looks at up to 3 of the
+// place's photos in Google's order and we use the first one of the room. Each check is about $0.001;
+// INSIDE_CHECK_DAILY_LIMIT caps them (300 a day, at most about $0.30). One lookup can use up to 3 photos.
 const GOOGLE_KEY = process.env.GOOGLE_PLACES_KEY;
+const INSIDE_CHECK_MODEL = "anthropic/claude-haiku-5.5"; // always the cheap model, whatever OPENROUTER_MODEL says
+const INSIDE_CHECK_DAILY_LIMIT = 300;
+let insideChecks = { count: 0, resetAt: Date.now() + 24 * 60 * 60 * 1000 };
+
+// Asks Claude Haiku whether a photo shows the inside of a restaurant or bar. Returns true, false, or
+// null when it couldn't tell (error, timeout or today's checks used up): then we just use the photo.
+async function showsInside(photoUri, name) {
+  const now = Date.now();
+  if (now > insideChecks.resetAt) insideChecks = { count: 0, resetAt: now + 24 * 60 * 60 * 1000 };
+  if (insideChecks.count >= INSIDE_CHECK_DAILY_LIMIT) return null;
+  insideChecks.count++;
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json", "X-Title": "Taste Passport (local prototype)" },
+      body: JSON.stringify({
+        model: INSIDE_CHECK_MODEL,
+        messages: [{
+          role: "user",
+          content: [
+            { type: "text", text: `This is a photo of ${name}, a restaurant or bar. Is it a wide view of the room where guests sit or drink, showing tables, chairs, booths or the bar counter? Answer with one word: INSIDE if yes. OTHER if it's the outside or the street, a close-up (food, drinks, a grill, the kitchen, a menu, a sign), mainly people, or anything else.` },
+            { type: "image_url", image_url: { url: photoUri } },
+          ],
+        }],
+        temperature: 0,
+        max_tokens: 5,
+        usage: { include: true },
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await res.json();
+    if (!res.ok) { aiServiceError(res.status, data); return null; }
+    const answer = String(data.choices?.[0]?.message?.content || "").trim().toUpperCase();
+    console.log(`  inside check for ${name}: ${answer || "?"} · $${data.usage?.cost ?? "?"}`);
+    return answer.startsWith("INSIDE") ? true : answer.startsWith("OTHER") ? false : null;
+  } catch {
+    return null;
+  }
+}
 const PHOTO_DAILY_LIMIT = Number(process.env.PHOTO_DAILY_LIMIT || 33);
 const PHOTO_LIMIT_STARTS = new Date("2026-12-14T00:00:00-05:00");
 let photoDay = { count: 0, resetAt: Date.now() + 24 * 60 * 60 * 1000 };
@@ -431,17 +474,25 @@ async function handlePlacePhoto(body) {
     place = found.places?.[0];
     if (!place) break; // Google doesn't know the place: asking again won't help
   }
-  const first = place?.photos?.[0];
   // Make sure Google found the same place, not just something nearby: the names must share a word.
   const words = (text) => plain(String(text || "")).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && w !== "the");
   const sameName = words(name).some((w) => words(place?.displayName?.text).includes(w));
   let answer = { photo: null };
-  if (first && sameName) {
-    // 2. Get a link to the photo itself (Google's address, so our key never reaches the browser).
-    const media = await fetch(`https://places.googleapis.com/v1/${first.name}/media?maxWidthPx=900&skipHttpRedirect=true`, { headers: { "X-Goog-Api-Key": GOOGLE_KEY } });
-    const { photoUri } = await media.json();
-    const author = first.authorAttributions?.[0] || {};
-    if (photoUri) answer = { photo: photoUri, author: author.displayName || "", authorUrl: author.uri || "", mapsUrl: place.googleMapsUri || "" };
+  if (place?.photos?.length && sameName) {
+    // 2. Get a link to each photo (Google's address, so our key never reaches the browser) and use the
+    //    first one that shows the inside of the place. If none of the first 3 does, use Google's first.
+    let fallback = null;
+    for (const photo of place.photos.slice(0, 3)) {
+      const media = await fetch(`https://places.googleapis.com/v1/${photo.name}/media?maxWidthPx=900&skipHttpRedirect=true`, { headers: { "X-Goog-Api-Key": GOOGLE_KEY } });
+      const { photoUri } = await media.json();
+      if (!photoUri) continue;
+      const author = photo.authorAttributions?.[0] || {};
+      const found = { photo: photoUri, author: author.displayName || "", authorUrl: author.uri || "", mapsUrl: place.googleMapsUri || "" };
+      fallback ||= found;
+      const inside = await showsInside(photoUri, place.displayName?.text || name);
+      if (inside !== false) { answer = found; break; } // inside, or we couldn't tell: use it
+    }
+    if (!answer.photo && fallback) answer = fallback;
   }
   console.log(`  photo for ${name}: ${answer.photo ? "found" : "none"} (${photoDay.count} today${now >= PHOTO_LIMIT_STARTS ? ` of ${PHOTO_DAILY_LIMIT}` : ", no limit until Dec 14"})`);
   // Remember a photo for a day; "no photo" only for 10 minutes, in case Google was just having a moment.
