@@ -217,7 +217,9 @@
       transition: background .25s, border-color .25s, box-shadow .25s;
     }
     .pass-card .pc-name { font-size: 20px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; margin-top: 8px; }
-    .pass-card .pc-note { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.3; color: var(--wine); margin-top: 8px; min-height: 64px; resize: none; overflow: hidden; }
+    .pass-card .pc-note { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.3; color: var(--wine); margin-top: 8px; min-height: 64px; max-height: 140px; resize: none; overflow: hidden; }
+    /* Long notes stop growing at about 5 lines and scroll inside the card instead (Susana's feedback). */
+    .pass-card .pc-note.scrolls { overflow-y: auto; }
     .pass-card .pc-name:hover, .pass-card .pc-note:hover { border-color: rgba(35, 26, 23, .18); }
     .pass-card .pc-name:focus, .pass-card .pc-note:focus { background: #fff; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, .12); }
     /* "Start here": the next empty field gets the red outline, unless they're typing somewhere else on the cards */
@@ -762,7 +764,11 @@
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const MIC_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
     // Grows a note box to fit its text (only while it's on screen; hidden boxes measure as 0).
-    const fit = (note) => { if (note.offsetParent) autosize(note); else note.style.height = ""; };
+    const fit = (note) => {
+      if (!note.offsetParent) { note.style.height = ""; return; }
+      autosize(note);
+      note.classList.toggle("scrolls", note.scrollHeight > note.clientHeight + 2);
+    };
 
     // Every card as { kind, name, note, card }.
     function cardPlaces() {
@@ -976,7 +982,7 @@
       let failed = false;
       let done = false;
       const split = (text) => post("/api/split", { text, kind: card.dataset.kind, homeCity: $("homeCity").value.trim() });
-      const showWords = (text) => { note.value = [noteBefore, text].filter(Boolean).join(" "); fit(note); };
+      const showWords = (text) => { note.value = [noteBefore, text].filter(Boolean).join(" "); fit(note); note.scrollTop = note.scrollHeight; };
 
       const finish = async () => {
         if (done) return;
@@ -1365,26 +1371,44 @@
     // no key needed, asked straight from the visitor's browser).
     const wikiApi = (site, params) => fetch(`https://${site}/w/api.php?${new URLSearchParams({ action: "query", format: "json", origin: "*", ...params })}`).then((r) => r.json());
 
-    const areaPhotos = new Map(); // one lookup per neighborhood
+    const areaPhotos = new Map(); // one lookup per neighborhood (only photos found are remembered)
+    // Asks Wikipedia for one search; returns { src, page } or null.
+    async function wikiAreaSearch(search) {
+      const query = new URLSearchParams({
+        generator: "search", gsrsearch: search, gsrlimit: "3",
+        prop: "pageimages|info", inprop: "url", piprop: "thumbnail", pithumbsize: "900",
+      });
+      const data = await wikiApi("en.wikipedia.org", Object.fromEntries(query));
+      const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
+      // Skip maps, flags and crests: we want a photo of the place.
+      const hit = pages.find((pg) => pg.thumbnail && !/\.svg|map|locator|flag|coat_of_arms|logo|seal/i.test(pg.thumbnail.source));
+      return hit ? { src: hit.thumbnail.source, page: hit.fullurl } : null;
+    }
+    // "Arts District (Downtown LA)" is searched as "Arts District Los Angeles", then, if that finds
+    // nothing, as "Downtown LA Los Angeles". A failed request is tried once more, and a miss isn't
+    // remembered, so the next guide asks again (Dec 5: Susana's Arts District card had no photo).
     function areaPhoto(area, destination) {
-      const name = String(area).split(/[(,]/)[0].trim();
+      const text = String(area);
+      const name = text.split(/[(,]/)[0].trim();
+      const inner = (text.match(/\(([^)]+)\)/) || [])[1]?.trim();
       const key = `${name}|${destination}`.toLowerCase();
       if (!areaPhotos.has(key)) {
-        areaPhotos.set(key, (async () => {
-          try {
-            const query = new URLSearchParams({
-              generator: "search", gsrsearch: `${name} ${destination}`, gsrlimit: "3",
-              prop: "pageimages|info", inprop: "url", piprop: "thumbnail", pithumbsize: "900",
-            });
-            const data = await wikiApi("en.wikipedia.org", Object.fromEntries(query));
-            const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
-            // Skip maps, flags and crests: we want a photo of the place.
-            const hit = pages.find((pg) => pg.thumbnail && !/\.svg|map|locator|flag|coat_of_arms|logo|seal/i.test(pg.thumbnail.source));
-            return hit ? { src: hit.thumbnail.source, page: hit.fullurl } : null;
-          } catch {
-            return null;
+        const lookup = (async () => {
+          for (const search of [name, inner].filter(Boolean).map((n) => `${n} ${destination}`)) {
+            for (let tries = 0; tries < 2; tries++) {
+              try {
+                const hit = await wikiAreaSearch(search);
+                if (hit) return hit;
+                break; // Wikipedia answered but had no photo: try the next search
+              } catch {
+                // the request failed: try once more
+              }
+            }
           }
-        })());
+          return null;
+        })();
+        areaPhotos.set(key, lookup);
+        lookup.then((hit) => { if (!hit) areaPhotos.delete(key); });
       }
       return areaPhotos.get(key);
     }
