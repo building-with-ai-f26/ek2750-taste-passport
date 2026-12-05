@@ -664,8 +664,7 @@
               <li><em>Spending caps work differently on each service:</em> OpenRouter has a hard limit per key; Google's spending cap doesn't cover the Places API, so the free trial and my own daily photo limit are what protect me.</li>
               <li><em>A rollback has side effects:</em> it took 10 seconds, but it quietly turned off auto-deploy. Without checking, my next push wouldn't have gone live.</li>
               <li><em>Read the log before you panic:</em> the red lines in my runtime log looked like errors, but they were my own rate-limit test.</li>
-              <li><em>A real tester sees what evals don't:</em> my rubric scored the picks, but only Susana noticed the note box growing forever and photos of the outside of places.</li>
-              <li><em>Two minutes is short:</em> my first recording was over 4 minutes. A script of about 260 words was the only way to get close.</li>
+              <li><em>AI can do small judgment calls cheaply:</em> Google doesn't label its photos as inside or outside, so Claude Haiku looks at each one and picks the first that shows the room. Each check costs about a hundredth of a cent, which made it an easy fix for Susana's "photos of the outside" feedback.</li>
             </ul>
           </li>
           <li><strong>What broke:</strong> my first recordings had no sound (the mic was off), so I recorded again. While recording, I noticed one guide with only 1 area to stay in and bars with no booking links: the AI's instructions allowed "1 to 2" areas, and only restaurants got a booking search. Both are fixed.</li>
