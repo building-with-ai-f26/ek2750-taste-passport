@@ -170,7 +170,7 @@
           <h4>After (with Taste Passport)</h4>
           <ol>
             <li>Add at least 5 places I love at home and 2 I don't, with a short note on each. The more places I add, the better it gets to know my taste, and my profile is saved for future trips.</li>
-            <li>Review what the app thinks I love or dislike about each place (e.g. "lively but still easy to talk," "too sceney") and correct anything that's off.</li>
+            <li>The app works out what I love or dislike about each place (e.g. "lively but still easy to talk," "too sceney") behind the scenes, and asks for a few more words when a note is too short.</li>
             <li>Tell the app where I'm going and what the trip is for (e.g. a work trip, a romantic weekend, a trip with my parents).</li>
             <li>If friends are coming, share a link so they can add their own favorites, dislikes and budget.</li>
             <li>Get a personalized guide to the city, with the best neighborhood to stay in and where to eat, drink, shop and explore, balanced across everyone on the trip. Anyone on the trip can remove a pick or add their own.</li>
@@ -182,7 +182,7 @@
       <h3>4. Core workflow</h3>
       <ol>
         <li><strong>Add favorites and dislikes.</strong> Enter at least 5 places I love in my home city and at least 2 I don't, with a short note on each. I can type, or tap "speak" and just say the place and what I think of it, and the app fills in the name and note for me. There's no upper limit, adding more improves the results, and my profile is saved for future trips.</li>
-        <li><strong>Review my taste.</strong> The app shows what it thinks I love or dislike about each place (e.g. "counter seating," "special without being expensive," "too loud"), and I can edit or remove anything that's off. If a note is too short to tell (just "good" or "nice"), the app says so on that card and asks for a few more words instead of guessing.</li>
+        <li><strong>Read my taste.</strong> The app works out what I love or dislike about each place (e.g. "counter seating," "special without being expensive," "too loud"). Since the Build 5 redesign this happens behind the scenes instead of on its own screen. If a note is too short to tell (just "good" or "nice"), a "tell us a bit more" popup asks for a few more words instead of guessing.</li>
         <li><strong>Describe the trip.</strong> Enter the destination and what the trip is for, so the picks fit the occasion (e.g. a romantic weekend, a work trip, a trip with my parents).</li>
         <li><strong>Invite travel companions (optional).</strong> Share a link so friends can add their own favorites, dislikes and budget, with no account needed.</li>
         <li><strong>Get the guide.</strong> See the best neighborhood to stay in, plus where to eat, drink, shop and explore. Each pick is checked to make sure it exists and is open, and is tied to something someone on the trip loves. Every pick links to Google Maps, neighborhoods link to hotels, and restaurants link straight to their booking page when there is one (otherwise their website or a search). Anyone on the trip can edit the guide by removing a pick, with an optional reason so the app suggests a replacement, or by adding a place of their own.</li>
@@ -247,8 +247,8 @@
         <li><strong>The page</strong> (<code>app/index.html</code>) collects the home city, 5+ favorites and 2+ dislikes with a note on each, then the destination and what the trip is for.</li>
         <li><strong>Voice input:</strong> instead of typing, people can tap "speak" on a row and say the place and what they think of it. The browser turns speech into text (in Chrome, Google does the speech-to-text), and a small AI call splits it into the place's name and the note, fixing the spelling of well-known names.</li>
         <li><strong>Taste reading:</strong> the page sends the places to my small Node server (<code>app/server.js</code>), which asks the AI, through OpenRouter, what the person loves or dislikes about each place and who the crowd there is. My API key stays on the server and never reaches the browser. Misspelled place names are fixed, and a note too short to read gets a "tell us a bit more" message instead of a guess.</li>
-        <li><strong>Review:</strong> the page shows one card per place, and the user can edit or remove anything that's off.</li>
-        <li><strong>Guide:</strong> the server sends the reviewed taste, destination and trip purpose back to the AI. The AI first matches each favorite's home neighborhood to a neighborhood in the destination, can do one web search to check current places, and then picks 2 neighborhoods to stay in, 5 places to eat and 3 places to drink. Each pick is tied to a favorite and to one of the reasons on that favorite's taste card. As a last step, the AI checks every pick against each of the person's dislikes and replaces any that match.</li>
+        <li><strong>No review screen (since Build 5):</strong> the taste reading isn't shown on its own screen; it goes straight into the guide, so the app is three steps: places, trip, guide.</li>
+        <li><strong>Guide:</strong> the server sends the taste reading, destination and trip purpose back to the AI. The AI first matches each favorite's home neighborhood to a neighborhood in the destination, can do one web search to check current places, and then picks 2 neighborhoods to stay in, 5 places to eat and 3 places to drink. Each pick is tied to a favorite and to one of the reasons on that favorite's taste card. As a last step, the AI checks every pick against each of the person's dislikes and replaces any that match.</li>
         <li><strong>Checks:</strong> the server checks every guide before showing it. If it has too few places, fewer than 2 neighborhoods to stay in, or more than 60% of the picks in one neighborhood, it asks the AI once more and says what to fix. If a reply comes back broken, it gets repaired automatically. If the destination isn't a real place (say, Atlantis), the person gets a plain message instead of a made-up guide, and the automatic retry can't push the AI into inventing one. Every AI call prints its token count and cost in the terminal.</li>
         <li><strong>Booking links:</strong> every pick has a Google Maps link, and neighborhoods have a Google Hotels link. For each place to eat and drink, the server does one small web search in the background to find the real booking page (e.g. OpenTable, SevenRooms or the place's own reservations page). A link is only used if the search actually returned it. If there's no booking page, the card shows the place's own website (checked to load and mention the place) and a Google search. Many bars don't take bookings, so they usually get their website. In tests, London restaurants almost always got a real booking page. Istanbul restaurants often don't book online, so about half got a booking page or website.</li>
         <li><strong>Photos:</strong> each restaurant and bar shows a photo from Google Maps (the Google Places API). Claude Haiku looks at up to 3 of the place's photos and uses the first one that shows the room inside, so you see the vibe rather than the street or a plate of food. Neighborhoods to stay in show a free Wikipedia photo.</li>
@@ -426,7 +426,7 @@
     <section id="prototype">
       <h2>Prototype</h2>
       <p><strong>Status:</strong> Build 5, live at <a href="https://taste-passport-7jya.onrender.com">taste-passport-7jya.onrender.com</a>. Runs on Render with Claude Haiku 5.5 and one web search through OpenRouter, optional sign-in and saved data on Supabase, and PostHog analytics.</p>
-      <p>The core workflow works end to end: add 5+ favorite and 2+ disliked places with a note on each (typed or spoken), review and edit what the AI thinks I love or dislike about each one and who the crowd is, enter a destination and trip purpose, and get a guide with 2 neighborhoods, 5 places to eat and 3 places to drink. Every pick is tied to a specific favorite and has a photo, a map link and a booking or website link. Signed in, my places and taste are saved for each home city and every guide is saved as a trip.</p>
+      <p>The core workflow works end to end: add 5+ favorite and 2+ disliked places with a note on each (typed or spoken), let the AI work out what I love or dislike about each one and who the crowd is, enter a destination and trip purpose, and get a guide with 2 neighborhoods, 5 places to eat and 3 places to drink. Every pick is tied to a specific favorite and has a photo, a map link and a booking or website link. Signed in, my places and taste are saved for each home city and every guide is saved as a trip.</p>
       <p>The screenshots below are from my demo video: the live app with the New York → London sample, for a long weekend with friends. The design was redone in Build 5 to look like a boarding pass.</p>
       <figure>
         <img src="images/b5-1-start.jpg" alt="Start screen: 'same taste, new city.' over a photo of a seaside town, a boarding pass card listing the three steps, a start button and New York to London and New York to Tokyo samples." />
@@ -655,8 +655,15 @@
               <li>The live app on Render, linked at the top of this page. Susana, an outside tester, went from her places to a finished guide on her own, and PostHog recorded it (<a href="#launch">section 12</a>).</li>
               <li>Keys only on the server (checked the repo, Git history and the live page), an $8 OpenRouter cap, and Google on a free trial that can't charge.</li>
               <li>Build and runtime logs found, and a rollback that was live again in about 10 seconds.</li>
-              <li>The <a href="#video">2-minute video</a>, and a new boarding-pass design with photos of each place.</li>
+              <li>The <a href="#video">2-minute video</a>.</li>
               <li>Fixes from testing: the note box scrolls, place photos show the room inside, neighborhood photos retry, every guide has 2 areas to stay in, and bars get booking or website links.</li>
+            </ul>
+          </li>
+          <li><strong>Redesign:</strong>
+            <ul>
+              <li>A new boarding-pass look for the whole app: a photo on the start screen with a boarding pass listing the three steps, an airplane-window trip step, and guide picks shown as tickets, each with a photo of the place.</li>
+              <li>Each place is its own card you type on, with its own mic. From John's feedback, "read my taste" is never grayed out: if something is missing, an "almost there" popup shows what to fix.</li>
+              <li>The taste step now runs behind the scenes, so the app is three steps: places, trip, guide. Two sample trips let people try it in seconds.</li>
             </ul>
           </li>
           <li><strong>Things learned with AI:</strong>
@@ -668,7 +675,7 @@
             </ul>
           </li>
           <li><strong>What broke:</strong> my first recordings had no sound (the mic was off), so I recorded again. While recording, I noticed one guide with only 1 area to stay in and bars with no booking links: the AI's instructions allowed "1 to 2" areas, and only restaurants got a booking search. Both are fixed.</li>
-          <li><strong>What changed in the PRD:</strong> PRD v5 adds section 12 (launch ops: keys, caps, logs, rollback and the outside tester). "How the app works" now includes photos, 2 areas to stay in and booking links for bars. The cost per run went from about $0.05 to about $0.06, because bars now get a booking search too.</li>
+          <li><strong>What changed in the PRD:</strong> PRD v5 adds section 12 (launch ops: keys, caps, logs, rollback and the outside tester). "Core workflow" and "How the app works" now include photos, 2 areas to stay in, booking links for bars, and the taste reading running behind the scenes instead of a review screen. The cost per run went from about $0.05 to about $0.06, because bars now get a booking search too.</li>
           <li><strong>Cost &amp; time this week:</strong> About $0.80 on OpenRouter (photo checks, test guides and the live app) · 2.5 hours</li>
         </ul>
       </div>
