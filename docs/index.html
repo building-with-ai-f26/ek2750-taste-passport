@@ -90,6 +90,7 @@
     }
 
     figure { margin: 24px 0 0; }
+    video { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #000; }
     figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
     figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
@@ -119,10 +120,11 @@
       <p class="eyebrow">NYU Stern · Building with AI · Fall 2026</p>
       <h1>Taste Passport</h1>
       <p class="tagline">Same taste, new city.</p>
-      <p class="meta">Esra Karamanci (ek2750) · PRD v4, November 30, 2026 (v3: November 20, v2: November 15, v1: November 8)</p>
+      <p class="meta">Esra Karamanci (ek2750) · PRD v5, December 5, 2026 (v4: November 30, v3: November 20, v2: November 15, v1: November 8)</p>
       <p class="meta"><strong>Try it live:</strong> <a href="https://taste-passport-7jya.onrender.com">taste-passport-7jya.onrender.com</a> (works on your phone; the first visit can take a few seconds)</p>
       <nav>
         <a href="https://taste-passport-7jya.onrender.com">Live app</a>
+        <a href="#video">Video</a>
         <a href="#prd">PRD</a>
         <a href="#evals">Evals</a>
         <a href="#prototype">Prototype</a>
@@ -130,6 +132,13 @@
         <a href="#build-log">Build Log</a>
       </nav>
     </header>
+
+    <!-- VIDEO -->
+    <section id="video">
+      <h2>2-Minute Demo Video</h2>
+      <video controls preload="metadata" playsinline poster="images/b5-1-start.jpg" src="video/taste-passport-build5.mp4"></video>
+      <p class="note">The problem, a full run of the live app (New York → London), and the test and analytics evidence. 2:15. <a href="video/taste-passport-build5.mp4">Open the video on its own</a>.</p>
+    </section>
 
     <!-- PRD -->
     <section id="prd">
@@ -239,12 +248,48 @@
         <li><strong>Voice input:</strong> instead of typing, people can tap "speak" on a row and say the place and what they think of it. The browser turns speech into text (in Chrome, Google does the speech-to-text), and a small AI call splits it into the place's name and the note, fixing the spelling of well-known names.</li>
         <li><strong>Taste reading:</strong> the page sends the places to my small Node server (<code>app/server.js</code>), which asks the AI, through OpenRouter, what the person loves or dislikes about each place and who the crowd there is. My API key stays on the server and never reaches the browser. Misspelled place names are fixed, and a note too short to read gets a "tell us a bit more" message instead of a guess.</li>
         <li><strong>Review:</strong> the page shows one card per place, and the user can edit or remove anything that's off.</li>
-        <li><strong>Guide:</strong> the server sends the reviewed taste, destination and trip purpose back to the AI. The AI first matches each favorite's home neighborhood to a neighborhood in the destination, can do one web search to check current places, and then picks 1–2 neighborhoods to stay in, 5 places to eat and 3 places to drink. Each pick is tied to a favorite and to one of the reasons on that favorite's taste card. As a last step, the AI checks every pick against each of the person's dislikes and replaces any that match.</li>
-        <li><strong>Checks:</strong> the server checks every guide before showing it. If it has too few places, or more than 60% of the picks are in one neighborhood, it asks the AI once more and says what to fix. If a reply comes back broken, it gets repaired automatically. If the destination isn't a real place (say, Atlantis), the person gets a plain message instead of a made-up guide, and the automatic retry can't push the AI into inventing one. Every AI call prints its token count and cost in the terminal.</li>
-        <li><strong>Booking links:</strong> every pick has a Google Maps link, and neighborhoods have a Google Hotels link. For each place to eat, the server does one small web search in the background to find the real booking page (e.g. OpenTable, SevenRooms or the restaurant's own reservations page). A link is only used if the search actually returned it. If there's no booking page, the card shows the restaurant's own website (checked to load and mention the restaurant) and a Google search. In tests, London restaurants almost always got a real booking page. Istanbul restaurants often don't book online, so about half got a booking page or website.</li>
+        <li><strong>Guide:</strong> the server sends the reviewed taste, destination and trip purpose back to the AI. The AI first matches each favorite's home neighborhood to a neighborhood in the destination, can do one web search to check current places, and then picks 2 neighborhoods to stay in, 5 places to eat and 3 places to drink. Each pick is tied to a favorite and to one of the reasons on that favorite's taste card. As a last step, the AI checks every pick against each of the person's dislikes and replaces any that match.</li>
+        <li><strong>Checks:</strong> the server checks every guide before showing it. If it has too few places, fewer than 2 neighborhoods to stay in, or more than 60% of the picks in one neighborhood, it asks the AI once more and says what to fix. If a reply comes back broken, it gets repaired automatically. If the destination isn't a real place (say, Atlantis), the person gets a plain message instead of a made-up guide, and the automatic retry can't push the AI into inventing one. Every AI call prints its token count and cost in the terminal.</li>
+        <li><strong>Booking links:</strong> every pick has a Google Maps link, and neighborhoods have a Google Hotels link. For each place to eat and drink, the server does one small web search in the background to find the real booking page (e.g. OpenTable, SevenRooms or the place's own reservations page). A link is only used if the search actually returned it. If there's no booking page, the card shows the place's own website (checked to load and mention the place) and a Google search. Many bars don't take bookings, so they usually get their website. In tests, London restaurants almost always got a real booking page. Istanbul restaurants often don't book online, so about half got a booking page or website.</li>
+        <li><strong>Photos:</strong> each restaurant and bar shows a photo from Google Maps (the Google Places API). Claude Haiku looks at up to 3 of the place's photos and uses the first one that shows the room inside, so you see the vibe rather than the street or a plate of food. Neighborhoods to stay in show a free Wikipedia photo.</li>
         <li><strong>Analytics:</strong> PostHog records pageviews, clicks and session replays on this page and in the live app. Text people type is hidden in replays.</li>
         <li><strong>Accounts (optional):</strong> people can sign in with an email and password. Signed in, they can save their places for each home city (with their taste reading), and every guide they make is saved as a trip. Picking a saved city they haven't changed skips the taste reading and goes straight to the trip. Guests can still use everything without saving.</li>
       </ol>
+
+      <h3>9. Cost per user run</h3>
+      <div class="callout">
+        <p><strong>About $0.06 per user run</strong> (about $6 per 100 users) on the current setup, Claude Haiku 5.5 with one web search. One run is one person going from their places to a finished guide:</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Voice input, if used (splitting what you say into name and note)</td><td>~$0.001</td></tr>
+          <tr><td>Taste reading</td><td>~$0.001</td></tr>
+          <tr><td>Guide (5 places to eat, 3 to drink, one web search)</td><td>~$0.017</td></tr>
+          <tr><td>Booking link searches (one per place to eat and drink, 8 in all)</td><td>~$0.045</td></tr>
+          <tr><td>Photo checks (Claude Haiku looks at up to 3 photos per place)</td><td>~$0.001</td></tr>
+          <tr><td>Google Maps photos</td><td>$0 (under Google's free monthly amount)</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>~$0.06</strong></td></tr>
+        </tbody>
+      </table>
+      <p>The booking links are about two thirds of the cost, so they're the first place to save money later (e.g. remembering links for restaurants that come up often).</p>
+      <p><strong>How I chose this setup:</strong> I ran the same three personas through six combinations of model and web search and compared the picks and the cost of the taste reading + guide:</p>
+      <table>
+        <thead>
+          <tr><th>Setup</th><th>Cost per run</th><th>100 users</th><th>Picks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Claude Haiku 5.5, no search</td><td>~$0.002</td><td>~$0.20</td><td>Generic, more tourist spots</td></tr>
+          <tr><td><strong>Claude Haiku 5.5 + 1 web search (current)</strong></td><td><strong>~$0.015–0.019</strong></td><td><strong>~$1.70</strong></td><td><strong>Best value, my preferred results</strong></td></tr>
+          <tr><td>Claude Haiku 5.5 + 2 web searches</td><td>~$0.03</td><td>~$3</td><td>Not clearly better than 1 search</td></tr>
+          <tr><td>Claude Sonnet 5.5, no search</td><td>~$0.03–0.04</td><td>~$3.50</td><td>More specific than Haiku</td></tr>
+          <tr><td>Claude Sonnet 5.5 + 1 web search</td><td>~$0.11</td><td>~$11</td><td>Slightly better in some cities (Istanbul), about 7 times the cost</td></tr>
+          <tr><td>Claude Sonnet 5.5 + 3 web searches</td><td>~$0.18–0.35</td><td>~$27</td><td>Good, but too expensive</td></tr>
+        </tbody>
+      </table>
+      <p>Haiku + 1 web search gave the picks I liked most for a fraction of the cost, so it's the default. Sonnet + 1 search stays as an option if picks need to improve later, and switching is one setting.</p>
 
       <h3>10. Hosting, data and security (PRD v3)</h3>
       <p>Build 3 took the app from my laptop to a real address that anyone can open on their phone.</p>
@@ -257,7 +302,7 @@
           <tr><td>Sign-in</td><td>Optional, email + password (Supabase)</td><td>Optional so my pod and new testers can try it in seconds. Email + password instead of login links, because Supabase's free plan only sends a few emails an hour, which would break if a whole class signed up at once.</td></tr>
           <tr><td>Database</td><td>Supabase (Postgres, free plan)</td><td>Two tables: saved places (one list per home city, with the taste reading) and trips (every guide). Row Level Security is on for both, so each person can only see and change their own rows, and visitors who aren't signed in get nothing.</td></tr>
           <tr><td>Secrets</td><td>Kept on the server</td><td>My OpenRouter key lives only in Render's settings and never reaches the browser. The page only has keys that are meant to be public (Supabase's publishable key and PostHog's key).</td></tr>
-          <tr><td>Cost protection</td><td>Rate limits + spending cap</td><td>Each visitor gets 25 AI requests per 10 minutes, and the whole app 400 a day. The live app has its own OpenRouter key with a $5 cap and no auto top-up, so a surprise bill can't happen.</td></tr>
+          <tr><td>Cost protection</td><td>Rate limits + spending cap</td><td>Each visitor gets 150 AI requests per 10 minutes on the live app (raised from 25 in Build 5 so a whole Demo Day room can try it), and the whole app 400 a day. The live app has its own OpenRouter key with an $8 cap and no auto top-up, so a surprise bill can't happen. The photos run on a Google Cloud free trial, which can't charge my card, and stay under Google's free monthly amount of lookups.</td></tr>
         </tbody>
       </table>
       <p><strong>Security audit:</strong> I tested that Account B can't read, change or delete Account A's data (12 out of 12 checks passed), that the AI routes start refusing after 25 calls, and that no secret keys are in the repo or the live page. An AI security review found 7 issues, and all of them are fixed. Full details are in <a href="https://github.com/building-with-ai-f26/ek2750-taste-passport/blob/main/SECURITY.md">SECURITY.md</a>.</p>
@@ -339,65 +384,69 @@
         <li><strong>Outside check:</strong> Dario, who isn't in the class, tried the live app with his own places before and after the fixes. He rated his picks <strong>6.5 out of 10 before and 8 out of 10 after</strong>, above my 7-of-10 target. He was especially impressed by his guide for Los Angeles, where he's from: it picked places he genuinely likes to go. He also liked the speak button, because typing out every place takes a long time. One thing he missed: he didn't sign in at the start, and once he had a guide he liked, there was no way to sign in and save it. As ideas for later, he suggested showing hotels within the neighborhoods to stay, and photos of each place to get a feel for the vibe.</li>
       </ul>
 
-      <h3>9. Cost per user run</h3>
-      <div class="callout">
-        <p><strong>About $0.05 per user run</strong> (about $5 per 100 users) on the current setup, Claude Haiku 5.5 with one web search. One run is one person going from their places to a finished guide:</p>
-      </div>
+      <h3 id="launch">12. Launch ops: keys, caps, logs, rollback and a real tester (PRD v5)</h3>
       <table>
-        <thead>
-          <tr><th>Step</th><th>Cost</th></tr>
-        </thead>
+        <thead><tr><th>Check</th><th>What I did and found</th></tr></thead>
         <tbody>
-          <tr><td>Voice input, if used (splitting what you say into name and note)</td><td>~$0.001</td></tr>
-          <tr><td>Taste reading</td><td>~$0.001</td></tr>
-          <tr><td>Guide (5 places to eat, 3 to drink, one web search)</td><td>~$0.017</td></tr>
-          <tr><td>Booking link searches (one per place to eat)</td><td>~$0.028</td></tr>
-          <tr><td><strong>Total</strong></td><td><strong>~$0.05</strong></td></tr>
+          <tr><td>No exposed keys</td><td>Searched the repo, the full Git history and the live page's code. The only keys there are the two meant to be public (Supabase's publishable key and PostHog's). My OpenRouter and Google keys live only in Render's environment variables.</td></tr>
+          <tr><td>Spending caps</td><td>OpenRouter: the live app's key has a hard <strong>$8</strong> limit and auto top-up is off. Google: Places runs on a <strong>free trial</strong> ($300 credit), which can't charge my card unless I upgrade. Google's own spending cap doesn't cover the Places API, so the free trial and the app's daily photo limit are the protection.</td></tr>
+          <tr><td>Logs</td><td>Render's build log shows each deploy from GitHub; the runtime log shows every request and what each AI call cost. The red lines in the runtime log below were my own rate-limit test (30 empty requests in a row), not a bug.</td></tr>
+          <tr><td>Rollback</td><td>Rolled the live app back to an earlier release (aefa063) from Render's dashboard: it was live again in about <strong>10 seconds</strong> (Render reported 10.6 s), well under the 2-minute goal. Then I rolled forward to the latest release. One surprise: rolling back turned off Render's auto-deploy, so I turned it back on.</td></tr>
+          <tr><td>Outside tester</td><td>Susana, who isn't in the class, used the live app on her own, from her places to a finished guide for Los Angeles, while PostHog recorded her session. She rated it <strong>7.5 out of 10</strong>, above my 7 target, and liked how easy it was and the picks.</td></tr>
         </tbody>
       </table>
-      <p>The booking links are more than half the cost, so they're the first place to save money later (e.g. remembering links for restaurants that come up often).</p>
-      <p><strong>How I chose this setup:</strong> I ran the same three personas through six combinations of model and web search and compared the picks and the cost of the taste reading + guide:</p>
-      <table>
-        <thead>
-          <tr><th>Setup</th><th>Cost per run</th><th>100 users</th><th>Picks</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Claude Haiku 5.5, no search</td><td>~$0.002</td><td>~$0.20</td><td>Generic, more tourist spots</td></tr>
-          <tr><td><strong>Claude Haiku 5.5 + 1 web search (current)</strong></td><td><strong>~$0.015–0.019</strong></td><td><strong>~$1.70</strong></td><td><strong>Best value, my preferred results</strong></td></tr>
-          <tr><td>Claude Haiku 5.5 + 2 web searches</td><td>~$0.03</td><td>~$3</td><td>Not clearly better than 1 search</td></tr>
-          <tr><td>Claude Sonnet 5.5, no search</td><td>~$0.03–0.04</td><td>~$3.50</td><td>More specific than Haiku</td></tr>
-          <tr><td>Claude Sonnet 5.5 + 1 web search</td><td>~$0.11</td><td>~$11</td><td>Slightly better in some cities (Istanbul), about 7 times the cost</td></tr>
-          <tr><td>Claude Sonnet 5.5 + 3 web searches</td><td>~$0.18–0.35</td><td>~$27</td><td>Good, but too expensive</td></tr>
-        </tbody>
-      </table>
-      <p>Haiku + 1 web search gave the picks I liked most for a fraction of the cost, so it's the default. Sonnet + 1 search stays as an option if picks need to improve later, and switching is one setting.</p>
+      <p><strong>What testing changed:</strong> from Susana's feedback, the note box now scrolls instead of growing forever, place photos show the room inside instead of the street, and a missing neighborhood photo now retries. While recording the video, I also saw one guide with only 1 area to stay in and bars with no booking links, so every guide now has 2 areas and bars get Book a table or Website links. Better neighborhood photos are for after Demo Day.</p>
+      <figure>
+        <img src="images/rollback-3-render.webp" alt="Render's deploy page: status Deploy succeeded, duration 10.6 s, trigger Rolled back via Dashboard, source aefa063." />
+        <figcaption>Rollback: live again in 10.6 seconds.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/render-runtime-log.webp" alt="Render runtime log: the server starting and going live, then a run of /api/split requests with red lines reading 'Nothing was heard. Try again.'" />
+        <figcaption>Runtime log. The red lines are my rate-limit test, turned away before any AI call.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/render-build-log.webp" alt="Render deploy page: Deploy succeeded, and the build log ending in 'Your service is live' at taste-passport-7jya.onrender.com." />
+        <figcaption>Build log: a deploy from GitHub.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/openrouter-key-limits.webp" alt="OpenRouter keys page: the live app's key, taste-passport-live, has used $0.32 of its $8 limit." />
+        <figcaption>OpenRouter: the live app's key is capped at $8.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/google-free-trial.webp" alt="Google Cloud billing overview: free trial status, $300 credit and 90 days remaining, and $0.00 total cost for December." />
+        <figcaption>Google Cloud: on the free trial, $0 spent.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/tester-la-where-to-stay.webp" alt="Susana's Los Angeles guide, where to stay: Arts District (Downtown LA) with no photo, and West Hollywood with a photo of a building." />
+        <figcaption>Susana's guide before the fix: a missing photo, and one that doesn't show the area's vibe.</figcaption>
+      </figure>
     </section>
 
     <!-- PROTOTYPE -->
     <section id="prototype">
       <h2>Prototype</h2>
-      <p><strong>Status:</strong> Build 4, live at <a href="https://taste-passport-7jya.onrender.com">taste-passport-7jya.onrender.com</a>. Runs on Render with Claude Haiku 5.5 and one web search through OpenRouter, optional sign-in and saved data on Supabase, and PostHog analytics.</p>
-      <p>The core workflow works end to end: add 5+ favorite and 2+ disliked places with a note on each (typed or spoken), review and edit what the AI thinks I love or dislike about each one and who the crowd is, enter a destination and trip purpose, and get a guide with 1–2 neighborhoods, 5 places to eat and 3 places to drink. Every pick is tied to a specific favorite and has map and booking links. Signed in, my places and taste are saved for each home city and every guide is saved as a trip.</p>
-      <p>The screenshots below are a real run of the current version with Mara, one of my test personas (artsy, lives in Bushwick), and her New York favorites for a 4-day trip to London with a friend.</p>
+      <p><strong>Status:</strong> Build 5, live at <a href="https://taste-passport-7jya.onrender.com">taste-passport-7jya.onrender.com</a>. Runs on Render with Claude Haiku 5.5 and one web search through OpenRouter, optional sign-in and saved data on Supabase, and PostHog analytics.</p>
+      <p>The core workflow works end to end: add 5+ favorite and 2+ disliked places with a note on each (typed or spoken), review and edit what the AI thinks I love or dislike about each one and who the crowd is, enter a destination and trip purpose, and get a guide with 2 neighborhoods, 5 places to eat and 3 places to drink. Every pick is tied to a specific favorite and has a photo, a map link and a booking or website link. Signed in, my places and taste are saved for each home city and every guide is saved as a trip.</p>
+      <p>The screenshots below are from my demo video: the live app with the New York → London sample, for a long weekend with friends. The design was redone in Build 5 to look like a boarding pass.</p>
       <figure>
-        <img src="images/flow-0-start.jpg" alt="Opening screen: same taste, new city, with a sign in button and a continue without signing in button, plus sign in at the top right." />
-        <figcaption>Start by signing in to save your places and guides, or just continue without an account.</figcaption>
+        <img src="images/b5-1-start.jpg" alt="Start screen: 'same taste, new city.' over a photo of a seaside town, a boarding pass card listing the three steps, a start button and New York to London and New York to Tokyo samples." />
+        <figcaption>Start: what the app does, the three steps, and two samples to try it fast.</figcaption>
       </figure>
       <figure>
-        <img src="images/flow-1-places.jpg" alt="Step one: 'your places' next to a red 'where you call home' panel with New York as the home city, then five favorite places (Roberta's, Metrograph, Mood Ring, Dimes, Sunny's Bar) and two disliked places (Tao Downtown, Magnolia Bakery), each with a note and a speak button." />
-        <figcaption>1. Add favorite and disliked places from home, with a short note on each. Type it, or tap "speak" and say it. Signed in, you can save these for each home city.</figcaption>
+        <img src="images/b5-2-places.jpg" alt="'pack your places': home city New York, and cards for places you love, each with a name, a note and a microphone button." />
+        <figcaption>1. Add 5 places you love at home and 2 you don't, with a short note on each. Type it, or tap the mic and say it.</figcaption>
       </figure>
       <figure>
-        <img src="images/flow-2-taste.jpg" alt="Step two: one card per place listing what the AI thinks she loves or dislikes about it, each reason editable or removable." />
-        <figcaption>2. Review what the AI thinks you love and dislike about each place, and edit anything that's off.</figcaption>
+        <img src="images/b5-3-trip.jpg" alt="'where to?': London as the destination and 'a long weekend with friends' as what the trip is for, with a make my guide button." />
+        <figcaption>2. Say where you're going and what the trip is for.</figcaption>
       </figure>
       <figure>
-        <img src="images/flow-3-trip.jpg" alt="Step three: destination set to London and trip purpose set to a 4-day trip with a friend." />
-        <figcaption>3. Enter where you're going and what the trip is for.</figcaption>
+        <img src="images/b5-4-guide.jpg" alt="The London guide: where to stay, Mayfair and Soho, each with a photo, a reason tied to a New York favorite, and Map and Find a hotel links." />
+        <figcaption>3. The guide: 2 areas to stay, 5 places to eat and 3 to drink, each tied to one of your places, with photos, Map and Book a table links.</figcaption>
       </figure>
       <figure>
-        <img src="images/flow-4-guide.jpg" alt="The finished London guide: Dalston and Shoreditch to stay in, five places to eat and three places to drink, each with a reason tied to one of Mara's New York favorites, plus Map, Book a table and Website links." />
-        <figcaption>4. Get a guide to London where every pick is tied to a New York favorite, with Map, Book a table (when a real booking page was found, e.g. OpenTable for Ottolenghi Spitalfields) and Website links.</figcaption>
+        <img src="images/b5-6-trips.jpg" alt="'your trips': six saved guides to London and Tokyo, each with open and delete buttons." />
+        <figcaption>Signed in, every guide is saved as a trip, and your places are saved for next time.</figcaption>
       </figure>
     </section>
 
@@ -407,15 +456,15 @@
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">About $4.28 OpenRouter + Claude Pro (Render, Supabase and UptimeRobot are free)</div>
+          <div class="stat-value">About $5.05 OpenRouter + Claude Pro (Render, Supabase and UptimeRobot are free; Google is on its free trial)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
-          <div class="stat-value">About $0.05 (Haiku + 1 web search, plus booking link searches)</div>
+          <div class="stat-value">About $0.06 (Haiku + 1 web search, plus booking link searches and photo checks)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">User Evidence (Analytics)</div>
-          <div class="stat-value">PostHog live on this page and the live app: pageviews, clicks and session replays verified on onrender.com</div>
+          <div class="stat-value">PostHog on this page and the live app: pageviews, clicks and session replays, including my outside tester's full run</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Sponsor Call (Week 6)</div>
@@ -425,6 +474,10 @@
       <figure>
         <img src="images/posthog-live.png" alt="PostHog Activity page for Taste Passport: a list of clicked input, clicked textarea, changed input and changed textarea events, each from https://taste-passport-7jya.onrender.com/ on web, each with a session replay button." />
         <figcaption>PostHog on the live app: clicks and typing events from taste-passport-7jya.onrender.com, each with a session replay.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/posthog-tester-activity.webp" alt="PostHog Activity page: one person's clicks and typing on the live app, including read my taste and make my guide." />
+        <figcaption>Build 5: PostHog recording Susana's session on the live app, from her places to a finished guide, with no help from me.</figcaption>
       </figure>
     </section>
 
@@ -595,11 +648,29 @@
       </div>
 
       <div class="log-entry">
-        <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
+        <h3>Build 5 · Deploy &amp; Demo Video (Due Dec 7)</h3>
         <ul>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>What works:</strong>
+            <ul>
+              <li>The live app on Render, linked at the top of this page. Susana, an outside tester, went from her places to a finished guide on her own, and PostHog recorded it (<a href="#launch">section 12</a>).</li>
+              <li>Keys only on the server (checked the repo, Git history and the live page), an $8 OpenRouter cap, and Google on a free trial that can't charge.</li>
+              <li>Build and runtime logs found, and a rollback that was live again in about 10 seconds.</li>
+              <li>The <a href="#video">2-minute video</a>, and a new boarding-pass design with photos of each place.</li>
+              <li>Fixes from testing: the note box scrolls, place photos show the room inside, neighborhood photos retry, every guide has 2 areas to stay in, and bars get booking or website links.</li>
+            </ul>
+          </li>
+          <li><strong>Things learned with AI:</strong>
+            <ul>
+              <li><em>Spending caps work differently on each service:</em> OpenRouter has a hard limit per key; Google's spending cap doesn't cover the Places API, so the free trial and my own daily photo limit are what protect me.</li>
+              <li><em>A rollback has side effects:</em> it took 10 seconds, but it quietly turned off auto-deploy. Without checking, my next push wouldn't have gone live.</li>
+              <li><em>Read the log before you panic:</em> the red lines in my runtime log looked like errors, but they were my own rate-limit test.</li>
+              <li><em>A real tester sees what evals don't:</em> my rubric scored the picks, but only Susana noticed the note box growing forever and photos of the outside of places.</li>
+              <li><em>Two minutes is short:</em> my first recording was over 4 minutes. A script of about 260 words was the only way to get close.</li>
+            </ul>
+          </li>
+          <li><strong>What broke:</strong> my first recordings had no sound (the mic was off), so I recorded again. While recording, I noticed one guide with only 1 area to stay in and bars with no booking links: the AI's instructions allowed "1 to 2" areas, and only restaurants got a booking search. Both are fixed.</li>
+          <li><strong>What changed in the PRD:</strong> PRD v5 adds section 12 (launch ops: keys, caps, logs, rollback and the outside tester). "How the app works" now includes photos, 2 areas to stay in and booking links for bars. The cost per run went from about $0.05 to about $0.06, because bars now get a booking search too.</li>
+          <li><strong>Cost &amp; time this week:</strong> About $0.80 on OpenRouter (photo checks, test guides and the live app) · 2.5 hours</li>
         </ul>
       </div>
     </section>

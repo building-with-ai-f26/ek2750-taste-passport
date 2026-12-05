@@ -29,9 +29,10 @@ app/
   server.js        Node server (no packages). Serves the page and calls OpenRouter.
                    POST /api/taste   → reads what you love/dislike about each place (+ the crowd)
                    POST /api/guide   → makes the city guide (with web search), then checks it:
-                                       5 eat / 3 drink, no neighborhood over 60%, retries once if not
+                                       2 areas to stay / 5 eat / 3 drink, no neighborhood over 60%,
+                                       retries once if not
                    POST /api/split   → voice input: splits "Carbone, I love the rigatoni" into name + note
-                   POST /api/booking → finds a restaurant's real booking page (one search per restaurant),
+                   POST /api/booking → finds a restaurant's or bar's real booking page (one search per place),
                                        falls back to its own website; only uses links the search returned
   index.html       The app's single page: places form (typed or spoken) → taste cards → trip → guide
                    with Map / Book a table / Website / Find a hotel links.
@@ -71,12 +72,13 @@ Not used by the app: `Intent.md`, `Plan.md`, `journal/`, `SPONSOR_MEMO.md` (cour
 ## Settings (in .env)
 - `OPENROUTER_MODEL`: default `anthropic/claude-haiku-5.5`.
 - `WEB_SEARCH_MAX`: web searches per guide, default `1`. `WEB_SEARCH=off` turns search off.
-- Default is Haiku + 1 search: about $0.018 for the taste reading + guide, plus about $0.028 for the
-  booking link searches (always Haiku, 5 restaurants), so about $0.05 per user run in total.
+- Default is Haiku + 1 search: about $0.018 for the taste reading + guide, plus about $0.045 for the
+  booking link searches (always Haiku, 5 restaurants + 3 bars), so about $0.06 per user run in total.
 - Tested alternative: Sonnet + 1 search (`OPENROUTER_MODEL=anthropic/claude-sonnet-5.5`), about $0.11 per run for the guide alone, slightly better picks in some cities.
-- Rate limits (in `server.js`): each visitor gets 25 `/api/` requests per 10 minutes, and the whole app
-  400 a day; after that the server answers `429`. A guide request counts as 4 (it can make up to 4 AI
-  calls). Counts reset when the server restarts. Security details: `SECURITY.md`.
+- Rate limits (in `server.js`): each visitor gets 25 `/api/` requests per 10 minutes (`VISITOR_LIMIT`),
+  and the whole app 400 a day; after that the server answers `429`. A guide request counts as 4 (it can
+  make up to 4 AI calls), so one full run is about 13. Counts reset when the server restarts.
+  On Render, `VISITOR_LIMIT=150` is set (Esra's choice, Dec 5, kept after Demo Day). Security details: `SECURITY.md`.
   Test for free: `bash tests/rate-limit-test.sh` (live site) or `bash tests/rate-limit-test.sh http://localhost:3000`.
   It sends 30 empty POSTs to `/api/split`, which fail input checks before any AI call. Afterwards your
   network is blocked from the AI features for 10 minutes.
@@ -95,7 +97,7 @@ Not used by the app: `Intent.md`, `Plan.md`, `journal/`, `SPONSOR_MEMO.md` (cour
 
 ## Test with personas
 1. Start the app with a higher per-visitor limit, because one run counts 27 against the usual 25:
-   `env VISITOR_LIMIT=100 node --env-file=.env app/server.js` (never set this on Render).
+   `env VISITOR_LIMIT=100 node --env-file=.env app/server.js`.
 2. In a second terminal: `node tests/run-personas.js <label>`, e.g. `node tests/run-personas.js after-my-change`
 3. Read `tests/results/<date>-<label>.md` and score each pick. A full run costs about $0.10 on the default settings.
 - To test another model without touching `.env`, run a second server on another port, e.g.
@@ -118,7 +120,7 @@ First time only (Esra does these in the Render dashboard; the agent never touche
    has no yarn, and the build fails with status 127, "command not found").
    Start command: `node app/server.js`. Instance type: Free.
 3. Environment Variables: add `OPENROUTER_API_KEY` using a separate key made just for the live app,
-   with a small credit limit. Never paste the local `.env` key.
+   with a small credit limit (now $8, auto top-up off). Never paste the local `.env` key.
 4. Deploy and watch the build log until it says it is live, then open the onrender.com link on a phone.
 5. Keep it awake: in a free uptime pinger (UptimeRobot or cron-job.org, Esra's own account), check the
    onrender.com link every 5–10 minutes. It only loads the page, so it costs no AI money and sends no
@@ -130,6 +132,9 @@ Every change after that:
 3. After the push, Render redeploys on its own (a few minutes). Open the live URL and check the change.
 4. Tell Esra what is live and what you checked.
 - If the live site breaks, copy the error from Render's Logs tab before changing code.
+- To undo a bad release fast (Esra, in the dashboard): Render → Deploys → an earlier deploy → Rollback.
+  Live again in about 10 seconds (tested Dec 5). A rollback turns Auto-Deploy off: set it back to
+  "On Commit" afterwards, or later pushes won't go live.
 - Free Render services sleep after 15 idle minutes; the first visit after that takes about a minute.
 
 ## Ask me first
