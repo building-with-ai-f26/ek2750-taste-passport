@@ -1291,7 +1291,7 @@
     }
 
     // Booking links for one pick: a map for everything, plus a hotel search for
-    // neighborhoods and a table-booking search for places to eat.
+    // neighborhoods and a table-booking search for places to eat and drink.
     // For a new guide, booking searches are added to `bookings`; a saved trip passes null
     // and reuses the links it saved, so reopening it never pays for the searches again.
     function pickLinks(p, type, destination, bookings) {
@@ -1299,7 +1299,7 @@
       const links = el("p", "pick-links");
       links.append(linkTo("Map", `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`));
       if (type === "stay") links.append(linkTo("Find a hotel", `https://www.google.com/travel/search?q=${encodeURIComponent(`hotels in ${p.name}, ${destination}`)}`));
-      if (type === "eat") {
+      if (type === "eat" || type === "drink") {
         // Starts as a Google search; the real booking page replaces it if one is found.
         const book = linkTo("Find a table", `https://www.google.com/search?q=${encodeURIComponent(`${where} reservation`)}`);
         book.classList.add("book-link");

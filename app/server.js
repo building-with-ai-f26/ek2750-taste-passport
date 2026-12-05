@@ -120,7 +120,7 @@ const GUIDE_SYSTEM = `You are a travel guide who recommends places based on a pe
 You will get their home city, the places they love and dislike at home (what they love or dislike about each, and the crowd that goes there), a destination, and what the trip is for.
 
 Return:
-- 1 to 2 neighborhoods to stay in
+- 2 neighborhoods to stay in
 - 5 places to eat
 - 3 places to drink
 
@@ -178,11 +178,11 @@ async function handleTaste(body) {
 // For one restaurant, does a single web search and picks the page where people can book a table
 // (e.g. OpenTable, Resy, SevenRooms, or the restaurant's own booking page). The link is only used
 // if it is one of the pages the search actually returned, so the AI can't make one up.
-const BOOKING_SYSTEM = `Search the web once for this restaurant's online table booking page.
-Write the search query in the main language of the restaurant's city, including that language's word for reservation (e.g. "reservation" in London, "rezervasyon" in Istanbul, "reserva" in Madrid), so you find the restaurant's own pages rather than travel guides.
+const BOOKING_SYSTEM = `Search the web once for this restaurant or bar's online table booking page.
+Write the search query in the main language of the restaurant's city, including that language's word for reservation (e.g. "reservation" in London, "rezervasyon" in Istanbul, "reserva" in Madrid), so you find the place's own pages rather than travel guides.
 Return two links:
-- "booking": the result where people can actually book a table: a booking platform page for this exact restaurant (e.g. OpenTable, Resy, SevenRooms, Tock, TheFork) or the restaurant's own reservations page. It must be the exact URL of one of the search results. If none is a booking page, use "".
-- "website": the restaurant's own official website (its own domain, not a listing on another site). Use a search result if one is its website; otherwise give the official website only if you are confident of it; else "".
+- "booking": the result where people can actually book a table: a booking platform page for this exact place (e.g. OpenTable, Resy, SevenRooms, Tock, TheFork) or the place's own reservations page. It must be the exact URL of one of the search results. If none is a booking page, use "".
+- "website": the place's own official website (its own domain, not a listing on another site). Use a search result if one is its website; otherwise give the official website only if you are confident of it; else "".
 Never use review sites, guides, blogs, maps or social media for either (e.g. Tripadvisor, Michelin Guide, Time Out, Yelp, Google, Instagram).
 Reply with JSON only: {"booking":"...","website":"..."}`;
 const NOT_BOOKING = ["tripadvisor.", "yelp.", "guide.michelin.", "timeout.com", "google.", "instagram.com", "facebook.com", "wikipedia.", "trip.com", "foursquare.", "zomato."];
@@ -299,8 +299,12 @@ function guideProblems(guide) {
   const problems = [];
   const eat = listOf(guide.eat).length;
   const drink = listOf(guide.drink).length;
-  if (eat < 4 || drink < 2 || listOf(guide.neighborhoods).length < 1) {
+  if (eat < 4 || drink < 2) {
     problems.push(`It had ${eat} places to eat and ${drink} places to drink; return 5 places to eat and 3 places to drink.`);
+  }
+  const stay = listOf(guide.neighborhoods).length;
+  if (stay < 2) {
+    problems.push(`It had ${stay} ${stay === 1 ? "neighborhood" : "neighborhoods"} to stay in; return 2 different neighborhoods to stay in.`);
   }
   // Count picks per area. "Kadıköy (Moda)" and "Kadıköy" count as the same area.
   const areas = {};
@@ -343,7 +347,7 @@ async function handleGuide(body) {
   if (guide.problem) throw new Error(String(guide.problem).slice(0, 200));
 
   // Check the guide against two product rules, and if either fails, ask the AI once more
-  // and say exactly what to fix: (1) enough picks, (2) no area has more than 60% of them.
+  // and say exactly what to fix: (1) enough picks and 2 places to stay, (2) no area has more than 60% of them.
   let problems = guideProblems(guide);
   if (problems.length) {
     console.log(`  guide needs fixing (${problems.join(" ")}), asking again`);
